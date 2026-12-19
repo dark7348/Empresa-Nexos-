@@ -794,9 +794,29 @@
       </div>
       <div id="cart-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
       <div class="p-5 border-t border-white/[0.08] bg-black/30 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-400">Total</span>
-          <span id="cart-total" class="font-syne text-2xl font-bold text-[#00e5ff]">R$ 0,00</span>
+        <div class="space-y-2">
+          <div class="flex gap-2">
+            <input type="text" id="cart-coupon-input" maxlength="32" autocomplete="off" autocapitalize="characters" placeholder="Cupom de desconto" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white uppercase" />
+            <button type="button" id="btn-apply-coupon" class="btn-ghost-aaa px-4 py-2.5 rounded-xl text-xs font-semibold">Aplicar</button>
+            <button type="button" id="btn-remove-coupon" class="hidden btn-ghost-aaa px-3 py-2.5 rounded-xl text-xs font-semibold">Remover</button>
+          </div>
+          <div id="cart-coupon-msg" class="font-mono-tech text-[10px] text-slate-400 min-h-[14px]"></div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">R$ 0,00</span>
+          </div>
+          <div id="cart-discount-row" class="hidden">
+            <div class="flex items-center justify-between text-xs text-emerald-300">
+              <span>Desconto</span>
+              <span id="cart-discount">- R$ 0,00</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-400">Total</span>
+            <span id="cart-total" class="font-syne text-2xl font-bold text-[#00e5ff]">R$ 0,00</span>
+          </div>
         </div>
         <button type="button" id="btn-copy-order" class="w-full btn-primary-aaa py-3.5 rounded-xl font-grotesk text-sm font-bold flex items-center justify-center gap-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -869,6 +889,9 @@
         </button>
         <button type="button" id="tab-btn-visual" data-adm-tab="visual" class="px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition">
           Identidade Visual
+        </button>
+        <button type="button" id="tab-btn-coupons" data-adm-tab="coupons" class="px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition">
+          Cupons e Pedidos
         </button>
       </div>
 
@@ -969,6 +992,87 @@
               <button type="button" id="btn-clear-all" class="text-[11px] font-mono-tech text-rose-400 hover:text-rose-300 transition">Limpar Catálogo</button>
             </div>
             <div id="adm-list" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adm-tab-coupons" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5">
+          <form id="coupon-form" class="p-4 sm:p-5 rounded-2xl bg-black/40 border border-white/[0.08] space-y-4">
+            <h3 class="font-syne text-base font-bold text-white">Novo Cupom</h3>
+            <div>
+              <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Código (4 a 32 letras, números, - ou _)</label>
+              <div class="flex gap-2">
+                <input type="text" id="c-code" maxlength="32" required autocomplete="off" placeholder="NATAL2026" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white uppercase" />
+                <button type="button" id="btn-gen-code" class="btn-ghost-aaa px-3 py-2 rounded-xl text-xs font-semibold">Gerar</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Tipo</label>
+                <select id="c-type" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white">
+                  <option value="percent">Porcentagem (%)</option>
+                  <option value="fixed">Valor fixo (R$)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Valor</label>
+                <input type="number" id="c-value" min="0.01" step="0.01" required placeholder="10" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Validade (opcional)</label>
+                <input type="datetime-local" id="c-expires" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Limite de usos</label>
+                <input type="number" id="c-max" min="1" step="1" placeholder="Ilimitado" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Pedido mínimo em R$ (opcional)</label>
+              <input type="number" id="c-min" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Vale para</label>
+              <select id="c-scope" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white">
+                <option value="all">Todos os itens</option>
+                <option value="category">Uma categoria</option>
+                <option value="item">Um item</option>
+              </select>
+            </div>
+            <div id="c-cat-wrap" class="hidden">
+              <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Categoria</label>
+              <select id="c-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white"></select>
+            </div>
+            <div id="c-item-wrap" class="hidden">
+              <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Item</label>
+              <select id="c-item" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white"></select>
+            </div>
+            <button type="submit" id="btn-save-coupon" class="w-full btn-primary-aaa py-3 rounded-xl font-grotesk text-sm font-bold">Criar Cupom</button>
+          </form>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="font-grotesk text-sm font-bold text-white">Cupons (<span id="coupon-count">0</span>)</div>
+              <button type="button" id="btn-refresh-commerce" class="btn-ghost-aaa px-3 py-1.5 rounded-xl text-[11px] font-semibold">Atualizar</button>
+            </div>
+            <div id="coupon-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="font-grotesk text-sm font-bold text-white">Pedidos</div>
+              <select id="order-filter" class="px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:outline-none">
+                <option value="pendente">Pendentes</option>
+                <option value="confirmado">Confirmados</option>
+                <option value="cancelado">Cancelados</option>
+                <option value="expirado">Expirados</option>
+                <option value="todos">Todos</option>
+              </select>
+            </div>
+            <div id="order-list" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -1161,6 +1265,7 @@
   const LOCKOUT_MS = 10 * 60 * 1000;
   const SESSION_TTL_MS = 30 * 60 * 1000;
   const MAX_PAYLOAD_CHARS = 1400000;
+  const ORDER_HOLD_MS = 24 * 60 * 60 * 1000;
 
   const ACCOUNTS = {
     polar: {
@@ -1284,6 +1389,12 @@
   let pulledOnce = false;
   let loginBusy = false;
   let emptyCloudHinted = false;
+  let coupon = null;
+  let couponBusy = false;
+  let couponTimer = 0;
+  let orderBusy = false;
+  let lastOrder = null;
+  const commerce = { coupons: [], orders: [] };
 
   const session = { access: '', refresh: '', exp: 0, label: '', uid: '', last: 0 };
   const cloud = { itemsRev: null, visualRev: null };
@@ -1303,6 +1414,8 @@
     session.label = '';
     session.uid = '';
     session.last = 0;
+    commerce.coupons = [];
+    commerce.orders = [];
     try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
   }
 
@@ -2172,7 +2285,7 @@
     if (!list || !badge || !totalEl) return;
     syncCartWithItems();
     badge.textContent = cart.reduce((s, c) => s + c.qty, 0);
-    totalEl.textContent = money(cart.reduce((s, c) => s + c.price * c.qty, 0));
+    renderTotals();
 
     if (cart.length === 0) {
       list.innerHTML = `<div class="text-center text-xs font-mono-tech uppercase tracking-wider text-slate-500 py-14">Carrinho vazio</div>`;
@@ -2211,11 +2324,63 @@
   document.getElementById('btn-copy-order').addEventListener('click', async () => {
     syncCartWithItems();
     if (cart.length === 0) return showToast('Adicione um item ao carrinho primeiro');
-    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-    const body = cart.map(c => `- ${c.qty}x ${c.name} [${c.category}] - ${money(c.price * c.qty)}`).join('\n');
-    const txt = `PEDIDO - CARIOCA ROLEPLAY #200\n\n${body}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
-    const ok = await copyText(txt);
-    showToast(ok ? 'Pedido copiado para o Discord' : 'Não foi possível copiar. Copie manualmente.');
+    if (orderBusy) return;
+    orderBusy = true;
+    const btn = document.getElementById('btn-copy-order');
+    btn.disabled = true;
+    try {
+      const code = coupon ? coupon.code : '';
+      const key = cartSig() + '|' + code;
+      if (lastOrder && lastOrder.key === key && Date.now() < lastOrder.until) {
+        const again = await copyText(lastOrder.text);
+        showToast(again ? `Pedido ${lastOrder.pedido} copiado para o Discord` : `Não foi possível copiar. Anote o código ${lastOrder.pedido}`);
+        return;
+      }
+
+      let d = null;
+      let offline = false;
+      try {
+        const r = await rpc('crp200_criar_pedido', { p_carrinho: cartPayload(), p_codigo: code || null });
+        d = r.ok ? r.data : null;
+        if (!r.ok) offline = true;
+      } catch (e) {
+        offline = true;
+      }
+
+      if (d && d.ok === false) {
+        if (code) { coupon = null; renderTotals(); }
+        showToast(d.msg ? String(d.msg).slice(0, 120) : 'Não foi possível registrar o pedido');
+        pullFromCloud(true);
+        return;
+      }
+
+      let text;
+      let pedido = '';
+      if (d && d.ok) {
+        pedido = String(d.pedido || '');
+        const linhas = Array.isArray(d.linhas) ? d.linhas : [];
+        const corpo = linhas.map(l => `- ${Number(l.qtd)}x ${clampText(l.nome, 80)} [${clampText(l.categoria, 20)}] - ${money(Number(l.preco) * Number(l.qtd))}`).join('\n');
+        const extra = Number(d.desconto) > 0 ? `\nSUBTOTAL: ${money(Number(d.subtotal))}\nCUPOM ${clampText(d.cupom, 32)}: - ${money(Number(d.desconto))}` : '';
+        text = `PEDIDO ${pedido} - CARIOCA ROLEPLAY #200\n\n${corpo}${extra}\n\nTOTAL: ${money(Number(d.total))}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
+      } else if (offline && !code) {
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const corpo = cart.map(c => `- ${c.qty}x ${c.name} [${c.category}] - ${money(c.price * c.qty)}`).join('\n');
+        text = `PEDIDO - CARIOCA ROLEPLAY #200\n\n${corpo}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
+        const okOffline = await copyText(text);
+        showToast(okOffline ? 'Pedido copiado, mas sem código de rastreio (sem conexão)' : 'Não foi possível copiar. Copie manualmente.');
+        return;
+      } else {
+        showToast('Sem conexão. Não foi possível registrar o pedido com cupom.');
+        return;
+      }
+
+      lastOrder = { key, pedido, text, until: Date.now() + ORDER_HOLD_MS - 60000 };
+      const ok = await copyText(text);
+      showToast(ok ? `Pedido ${pedido} copiado para o Discord` : `Não foi possível copiar. Anote o código ${pedido}`);
+    } finally {
+      orderBusy = false;
+      btn.disabled = false;
+    }
   });
 
   function resolveAdminAccount(rawUser) {
@@ -2366,18 +2531,27 @@
     if (session.access && !isSessionValid()) forceLogout('Sessão expirada. Entre novamente.');
   }, 15000);
 
-  document.querySelectorAll('[data-adm-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const isCat = btn.dataset.admTab === 'catalog';
-      document.getElementById('adm-tab-catalog').classList.toggle('hidden', !isCat);
-      document.getElementById('adm-tab-visual').classList.toggle('hidden', isCat);
-      document.getElementById('tab-btn-catalog').className = isCat
-        ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition'
-        : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
-      document.getElementById('tab-btn-visual').className = !isCat
-        ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#ff2a85]/20 to-[#f5b041]/20 border border-[#ff2a85]/45 text-white transition'
-        : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+  const TAB_NAMES = ['catalog', 'visual', 'coupons'];
+  const TAB_ON = {
+    catalog: 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition',
+    visual: 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#ff2a85]/20 to-[#f5b041]/20 border border-[#ff2a85]/45 text-white transition',
+    coupons: 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#f5b041]/20 to-[#00e5ff]/20 border border-[#f5b041]/45 text-white transition'
+  };
+  const TAB_OFF = 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+
+  function showTab(name) {
+    TAB_NAMES.forEach(t => {
+      document.getElementById('adm-tab-' + t).classList.toggle('hidden', t !== name);
+      document.getElementById('tab-btn-' + t).className = t === name ? TAB_ON[t] : TAB_OFF;
     });
+    if (name === 'coupons') {
+      fillCouponSelects();
+      loadCommerce(false);
+    }
+  }
+
+  document.querySelectorAll('[data-adm-tab]').forEach(btn => {
+    btn.addEventListener('click', () => showTab(btn.dataset.admTab));
   });
 
   function readVisualInput(id) {
@@ -2725,6 +2899,364 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(renderCatalog, 120);
   });
+
+  function cartPayload() {
+    return cart.map(c => ({ id: c.id, qty: c.qty }));
+  }
+
+  function cartSig() {
+    return JSON.stringify(cart.map(c => [c.id, c.qty]));
+  }
+
+  function rpc(name, args, token) {
+    return sbRequest('/rest/v1/rpc/' + name, { method: 'POST', json: args }, token);
+  }
+
+  function setCouponMsg(text, ok) {
+    const el = document.getElementById('cart-coupon-msg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('text-emerald-300', Boolean(text) && Boolean(ok));
+    el.classList.toggle('text-amber-300', Boolean(text) && !ok);
+    el.classList.toggle('text-slate-400', !text);
+  }
+
+  function scheduleCouponRevalidate() {
+    clearTimeout(couponTimer);
+    couponTimer = setTimeout(() => {
+      if (coupon && !couponBusy) applyCoupon(coupon.code, true);
+    }, 450);
+  }
+
+  function renderTotals() {
+    const subEl = document.getElementById('cart-subtotal');
+    const rowEl = document.getElementById('cart-discount-row');
+    const discEl = document.getElementById('cart-discount');
+    const totalEl = document.getElementById('cart-total');
+    const removeBtn = document.getElementById('btn-remove-coupon');
+    if (!subEl || !rowEl || !discEl || !totalEl) return;
+
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    if (cart.length === 0 && coupon) {
+      coupon = null;
+      setCouponMsg('', false);
+    }
+    const fresh = Boolean(coupon) && coupon.sig === cartSig();
+    subEl.textContent = money(subtotal);
+    totalEl.textContent = money(fresh ? coupon.total : subtotal);
+    rowEl.classList.toggle('hidden', !fresh);
+    if (fresh) discEl.textContent = '- ' + money(coupon.desconto);
+    if (removeBtn) removeBtn.classList.toggle('hidden', !coupon);
+    if (coupon && !fresh && !couponBusy) {
+      setCouponMsg('Recalculando o cupom...', true);
+      scheduleCouponRevalidate();
+    }
+  }
+
+  async function applyCoupon(rawCode, silent) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) { setCouponMsg('Digite o cupom', false); return false; }
+    if (!/^[A-Z0-9_-]{4,32}$/.test(code)) { setCouponMsg('Cupom inválido', false); return false; }
+    syncCartWithItems();
+    if (cart.length === 0) { setCouponMsg('Adicione itens antes de aplicar o cupom', false); return false; }
+    if (couponBusy) return false;
+
+    const sig = cartSig();
+    couponBusy = true;
+    const btn = document.getElementById('btn-apply-coupon');
+    if (btn) btn.disabled = true;
+    let ok = false;
+    try {
+      const r = await rpc('crp200_validar_cupom', { p_codigo: code, p_carrinho: cartPayload() });
+      const d = r.ok ? r.data : null;
+      if (d && d.ok) {
+        coupon = { code, subtotal: Number(d.subtotal), desconto: Number(d.desconto), total: Number(d.total), sig };
+        setCouponMsg(`Cupom ${code} aplicado: - ${money(coupon.desconto)}`, true);
+        ok = true;
+      } else {
+        coupon = null;
+        setCouponMsg(d && d.msg ? String(d.msg).slice(0, 120) : 'Não foi possível validar o cupom', false);
+      }
+    } catch (e) {
+      coupon = null;
+      setCouponMsg('Sem conexão. Cupom não aplicado.', false);
+    } finally {
+      couponBusy = false;
+      if (btn) btn.disabled = false;
+    }
+    renderTotals();
+    return ok;
+  }
+
+  function removeCoupon() {
+    coupon = null;
+    clearTimeout(couponTimer);
+    const input = document.getElementById('cart-coupon-input');
+    if (input) input.value = '';
+    setCouponMsg('', false);
+    renderTotals();
+  }
+
+  document.getElementById('btn-apply-coupon').addEventListener('click', () => {
+    applyCoupon(document.getElementById('cart-coupon-input').value, false);
+  });
+  document.getElementById('btn-remove-coupon').addEventListener('click', removeCoupon);
+  document.getElementById('cart-coupon-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); applyCoupon(e.target.value, false); }
+  });
+
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '-';
+    return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  }
+
+  function orderState(o) {
+    if (o.status === 'pendente' && new Date(o.expira_em).getTime() <= Date.now()) return 'expirado';
+    return o.status;
+  }
+
+  function fillCouponSelects() {
+    const cat = document.getElementById('c-cat');
+    const it = document.getElementById('c-item');
+    if (cat && !cat.options.length) {
+      cat.innerHTML = ITEM_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    }
+    if (it) {
+      const cur = it.value;
+      it.innerHTML = items.length
+        ? items.map(i => `<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('')
+        : '<option value="">Nenhum item cadastrado</option>';
+      if (cur) it.value = cur;
+    }
+  }
+
+  async function adminReq(path, opts) {
+    const token = await ensureToken();
+    if (!token) { forceLogout('Sessão expirada. Entre novamente.'); return null; }
+    return sbRequest(path, opts || {}, token);
+  }
+
+  async function loadCommerce(silent) {
+    if (!isSessionValid()) return;
+    try {
+      const [rc, ro] = await Promise.all([
+        adminReq('/rest/v1/crp200_coupons?select=*&order=criado_em.desc&limit=200'),
+        adminReq('/rest/v1/crp200_orders?select=*&order=criado_em.desc&limit=300')
+      ]);
+      if (!rc || !ro) return;
+      if (!rc.ok || !ro.ok) {
+        if (!silent) showToast('Não foi possível carregar cupons e pedidos: ' + errMsg(rc.ok ? ro : rc));
+        return;
+      }
+      commerce.coupons = Array.isArray(rc.data) ? rc.data : [];
+      commerce.orders = Array.isArray(ro.data) ? ro.data : [];
+      renderCommerce();
+    } catch (e) {
+      if (!silent) showToast('Erro de rede ao carregar cupons e pedidos');
+    }
+  }
+
+  function couponDesc(c) {
+    const parts = [c.tipo === 'percent' ? `${Number(c.valor)}%` : money(c.valor)];
+    if (Number(c.min_pedido) > 0) parts.push(`mínimo ${money(c.min_pedido)}`);
+    if (c.categoria) parts.push(`categoria ${c.categoria}`);
+    if (c.item_id) {
+      const it = items.find(i => i.id === c.item_id);
+      parts.push(`item ${it ? it.name : c.item_id}`);
+    }
+    if (c.expira_em) parts.push(`até ${fmtDate(c.expira_em)}`);
+    return parts.join(' - ');
+  }
+
+  function renderCommerce() {
+    const cList = document.getElementById('coupon-list');
+    const cCount = document.getElementById('coupon-count');
+    const oList = document.getElementById('order-list');
+    const filter = document.getElementById('order-filter');
+    if (!cList || !oList) return;
+
+    if (cCount) cCount.textContent = commerce.coupons.length;
+
+    if (commerce.coupons.length === 0) {
+      cList.innerHTML = `<div class="text-center font-mono-tech text-xs text-slate-500 py-6">Nenhum cupom criado</div>`;
+    } else {
+      cList.innerHTML = commerce.coupons.map(c => {
+        const conf = commerce.orders.filter(o => o.cupom === c.code && o.status === 'confirmado').length;
+        const pend = commerce.orders.filter(o => o.cupom === c.code && orderState(o) === 'pendente').length;
+        const limite = c.max_usos ? `/${c.max_usos}` : '';
+        const vencido = c.expira_em && new Date(c.expira_em).getTime() <= Date.now();
+        const tag = !c.ativo ? 'Desativado' : vencido ? 'Vencido' : 'Ativo';
+        const tagCls = !c.ativo || vencido ? 'status-esgotado' : 'status-disponivel';
+        return `
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-mono-tech font-bold text-sm text-[#00e5ff] truncate">${esc(c.code)} <span class="px-2 py-0.5 rounded-md text-[10px] uppercase border ${tagCls}">${tag}</span></div>
+              <div class="font-mono-tech text-[10px] text-slate-400">${esc(couponDesc(c))}</div>
+              <div class="font-mono-tech text-[10px] text-slate-500">Usos: ${conf}${limite}${pend ? ` (+${pend} pendente${pend > 1 ? 's' : ''})` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-cp-toggle="${esc(c.code)}" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold">${c.ativo ? 'Desativar' : 'Ativar'}</button>
+              <button type="button" data-cp-del="${esc(c.code)}" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    cList.querySelectorAll('[data-cp-toggle]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!requireSession()) return;
+        const c = commerce.coupons.find(x => x.code === btn.dataset.cpToggle);
+        if (!c) return;
+        const r = await adminReq('/rest/v1/crp200_coupons?code=eq.' + encodeURIComponent(c.code), { method: 'PATCH', json: { ativo: !c.ativo } });
+        if (!r) return;
+        if (!r.ok) return showToast('Não foi possível alterar: ' + errMsg(r));
+        showToast(c.ativo ? 'Cupom desativado' : 'Cupom ativado');
+        loadCommerce(true);
+      });
+    });
+    cList.querySelectorAll('[data-cp-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!requireSession()) return;
+        const code = btn.dataset.cpDel;
+        if (!window.confirm(`Excluir o cupom ${code}?`)) return;
+        const r = await adminReq('/rest/v1/crp200_coupons?code=eq.' + encodeURIComponent(code), { method: 'DELETE' });
+        if (!r) return;
+        if (!r.ok) {
+          const fk = r.status === 409 || /foreign key|violates/i.test(errMsg(r));
+          return showToast(fk ? 'Esse cupom já foi usado em pedidos. Use Desativar.' : 'Não foi possível excluir: ' + errMsg(r));
+        }
+        showToast('Cupom excluído');
+        loadCommerce(true);
+      });
+    });
+
+    const want = filter ? filter.value : 'pendente';
+    const orders = commerce.orders.filter(o => want === 'todos' || orderState(o) === want);
+    if (orders.length === 0) {
+      oList.innerHTML = `<div class="text-center font-mono-tech text-xs text-slate-500 py-6">Nenhum pedido nesta lista</div>`;
+      return;
+    }
+    oList.innerHTML = orders.map(o => {
+      const st = orderState(o);
+      const stCls = st === 'confirmado' ? 'status-disponivel' : st === 'pendente' ? 'status-breve' : 'status-esgotado';
+      const linhas = (Array.isArray(o.linhas) ? o.linhas : []).map(l => `${Number(l.qtd)}x ${clampText(l.nome, 60)}`).join(', ');
+      const acoes = st === 'pendente'
+        ? `<button type="button" data-od="${esc(o.codigo)}" data-st="confirmado" class="px-2.5 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 text-[10px] font-semibold text-emerald-300">Confirmar venda</button>
+           <button type="button" data-od="${esc(o.codigo)}" data-st="cancelado" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Cancelar</button>`
+        : st === 'confirmado'
+          ? `<button type="button" data-od="${esc(o.codigo)}" data-st="cancelado" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Cancelar</button>`
+          : `<button type="button" data-od="${esc(o.codigo)}" data-st="pendente" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold">Reabrir</button>`;
+      return `
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-mono-tech font-bold text-sm text-white">${esc(o.codigo)} <span class="px-2 py-0.5 rounded-md text-[10px] uppercase border ${stCls}">${esc(st)}</span></div>
+            <div class="font-syne font-bold text-sm text-[#00e5ff]">${money(o.total)}</div>
+          </div>
+          <div class="font-mono-tech text-[10px] text-slate-400">${esc(fmtDate(o.criado_em))}${o.cupom ? ` - cupom ${esc(o.cupom)} (- ${money(o.desconto)})` : ''}${o.decidido_por ? ` - ${esc(o.decidido_por)}` : ''}</div>
+          <div class="text-[11px] text-slate-300 leading-relaxed">${esc(linhas)}</div>
+          <div class="flex items-center gap-1.5 pt-1">${acoes}</div>
+        </div>
+      `;
+    }).join('');
+
+    oList.querySelectorAll('[data-od]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!requireSession()) return;
+        const status = btn.dataset.st;
+        const texto = status === 'confirmado' ? 'Confirmar esta venda?' : status === 'cancelado' ? 'Cancelar este pedido?' : 'Reabrir este pedido por mais 24 horas?';
+        if (!window.confirm(texto)) return;
+        const token = await ensureToken();
+        if (!token) { forceLogout('Sessão expirada. Entre novamente.'); return; }
+        const r = await rpc('crp200_pedido_status', { p_codigo: btn.dataset.od, p_status: status }, token);
+        if (!r.ok || !r.data || r.data.ok !== true) {
+          return showToast('Não foi possível atualizar: ' + (r.data && r.data.msg ? r.data.msg : errMsg(r)));
+        }
+        showToast('Pedido atualizado');
+        loadCommerce(true);
+      });
+    });
+  }
+
+  document.getElementById('order-filter').addEventListener('change', renderCommerce);
+  document.getElementById('btn-refresh-commerce').addEventListener('click', () => loadCommerce(false));
+  document.getElementById('c-scope').addEventListener('change', e => {
+    document.getElementById('c-cat-wrap').classList.toggle('hidden', e.target.value !== 'category');
+    document.getElementById('c-item-wrap').classList.toggle('hidden', e.target.value !== 'item');
+    fillCouponSelects();
+  });
+  document.getElementById('btn-gen-code').addEventListener('click', () => {
+    const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const buf = new Uint32Array(8);
+    window.crypto.getRandomValues(buf);
+    document.getElementById('c-code').value = Array.from(buf).map(n => chars[n % chars.length]).join('');
+  });
+
+  document.getElementById('coupon-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!requireSession()) return;
+    const code = document.getElementById('c-code').value.trim().toUpperCase();
+    const tipo = document.getElementById('c-type').value;
+    const valor = Number(document.getElementById('c-value').value);
+    const expRaw = document.getElementById('c-expires').value;
+    const maxRaw = document.getElementById('c-max').value.trim();
+    const minRaw = document.getElementById('c-min').value.trim();
+    const scope = document.getElementById('c-scope').value;
+
+    if (!/^[A-Z0-9_-]{4,32}$/.test(code)) return showToast('Código: 4 a 32 letras, números, - ou _');
+    if (!Number.isFinite(valor) || valor <= 0) return showToast('Valor do desconto inválido');
+    if (tipo === 'percent' && valor > 100) return showToast('A porcentagem não pode passar de 100');
+    let expira = null;
+    if (expRaw) {
+      const d = new Date(expRaw);
+      if (isNaN(d.getTime()) || d.getTime() <= Date.now()) return showToast('A validade precisa ser uma data futura');
+      expira = d.toISOString();
+    }
+    let maxUsos = null;
+    if (maxRaw) {
+      maxUsos = Math.floor(Number(maxRaw));
+      if (!Number.isFinite(maxUsos) || maxUsos < 1) return showToast('Limite de usos inválido');
+    }
+    let minPedido = 0;
+    if (minRaw) {
+      minPedido = Number(minRaw);
+      if (!Number.isFinite(minPedido) || minPedido < 0) return showToast('Pedido mínimo inválido');
+    }
+    let categoria = null;
+    let itemId = null;
+    if (scope === 'category') categoria = document.getElementById('c-cat').value;
+    if (scope === 'item') {
+      itemId = document.getElementById('c-item').value;
+      if (!itemId) return showToast('Escolha um item');
+    }
+
+    const btn = document.getElementById('btn-save-coupon');
+    btn.disabled = true;
+    try {
+      const r = await adminReq('/rest/v1/crp200_coupons', {
+        method: 'POST',
+        json: { code, tipo, valor, expira_em: expira, max_usos: maxUsos, min_pedido: minPedido, categoria, item_id: itemId }
+      });
+      if (!r) return;
+      if (!r.ok) return showToast(r.status === 409 ? 'Esse código de cupom já existe' : 'Não foi possível criar: ' + errMsg(r));
+      document.getElementById('coupon-form').reset();
+      document.getElementById('c-cat-wrap').classList.add('hidden');
+      document.getElementById('c-item-wrap').classList.add('hidden');
+      showToast(`Cupom ${code} criado`);
+      loadCommerce(true);
+    } catch (err) {
+      showToast('Erro de rede ao criar o cupom');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  setInterval(() => {
+    const tab = document.getElementById('adm-tab-coupons');
+    const dash = document.getElementById('adm-dash-modal');
+    if (tab && dash && !tab.classList.contains('hidden') && dash.classList.contains('is-open') && !document.hidden) loadCommerce(true);
+  }, 60000);
 
   LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   restoreSession();
