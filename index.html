@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://placehold.co https://hbnskrsnuwfflxqbcjew.supabase.co data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://hbnskrsnuwfflxqbcjew.supabase.co https://*.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://hbnskrsnuwfflxqbcjew.supabase.co data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://hbnskrsnuwfflxqbcjew.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>Carioca Roleplay #200 — Loja Oficial | Empresa Nexos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +46,6 @@
     .font-grotesk { font-family: 'Space Grotesk', 'Inter', sans-serif; }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
-    /* Custom Desktop Cursor */
     @media (hover: hover) and (pointer: fine) {
       body.has-custom-cursor,
       body.has-custom-cursor a,
@@ -90,7 +88,6 @@
       }
     }
 
-    /* Atmospheric Background Canvas */
     #atmos-canvas {
       position: fixed;
       inset: 0;
@@ -100,7 +97,6 @@
       pointer-events: none;
     }
 
-    /* Volumetric Aurora Orbs */
     .aurora-orb {
       position: fixed;
       border-radius: 50%;
@@ -112,7 +108,6 @@
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Subtle Film Grain & Vignette */
     .film-grain {
       position: fixed;
       inset: 0;
@@ -130,7 +125,6 @@
       background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(6, 7, 10, 0.78) 100%);
     }
 
-    /* Sophisticated Fixed Background Watermark: EMPRESA NEXOS */
     .nexos-watermark-layer {
       position: fixed;
       inset: -50%;
@@ -161,7 +155,6 @@
       text-transform: uppercase;
     }
 
-    /* Floating Metallic Corner Badge */
     .nexos-corner-badge {
       position: fixed;
       bottom: 18px;
@@ -183,7 +176,6 @@
       transform: translateX(140%);
     }
 
-    /* Glassmorphism Surface */
     .glass-panel {
       background: var(--glass-surface);
       backdrop-filter: blur(20px);
@@ -194,7 +186,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
 
-    /* Cinematic Intro Splash */
     #intro-splash {
       position: fixed;
       inset: 0;
@@ -228,7 +219,6 @@
     @keyframes spinCW { to { transform: rotate(360deg); } }
     @keyframes spinCCW { to { transform: rotate(-360deg); } }
 
-    /* Official Circular Logo Glow & 3D Hover */
     .logo-neon-pulse {
       animation: logoGlowPulse 2.8s ease-in-out infinite alternate;
     }
@@ -245,7 +235,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 48px rgba(0, 229, 255, 0.55);
     }
 
-    /* Bulletproof Logo Image Fallback */
     .logo-slot {
       position: relative;
       overflow: hidden;
@@ -277,7 +266,6 @@
       pointer-events: none;
     }
 
-    /* Hero Gradient Text */
     .aaa-gradient-text {
       background: linear-gradient(120deg, #ffffff 10%, var(--accent-cyan) 42%, var(--accent-magenta) 72%, var(--accent-gold) 100%);
       background-size: 220% auto;
@@ -288,7 +276,6 @@
     }
     @keyframes textShimmer { to { background-position: 220% center; } }
 
-    /* Staggered Reveal */
     .reveal-item {
       opacity: 0;
       transform: translateY(26px);
@@ -300,7 +287,6 @@
       transform: translateY(0);
     }
 
-    /* Buttons: Shimmer + Ripple */
     .btn-primary-aaa {
       position: relative;
       overflow: hidden;
@@ -350,7 +336,6 @@
       to { transform: scale(4); opacity: 0; }
     }
 
-    /* 3D Interactive Spotlight Card */
     .card-3d-stage { perspective: 1200px; }
     .card-3d {
       position: relative;
@@ -383,7 +368,6 @@
     }
     .card-3d:hover .card-3d-glare { opacity: 1; }
 
-    /* Sliding Category Pill Indicator */
     #category-indicator {
       position: absolute;
       top: 4px;
@@ -398,13 +382,11 @@
       z-index: 0;
     }
 
-    /* Radar Empty State Sweep */
     .radar-sweep-cone {
       transform-origin: center center;
       animation: spinCW 3.4s linear infinite;
     }
 
-    /* Micro icon animations */
     .icon-spin-slow:hover svg {
       transform: rotate(90deg);
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -414,7 +396,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* Modals & Drawer */
     .modal-backdrop {
       opacity: 0;
       visibility: hidden;
@@ -442,7 +423,6 @@
       transform: translateX(0);
     }
 
-    /* Toast with Progress Bar */
     #toast-stack {
       position: fixed;
       top: 84px;
@@ -484,7 +464,6 @@
       to { transform: scaleX(0); }
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #06070a; }
     ::-webkit-scrollbar-thumb {
@@ -492,7 +471,6 @@
       border-radius: 99px;
     }
 
-    /* Status Pill Colors */
     .status-disponivel { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
     .status-esgotado { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
     .status-breve { background: rgba(245, 176, 65, 0.14); color: #fcd34d; border-color: rgba(245, 176, 65, 0.35); }
@@ -500,11 +478,9 @@
 </head>
 <body class="has-custom-cursor antialiased selection:bg-cyan-400 selection:text-black">
 
-  <!-- Custom Desktop Cursor -->
   <div id="cursor-dot" class="hidden md:block"></div>
   <div id="cursor-ring" class="hidden md:block"></div>
 
-  <!-- Background Atmosphere Layers -->
   <canvas id="atmos-canvas"></canvas>
   <div id="orb-1" class="aurora-orb w-[520px] h-[520px] -top-40 -left-32 bg-[#00e5ff]"></div>
   <div id="orb-2" class="aurora-orb w-[560px] h-[560px] top-1/4 -right-40 bg-[#ff2a85]"></div>
@@ -512,10 +488,8 @@
   <div class="film-grain"></div>
   <div class="vignette-overlay"></div>
 
-  <!-- Fixed Diagonal Watermark: EMPRESA NEXOS -->
   <div id="nexos-watermark" class="nexos-watermark-layer" aria-hidden="true"></div>
 
-  <!-- Cinematic Intro Splash -->
   <div id="intro-splash" role="dialog" aria-label="Abertura Carioca Roleplay 200">
     <div class="relative w-36 h-36 flex items-center justify-center mb-7">
       <svg class="splash-ring-outer absolute inset-0 w-full h-full" viewBox="0 0 120 120" fill="none">
@@ -571,13 +545,11 @@
     </button>
   </div>
 
-  <!-- Toast Stack -->
   <div id="toast-stack" aria-live="polite"></div>
 
-  <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
     <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
+      
       <a href="#hero" class="flex items-center gap-3 group">
         <div class="w-10 h-10 rounded-full p-[1.5px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] shadow-[0_0_16px_rgba(0,229,255,0.35)] group-hover:scale-105 transition">
           <div class="logo-slot w-full h-full border border-[#06070a]">
@@ -609,7 +581,6 @@
         </div>
       </a>
 
-      <!-- Actions -->
       <div class="flex items-center gap-2">
         <button type="button" id="btn-open-cart" class="icon-lift relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#00e5ff]/45 text-xs font-semibold text-white transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -634,7 +605,6 @@
 
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-28">
 
-    <!-- HERO SECTION -->
     <section id="hero" class="pt-12 sm:pt-20 pb-14 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 text-center lg:text-left reveal-item">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#00e5ff] mb-6">
@@ -666,7 +636,6 @@
           </button>
         </div>
 
-        <!-- Telemetry Counters -->
         <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
           <div class="glass-panel rounded-2xl p-3.5 text-center border-white/[0.07]">
             <div id="stat-total-items" class="font-syne text-2xl font-bold text-[#00e5ff]">0</div>
@@ -683,7 +652,6 @@
         </div>
       </div>
 
-      <!-- Official Circular Logo 3D Showcase -->
       <div class="lg:col-span-5 hidden lg:flex items-center justify-center reveal-item">
         <div class="relative w-80 h-80 flex items-center justify-center">
           <div class="absolute inset-0 rounded-full border border-[#00e5ff]/25 splash-ring-outer"></div>
@@ -713,7 +681,6 @@
       </div>
     </section>
 
-    <!-- CATALOG SECTION -->
     <section id="catalogo" class="pt-4 reveal-item">
       <div class="glass-panel rounded-3xl p-4 sm:p-6 mb-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
@@ -721,7 +688,7 @@
             <h2 class="font-syne text-xl sm:text-2xl font-bold text-white tracking-tight">Catálogo Oficial</h2>
             <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Filtre por categoria ou pesquise em tempo real.</p>
           </div>
-          <!-- Real-time Search -->
+          
           <div class="relative w-full md:w-80">
             <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -735,16 +702,14 @@
           </div>
         </div>
 
-        <!-- Category Filter Tabs with Sliding Pill -->
         <div class="relative overflow-x-auto pb-1">
           <div id="category-bar" class="relative inline-flex items-center p-1 rounded-2xl bg-black/40 border border-white/[0.06] min-w-max">
             <div id="category-indicator"></div>
-            <!-- Buttons injected by JS -->
+            
           </div>
         </div>
       </div>
 
-      <!-- Cinematic Radar Empty State -->
       <div id="empty-state" class="glass-panel rounded-3xl p-8 sm:p-16 text-center relative overflow-hidden">
         <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
           <div class="relative w-44 h-44 mb-8 flex items-center justify-center">
@@ -787,11 +752,9 @@
         </div>
       </div>
 
-      <!-- Dynamic 3D Items Grid -->
       <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
     </section>
 
-    <!-- Footer with EMPRESA NEXOS Emblem -->
     <footer class="mt-24 pt-10 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
         <div class="font-syne font-bold text-sm text-white tracking-wide">CARIOCA ROLEPLAY #200</div>
@@ -811,7 +774,6 @@
     </footer>
   </main>
 
-  <!-- Fixed Subtle Bottom-Right Watermark Seal -->
   <div class="nexos-corner-badge hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-[#f5b041]/25 nexos-shimmer-btn">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
       <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#f5b041" stroke-width="2"/>
@@ -819,7 +781,6 @@
     <span class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-slate-300">EMPRESA NEXOS</span>
   </div>
 
-  <!-- Cart Slide-Over Drawer -->
   <div id="cart-drawer" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
     <div class="drawer-panel w-full max-w-md h-full glass-panel border-l border-white/10 flex flex-col">
       <div class="p-5 border-b border-white/[0.08] flex items-center justify-between">
@@ -847,7 +808,6 @@
     </div>
   </div>
 
-  <!-- Admin Auth Modal -->
   <div id="adm-auth-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="modal-spring glass-panel rounded-3xl w-full max-w-sm p-7 border-white/15">
       <div class="flex items-center justify-between mb-5">
@@ -878,10 +838,9 @@
     </div>
   </div>
 
-  <!-- Admin Dashboard Modal -->
   <div id="adm-dash-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="modal-spring glass-panel rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col border-white/15 overflow-hidden my-auto">
-      <!-- Top Bar -->
+      
       <div class="p-4 sm:p-5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-black/30">
         <div>
           <h2 class="font-syne text-lg sm:text-xl font-bold text-white">Painel Administrativo</h2>
@@ -897,13 +856,13 @@
             <span>Importar</span>
             <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
           </label>
+          <button type="button" id="btn-logout-adm" class="btn-ghost-aaa px-3 py-2 rounded-xl text-xs font-medium">Sair</button>
           <button type="button" id="btn-close-dash" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-rose-500/25 border border-white/15 hover:border-rose-500/40 text-xs font-semibold text-white transition">
             Fechar
           </button>
         </div>
       </div>
 
-      <!-- Admin Navigation Tabs -->
       <div class="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] bg-black/20 flex items-center gap-2">
         <button type="button" id="tab-btn-catalog" data-adm-tab="catalog" class="px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition">
           Catálogo de Itens
@@ -913,9 +872,8 @@
         </button>
       </div>
 
-      <!-- Content: Catalog Tab -->
       <div id="adm-tab-catalog" class="flex-1 overflow-y-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
-        <!-- Form Column -->
+        
         <div class="lg:col-span-5 space-y-5">
           <form id="adm-form" class="p-4 sm:p-5 rounded-2xl bg-black/40 border border-white/[0.08] space-y-4">
             <input type="hidden" id="edit-id" value="" />
@@ -990,17 +948,15 @@
             </div>
           </form>
 
-          <!-- Change Password -->
           <div class="p-4 rounded-2xl bg-black/40 border border-white/[0.08]">
             <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#f5b041] mb-2.5">Alterar Senha ADM</div>
             <div class="flex gap-2">
-              <input type="password" id="new-pin-input" placeholder="Nova senha (min. 4 chars)" class="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#f5b041] focus:outline-none" />
+              <input type="password" id="new-pin-input" placeholder="Nova senha (min. 10 caracteres)" class="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#f5b041] focus:outline-none" />
               <button type="button" id="btn-update-pin" class="btn-ghost-aaa px-4 py-2 rounded-xl text-xs font-semibold">Salvar</button>
             </div>
           </div>
         </div>
 
-        <!-- Preview & List Column -->
         <div class="lg:col-span-7 space-y-5">
           <div class="p-4 rounded-2xl bg-black/40 border border-white/[0.08]">
             <div class="font-mono-tech text-[10px] uppercase tracking-widest text-slate-400 mb-3">Pré-visualização 3D em Tempo Real</div>
@@ -1017,10 +973,9 @@
         </div>
       </div>
 
-      <!-- Content: Visual Identity Tab -->
       <div id="adm-tab-visual" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- 1. Splash Screen Photo -->
+          
           <div class="p-5 rounded-2xl bg-black/40 border border-white/[0.08] flex flex-col gap-5">
             <div class="flex items-center justify-between">
               <div>
@@ -1030,7 +985,6 @@
               <span class="px-2.5 py-1 rounded-full font-mono-tech text-[9px] uppercase bg-[#00e5ff]/10 border border-[#00e5ff]/30 text-[#00e5ff]">Neon</span>
             </div>
 
-            <!-- Real-time Circular Preview -->
             <div class="flex items-center justify-center py-4">
               <div class="relative w-32 h-32 flex items-center justify-center">
                 <svg class="splash-ring-outer absolute inset-0 w-full h-full" viewBox="0 0 120 120" fill="none">
@@ -1081,7 +1035,6 @@
             </div>
           </div>
 
-          <!-- 2. Hero & Header 3D Logo -->
           <div class="p-5 rounded-2xl bg-black/40 border border-white/[0.08] flex flex-col gap-5">
             <div class="flex items-center justify-between">
               <div>
@@ -1091,7 +1044,6 @@
               <span class="px-2.5 py-1 rounded-full font-mono-tech text-[9px] uppercase bg-[#ff2a85]/10 border border-[#ff2a85]/30 text-[#ff2a85]">3D Orbit</span>
             </div>
 
-            <!-- Real-time 3D Circular Preview -->
             <div class="flex items-center justify-center py-4">
               <div class="relative w-32 h-32 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-full border border-[#00e5ff]/30 splash-ring-outer"></div>
@@ -1140,8 +1092,7 @@
               </button>
             </div>
           </div>
-        
-          <!-- 3. Supabase Cloud Sync -->
+
           <div class="md:col-span-2 p-5 rounded-2xl bg-black/40 border border-[#00e5ff]/25 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -1165,9 +1116,7 @@
               <button type="button" id="btn-pull-supabase" class="btn-ghost-aaa px-4 py-2.5 rounded-xl font-grotesk text-xs font-semibold">Puxar do Supabase</button>
               <button type="button" id="btn-push-supabase" class="btn-ghost-aaa px-4 py-2.5 rounded-xl font-grotesk text-xs font-semibold">Enviar Catálogo + Visual</button>
             </div>
-            <p class="font-mono-tech text-[10px] text-slate-400 leading-relaxed">
-              Tabelas esperadas no Supabase: <span class="text-[#00e5ff]">crp200_items</span> (id, data jsonb, updated_at) e <span class="text-[#00e5ff]">crp200_visual</span> (id, data jsonb, updated_at). Em site estático, o filtro de contas (Polar / Darkizin) roda no cliente; para segurança total, use Supabase Auth + RLS.
-            </p>
+            <p class="font-mono-tech text-[10px] text-slate-400 leading-relaxed">Catálogo e visual ficam nas tabelas <span class="text-[#00e5ff]">crp200_items</span> e <span class="text-[#00e5ff]">crp200_visual</span>. Fotos ficam no Storage <span class="text-[#00e5ff]">crp200-imagens</span>. Só contas administradoras do Supabase Auth conseguem gravar; qualquer visitante só lê.</p>
           </div>
 
         </div>
@@ -1176,1108 +1125,1631 @@
   </div>
 
   <script>
-    (function () {
-      'use strict';
+(function () {
+  'use strict';
 
-      const KEY_ITEMS = 'crp200_nexos_items_v2';
-      const KEY_CART = 'crp200_nexos_cart_v2';
-      const KEY_CREDS = 'crp200_nexos_creds_v1';
-      const KEY_VISUAL = 'crp200_nexos_visual_v1';
-      const KEY_SB = 'crp200_nexos_sb_v1';
+  if (window.top !== window.self) {
+    try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; }
+    return;
+  }
 
-      const DEFAULT_BRAND_IMG = '1000150285.jpg';
-      const DEFAULT_SB_URL = 'https://hbnskrsnuwfflxqbcjew.supabase.co';
-      const DEFAULT_SB_KEY = 'sb_publishable_VBS_a-TGlDqnORf_POdPag_6MYu-8Ib';
+  const SB_URL = 'https://hbnskrsnuwfflxqbcjew.supabase.co';
+  const SB_KEY = 'sb_publishable_VBS_a-TGlDqnORf_POdPag_6MYu-8Ib';
+  const BUCKET = 'crp200-imagens';
 
-      const CATEGORIES = ['Todos', 'VIP', 'Veículos', 'Armas', 'Mansões', 'Combos', 'Especiais'];
-      const FALLBACK_IMG = 'https://placehold.co/640x380/0b0e14/00e5ff?text=CARIOCA+RP+%23200';
+  const KEY_ITEMS = 'crp200_nexos_items_v2';
+  const KEY_CART = 'crp200_nexos_cart_v2';
+  const KEY_VISUAL = 'crp200_nexos_visual_v1';
+  const KEY_SEC = 'crp200_nexos_sec_v2';
+  const KEY_SESSION = 'crp200_nexos_session_v1';
+  const LEGACY_KEYS = ['crp200_nexos_creds_v1', 'crp200_nexos_sb_v1', 'crp200_nexos_sec_v1'];
 
-      const KEY_SEC = 'crp200_nexos_sec_v1';
-      const MAX_ATTEMPTS = 5;
-      const LOCKOUT_MS = 10 * 60 * 1000; // 10 minutos
-      const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutos
+  const DEFAULT_BRAND_IMG = '1000150285.jpg';
+  const CATEGORIES = ['Todos', 'VIP', 'Veículos', 'Armas', 'Mansões', 'Combos', 'Especiais'];
+  const ITEM_CATS = CATEGORIES.filter(c => c !== 'Todos');
+  const STATUSES = ['Disponível', 'Esgotado', 'Em Breve'];
+  const FALLBACK_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">' +
+    '<rect width="640" height="380" fill="#0b0e14"/>' +
+    '<rect x="1" y="1" width="638" height="378" fill="none" stroke="#00e5ff" stroke-opacity="0.25"/>' +
+    '<text x="320" y="196" fill="#00e5ff" font-family="monospace" font-size="22" text-anchor="middle" letter-spacing="4">CARIOCA RP #200</text>' +
+    '</svg>'
+  );
 
-      // Contas Donos (identificadores normalizados + hash SHA-256 de senha, sem senha em texto puro)
-      const OWNER_ACCOUNTS = {
-        polar: { label: 'Polar', aliases: ['polar', 'benjamim', 'fx_ryan082', '8431751698', '#donos', 'donos'] },
-        darkizin: { label: 'Darkizin', aliases: ['darkizin', 'dkzin', 'ceo dkzin', 'fxrp'] }
-      };
+  const MAX_ITEMS = 300;
+  const MAX_ATTEMPTS = 5;
+  const LOCKOUT_MS = 10 * 60 * 1000;
+  const SESSION_TTL_MS = 30 * 60 * 1000;
+  const MAX_PAYLOAD_CHARS = 1400000;
 
-      let items = readStore(KEY_ITEMS, []);
-      let cart = readStore(KEY_CART, []);
-      let creds = readStore(KEY_CREDS, {
-        polar: '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
-        darkizin: '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6'
-      });
-      let secState = readStore(KEY_SEC, { failed: 0, lockUntil: 0, auditLog: [] });
-      let sessionExpiresAt = 0;
+  const ACCOUNTS = {
+    polar: {
+      label: 'Polar',
+      email: 'polar@crp200.app',
+      aliases: ['polar', 'benjamim', 'fx_ryan082', '8431751698', '#donos', 'donos']
+    },
+    darkizin: {
+      label: 'Darkizin',
+      email: 'darkizin@crp200.app',
+      aliases: ['darkizin', 'dkzin', 'ceo dkzin', 'fxrp']
+    }
+  };
 
-      async function sha256(text) {
-        const data = new TextEncoder().encode(String(text || ''));
-        if (window.crypto && window.crypto.subtle) {
-          const buf = await window.crypto.subtle.digest('SHA-256', data);
-          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-        // Fallback determinístico caso ambiente não tenha subtle
-        let h = 2166136261;
-        for (let i = 0; i < data.length; i++) {
-          h ^= data[i];
-          h = Math.imul(h, 16777619);
-        }
-        return (h >>> 0).toString(16).padStart(8, '0');
+  let quotaWarned = false;
+
+  function readStore(k, fb) {
+    try {
+      const v = localStorage.getItem(k);
+      return v ? JSON.parse(v) : fb;
+    } catch (e) { return fb; }
+  }
+
+  function writeStore(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+      return true;
+    } catch (e) {
+      if (!quotaWarned) {
+        quotaWarned = true;
+        showToast('Armazenamento do navegador cheio. Os dados ficam só na nuvem.');
+      }
+      return false;
+    }
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function money(v) {
+    return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function uid() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    return 'crp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  function clampText(v, max) {
+    return String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
+  }
+
+  function sanitizeUrl(raw) {
+    const val = String(raw == null ? '' : raw).trim();
+    if (!val) return '';
+    if (val.startsWith('data:image/')) {
+      const ok = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(val);
+      return ok && val.length < 3000000 ? val : '';
+    }
+    if (val.length > 2048) return '';
+    if (/^[a-zA-Z0-9._-]+\.(png|jpe?g|webp|gif)$/i.test(val)) return val;
+    try {
+      const u = new URL(val);
+      return u.protocol === 'https:' ? u.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function normalizeItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const name = clampText(raw.name, 80);
+    if (!name) return null;
+    const price = Number(raw.price);
+    return {
+      id: clampText(raw.id, 64) || uid(),
+      name,
+      category: ITEM_CATS.includes(raw.category) ? raw.category : 'Especiais',
+      price: Number.isFinite(price) && price >= 0 ? Math.min(Math.round(price * 100) / 100, 10000000) : 0,
+      status: STATUSES.includes(raw.status) ? raw.status : 'Em Breve',
+      featured: raw.featured === true,
+      image: sanitizeUrl(raw.image),
+      description: clampText(raw.description, 600),
+      updatedBy: clampText(raw.updatedBy, 32)
+    };
+  }
+
+  function normalizeList(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const r of list.slice(0, MAX_ITEMS)) {
+      const it = normalizeItem(r);
+      if (!it || seen.has(it.id)) continue;
+      seen.add(it.id);
+      out.push(it);
+    }
+    return out;
+  }
+
+  function normalizeVisual(raw) {
+    const v = raw && typeof raw === 'object' ? raw : {};
+    return {
+      splashImg: sanitizeUrl(v.splashImg) || DEFAULT_BRAND_IMG,
+      heroImg: sanitizeUrl(v.heroImg) || DEFAULT_BRAND_IMG,
+      updatedBy: clampText(v.updatedBy, 32)
+    };
+  }
+
+  let items = normalizeList(readStore(KEY_ITEMS, []));
+  let cart = Array.isArray(readStore(KEY_CART, [])) ? readStore(KEY_CART, []) : [];
+  let visualConfig = normalizeVisual(readStore(KEY_VISUAL, {}));
+  let secState = readStore(KEY_SEC, { failed: 0, lockUntil: 0 });
+  if (!secState || typeof secState !== 'object') secState = { failed: 0, lockUntil: 0 };
+
+  let activeCategory = 'Todos';
+  let searchQuery = '';
+  let pulledOnce = false;
+  let loginBusy = false;
+  let emptyCloudHinted = false;
+
+  const session = { access: '', refresh: '', exp: 0, label: '', uid: '', last: 0 };
+  const cloud = { itemsRev: null, visualRev: null };
+  const dirty = { items: false, visual: false };
+  const forceRev = { items: false, visual: false };
+  let pushRunning = false;
+  let pushPromise = Promise.resolve(true);
+
+  function saveSession() {
+    try { sessionStorage.setItem(KEY_SESSION, JSON.stringify(session)); } catch (e) {}
+  }
+
+  function clearSession() {
+    session.access = '';
+    session.refresh = '';
+    session.exp = 0;
+    session.label = '';
+    session.uid = '';
+    session.last = 0;
+    try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
+  }
+
+  function restoreSession() {
+    try {
+      const raw = sessionStorage.getItem(KEY_SESSION);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (s && typeof s.access === 'string' && s.access && Date.now() < Number(s.last) + SESSION_TTL_MS) {
+        session.access = s.access;
+        session.refresh = String(s.refresh || '');
+        session.exp = Number(s.exp) || 0;
+        session.label = clampText(s.label, 32);
+        session.uid = String(s.uid || '');
+        session.last = Number(s.last) || Date.now();
+      } else {
+        sessionStorage.removeItem(KEY_SESSION);
+      }
+    } catch (e) {}
+  }
+
+  function isSessionValid() {
+    return Boolean(session.access) && Date.now() < session.last + SESSION_TTL_MS;
+  }
+
+  function touchSession() {
+    session.last = Date.now();
+    saveSession();
+  }
+
+  function adminName() {
+    return session.label || 'ADM';
+  }
+
+  function closeAllAdminModals() {
+    const dash = document.getElementById('adm-dash-modal');
+    if (dash) dash.classList.remove('is-open');
+  }
+
+  function forceLogout(msg) {
+    clearSession();
+    closeAllAdminModals();
+    if (msg) showToast(msg);
+    openAdm();
+  }
+
+  function requireSession() {
+    if (isSessionValid()) {
+      touchSession();
+      return true;
+    }
+    forceLogout('Sessão expirada. Entre novamente.');
+    return false;
+  }
+
+  async function sbRequest(path, opts, token) {
+    const o = opts || {};
+    const headers = Object.assign({ apikey: SB_KEY }, o.headers || {});
+    if (token) headers.Authorization = 'Bearer ' + token;
+    let body;
+    if (o.json !== undefined) {
+      headers['Content-Type'] = 'application/json';
+      body = JSON.stringify(o.json);
+    }
+    const res = await fetch(SB_URL + path, { method: o.method || 'GET', headers, body });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+    return { ok: res.ok, status: res.status, data };
+  }
+
+  function errMsg(res) {
+    const d = res && res.data;
+    const m = d && typeof d === 'object' ? (d.message || d.msg || d.error_description || d.error) : '';
+    return m ? String(m).slice(0, 90) : 'Erro HTTP ' + (res ? res.status : '?');
+  }
+
+  async function ensureToken() {
+    if (!session.access) return '';
+    if (Date.now() < session.exp - 60000) return session.access;
+    if (!session.refresh) { clearSession(); return ''; }
+    try {
+      const r = await sbRequest('/auth/v1/token?grant_type=refresh_token', { method: 'POST', json: { refresh_token: session.refresh } });
+      if (r.ok && r.data && r.data.access_token) {
+        session.access = r.data.access_token;
+        session.refresh = r.data.refresh_token || session.refresh;
+        session.exp = Date.now() + (Number(r.data.expires_in) || 3600) * 1000;
+        saveSession();
+        return session.access;
+      }
+    } catch (e) {}
+    clearSession();
+    return '';
+  }
+
+  function setSbPill(ok, label) {
+    const pill = document.getElementById('supabase-status-pill');
+    if (!pill) return;
+    pill.textContent = label;
+    pill.className = ok
+      ? 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-emerald-500/15 border border-emerald-500/35 text-emerald-300'
+      : 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-amber-500/15 border border-amber-500/35 text-amber-300';
+  }
+
+  function hasDirty() {
+    return dirty.items || dirty.visual;
+  }
+
+  async function pullFromCloud(silent, manual) {
+    if (pushRunning || hasDirty()) return false;
+    try {
+      const [ri, rv] = await Promise.all([
+        sbRequest('/rest/v1/crp200_items?id=eq.main&select=data,rev'),
+        sbRequest('/rest/v1/crp200_visual?id=eq.main&select=data,rev')
+      ]);
+      if (!ri.ok && !rv.ok) {
+        setSbPill(false, ri.status === 404 ? 'Tabela Ausente' : 'Offline / RLS');
+        if (!silent) showToast('Falha ao ler a nuvem: ' + errMsg(ri));
+        return false;
       }
 
-      function sanitizeUrl(raw) {
-        const val = String(raw || '').trim();
-        if (!val) return '';
-        if (val.startsWith('data:image/')) {
-          const okMime = /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(val);
-          return okMime && val.length < 2500000 ? val : '';
-        }
-        try {
-          const u = new URL(val, window.location.origin);
-          if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
-          return '';
-        } catch (e) {
-          return /^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif)$/i.test(val) ? val : '';
-        }
-      }
+      let emptyCloud = false;
 
-      function isSafeSupabaseUrl(raw) {
-        try {
-          const u = new URL(String(raw || '').trim());
-          return u.protocol === 'https:' && u.hostname.endsWith('.supabase.co');
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function recordAudit(actor, action) {
-        const entry = {
-          actor: String(actor || 'Sistema').slice(0, 32),
-          action: String(action || '').slice(0, 80),
-          at: new Date().toISOString()
-        };
-        secState.auditLog = [entry, ...(secState.auditLog || [])].slice(0, 25);
-        writeStore(KEY_SEC, secState);
-      }
-
-      function isSessionValid() {
-        return isAuthed && Date.now() < sessionExpiresAt;
-      }
-
-      function touchSession() {
-        sessionExpiresAt = Date.now() + SESSION_TTL_MS;
-      }
-      let visualConfig = readStore(KEY_VISUAL, {
-        splashImg: DEFAULT_BRAND_IMG,
-        heroImg: DEFAULT_BRAND_IMG,
-        updatedBy: ''
-      });
-      let sbConfig = readStore(KEY_SB, {
-        url: DEFAULT_SB_URL,
-        key: DEFAULT_SB_KEY
-      });
-
-      let activeCategory = 'Todos';
-      let searchQuery = '';
-      let isAuthed = false;
-      let activeAdminName = '';
-
-      function readStore(k, fb) {
-        try {
-          const v = localStorage.getItem(k);
-          return v ? JSON.parse(v) : fb;
-        } catch (e) { return fb; }
-      }
-      function writeStore(k, v) {
-        try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-      }
-
-      function esc(str) {
-        return String(str || '').replace(/[&<>"']/g, c => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[c]));
-      }
-
-      function money(v) {
-        return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      }
-
-      function statusClass(s) {
-        if (s === 'Disponível') return 'status-disponivel';
-        if (s === 'Esgotado') return 'status-esgotado';
-        return 'status-breve';
-      }
-
-      function showToast(msg) {
-        const stack = document.getElementById('toast-stack');
-        if (!stack) return;
-        const el = document.createElement('div');
-        el.className = 'toast-card';
-        el.innerHTML = `
-          <div class="flex items-center gap-2.5 text-xs font-medium text-white">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>${esc(msg)}</span>
-          </div>
-          <div class="toast-progress"></div>
-        `;
-        stack.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateX(20px)';
-          el.style.transition = 'all 0.25s ease';
-          setTimeout(() => el.remove(), 260);
-        }, 3000);
-      }
-
-      function copyText(txt) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        }
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch (e) {}
-      }
-
-      // Supabase REST helpers (with graceful fallback to localStorage)
-      function getSbHeaders() {
-        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
-        return {
-          'Content-Type': 'application/json',
-          'apikey': key,
-          'Authorization': `Bearer ${key}`,
-          'Prefer': 'resolution=merge-duplicates,return=representation'
-        };
-      }
-
-      function setSbPill(ok, label) {
-        const pill = document.getElementById('supabase-status-pill');
-        if (!pill) return;
-        pill.textContent = label;
-        pill.className = ok
-          ? 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-emerald-500/15 border border-emerald-500/35 text-emerald-300'
-          : 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-amber-500/15 border border-amber-500/35 text-amber-300';
-      }
-
-      async function pullFromSupabase(silent) {
-        const rawUrl = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
-        const url = isSafeSupabaseUrl(rawUrl) ? rawUrl : '';
-        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
-        if (!url || !key) {
-          setSbPill(false, 'Local Only');
-          return false;
-        }
-        try {
-          const [resItems, resVis] = await Promise.all([
-            fetch(`${url}/rest/v1/crp200_items?id=eq.main&select=data`, { headers: getSbHeaders() }),
-            fetch(`${url}/rest/v1/crp200_visual?id=eq.main&select=data`, { headers: getSbHeaders() })
-          ]);
-          if (!resItems.ok && !resVis.ok) {
-            setSbPill(false, 'Offline / RLS');
-            return false;
-          }
-          if (resItems.ok) {
-            const rows = await resItems.json();
-            if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].data)) {
-              items = rows[0].data;
+      if (ri.ok && Array.isArray(ri.data)) {
+        const row = ri.data[0];
+        if (row) {
+          cloud.itemsRev = Number(row.rev);
+          const list = normalizeList(row.data);
+          if (list.length === 0 && items.length > 0) {
+            if (manual && window.confirm('A nuvem está vazia e este navegador tem itens. Puxar vai apagar os itens deste navegador. Continuar?')) {
+              items = [];
               writeStore(KEY_ITEMS, items);
+            } else {
+              emptyCloud = true;
             }
+          } else {
+            items = list;
+            writeStore(KEY_ITEMS, items);
           }
-          if (resVis.ok) {
-            const rows = await resVis.json();
-            if (Array.isArray(rows) && rows[0] && rows[0].data && typeof rows[0].data === 'object') {
-              visualConfig = { ...visualConfig, ...rows[0].data };
-              writeStore(KEY_VISUAL, visualConfig);
-              applyVisualIdentity();
-            }
+        } else {
+          cloud.itemsRev = null;
+          if (items.length > 0) emptyCloud = true;
+        }
+      }
+
+      if (rv.ok && Array.isArray(rv.data)) {
+        const row = rv.data[0];
+        if (row) {
+          cloud.visualRev = Number(row.rev);
+          if (row.data && typeof row.data === 'object' && Object.keys(row.data).length > 0) {
+            visualConfig = normalizeVisual(row.data);
+            writeStore(KEY_VISUAL, visualConfig);
           }
-          setSbPill(true, 'Conectado');
-          renderCatalog();
-          renderAdmList();
-          if (!silent) showToast('Sincronizado com Supabase');
-          return true;
-        } catch (e) {
-          setSbPill(false, 'Modo Local');
-          if (!silent) showToast('Falha no Supabase — usando cache local');
-          return false;
+        } else {
+          cloud.visualRev = null;
         }
       }
 
-      async function pushToSupabase(silent) {
-        const rawUrl = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
-        const url = isSafeSupabaseUrl(rawUrl) ? rawUrl : '';
-        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
-        if (!url || !key) {
-          setSbPill(false, 'Local Only');
-          return false;
+      pulledOnce = true;
+      applyVisualIdentity();
+      renderCatalog();
+      renderAdmList();
+      renderCart();
+
+      if (emptyCloud) {
+        setSbPill(false, 'Nuvem Vazia');
+        if (isSessionValid() && !emptyCloudHinted) {
+          emptyCloudHinted = true;
+          showToast('A nuvem está vazia e este navegador tem itens. Toque em Enviar Catálogo + Visual.');
         }
-        const now = new Date().toISOString();
-        try {
-          const [r1, r2] = await Promise.all([
-            fetch(`${url}/rest/v1/crp200_items`, {
-              method: 'POST',
-              headers: getSbHeaders(),
-              body: JSON.stringify({ id: 'main', data: items, updated_at: now })
-            }),
-            fetch(`${url}/rest/v1/crp200_visual`, {
-              method: 'POST',
-              headers: getSbHeaders(),
-              body: JSON.stringify({ id: 'main', data: visualConfig, updated_at: now })
-            })
-          ]);
-          if (r1.ok && r2.ok) {
-            setSbPill(true, 'Sincronizado');
-            if (!silent) showToast('Catálogo e visual enviados ao Supabase');
-            return true;
-          }
-          setSbPill(false, 'Verificar Tabela/RLS');
-          if (!silent) showToast('Salvo local; verifique tabelas/RLS no Supabase');
-          return false;
-        } catch (e) {
-          setSbPill(false, 'Erro de Rede');
-          if (!silent) showToast('Erro de rede ao enviar ao Supabase');
-          return false;
-        }
+      } else {
+        setSbPill(true, 'Conectado');
       }
+      if (!silent) showToast('Sincronizado com o Supabase');
+      return true;
+    } catch (e) {
+      setSbPill(false, 'Modo Local');
+      if (!silent) showToast('Sem conexão com o Supabase. Usando o cache local.');
+      return false;
+    }
+  }
 
-      function syncSbInputs() {
-        const u = document.getElementById('sb-url-input');
-        const k = document.getElementById('sb-key-input');
-        if (u) u.value = sbConfig.url || DEFAULT_SB_URL;
-        if (k) k.value = sbConfig.key || DEFAULT_SB_KEY;
+  function dataUrlToBlob(dataUrl) {
+    const m = /^data:(image\/[a-z+]+);base64,(.*)$/i.exec(dataUrl);
+    if (!m) return null;
+    const bin = atob(m[2]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: m[1].toLowerCase().replace('image/jpg', 'image/jpeg') });
+  }
+
+  function canvasToBlob(canvas, type, q) {
+    return new Promise(resolve => canvas.toBlob(resolve, type, q));
+  }
+
+  function loadImageElement(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Não foi possível ler a imagem')); };
+      img.src = url;
+    });
+  }
+
+  async function compressImage(file, maxDim) {
+    if (!file || !/^image\//.test(file.type)) throw new Error('O arquivo escolhido não é uma imagem');
+    if (file.size > 25 * 1024 * 1024) throw new Error('Imagem muito grande (máximo 25 MB)');
+    if (file.type === 'image/gif' && file.size <= 900 * 1024) return file;
+
+    let bmp = null;
+    if (window.createImageBitmap) {
+      try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {
+        try { bmp = await createImageBitmap(file); } catch (e2) { bmp = null; }
       }
+    }
+    if (!bmp) bmp = await loadImageElement(file);
 
-      function buildWatermark() {
-        const layer = document.getElementById('nexos-watermark');
-        if (!layer) return;
-        const svg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>`;
-        let html = '';
-        for (let i = 0; i < 36; i++) {
-          html += `<div class="nexos-watermark-item">${svg}<span>EMPRESA NEXOS</span></div>`;
-        }
-        layer.innerHTML = html;
+    const w = bmp.width || bmp.naturalWidth;
+    const h = bmp.height || bmp.naturalHeight;
+    if (!w || !h) throw new Error('Imagem inválida');
+
+    let scale = Math.min(1, maxDim / Math.max(w, h));
+    let blob = null;
+
+    for (let round = 0; round < 4; round++) {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+
+      let q = 0.85;
+      blob = await canvasToBlob(canvas, 'image/webp', q);
+      let type = 'image/webp';
+      if (!blob || blob.type !== 'image/webp') {
+        type = 'image/jpeg';
+        blob = await canvasToBlob(canvas, type, q);
       }
-
-      function setLogoSrc(imgEl, src) {
-        if (!imgEl) return;
-        imgEl.classList.remove('is-broken');
-        imgEl.src = src || DEFAULT_BRAND_IMG;
+      while (blob && blob.size > 900 * 1024 && q > 0.4) {
+        q -= 0.12;
+        blob = await canvasToBlob(canvas, type, q);
       }
+      if (blob && blob.size <= 900 * 1024) break;
+      scale *= 0.75;
+    }
 
-      function applyVisualIdentity() {
-        const sImg = (visualConfig && visualConfig.splashImg) ? visualConfig.splashImg : DEFAULT_BRAND_IMG;
-        const hImg = (visualConfig && visualConfig.heroImg) ? visualConfig.heroImg : DEFAULT_BRAND_IMG;
+    if (bmp.close) bmp.close();
+    if (!blob || blob.size > 1000 * 1024) throw new Error('Não foi possível reduzir a imagem o bastante');
+    return blob;
+  }
 
-        setLogoSrc(document.getElementById('splash-logo-img'), sImg);
-        setLogoSrc(document.getElementById('header-logo-img'), hImg);
-        setLogoSrc(document.getElementById('hero-logo-img'), hImg);
-        setLogoSrc(document.getElementById('preview-splash-img'), sImg);
-        setLogoSrc(document.getElementById('preview-hero-img'), hImg);
+  async function uploadBlob(blob, folder, token) {
+    const ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : blob.type === 'image/gif' ? 'gif' : 'jpg';
+    const path = folder + '/' + uid() + '.' + ext;
+    const res = await fetch(SB_URL + '/storage/v1/object/' + BUCKET + '/' + path, {
+      method: 'POST',
+      headers: {
+        apikey: SB_KEY,
+        Authorization: 'Bearer ' + token,
+        'Content-Type': blob.type,
+        'cache-control': 'max-age=31536000'
+      },
+      body: blob
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = j.message || j.error || ''; } catch (e) {}
+      throw new Error('Falha ao enviar a imagem: ' + (String(detail).slice(0, 80) || 'HTTP ' + res.status));
+    }
+    return SB_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+  }
 
-        const urlSplashInput = document.getElementById('v-splash-url');
-        const urlHeroInput = document.getElementById('v-hero-url');
-        if (urlSplashInput && document.activeElement !== urlSplashInput) urlSplashInput.value = sImg;
-        if (urlHeroInput && document.activeElement !== urlHeroInput) urlHeroInput.value = hImg;
+  async function handleImageFile(file, folder, maxDim, onUrl) {
+    if (!file) return;
+    if (!requireSession()) return;
+    const token = await ensureToken();
+    if (!token) { forceLogout('Sessão expirada. Entre novamente.'); return; }
+    showToast('Preparando a imagem...');
+    try {
+      const blob = await compressImage(file, maxDim);
+      const url = await uploadBlob(blob, folder, token);
+      onUrl(url);
+      showToast('Imagem enviada para a nuvem');
+    } catch (e) {
+      showToast(e && e.message ? e.message : 'Falha ao processar a imagem');
+    }
+  }
+
+  async function migrateLegacyImages(token) {
+    const result = { items: false, visual: false };
+    const cache = new Map();
+
+    async function convert(value, folder, maxDim) {
+      if (typeof value !== 'string' || !value.startsWith('data:image/')) return value;
+      if (cache.has(value)) return cache.get(value);
+      const blob = dataUrlToBlob(value);
+      if (!blob) return value;
+      try {
+        const small = await compressImage(blob, maxDim);
+        const url = await uploadBlob(small, folder, token);
+        cache.set(value, url);
+        return url;
+      } catch (e) {
+        showToast(e && e.message ? e.message : 'Falha ao migrar uma imagem');
+        return value;
       }
+    }
 
-      function triggerSplashTest() {
-        const splash = document.getElementById('intro-splash');
-        const bar = document.getElementById('splash-progress');
-        const dash = document.getElementById('adm-dash-modal');
-        if (dash) dash.classList.remove('is-open');
-        if (!splash || !bar) return;
-        bar.style.transition = 'none';
-        bar.style.width = '0%';
-        splash.classList.remove('is-done');
-        requestAnimationFrame(() => {
-          bar.style.transition = 'width 0.3s ease';
-          setTimeout(() => { bar.style.width = '55%'; }, 160);
-          setTimeout(() => { bar.style.width = '100%'; }, 520);
-          setTimeout(() => { splash.classList.add('is-done'); }, 1350);
+    for (const it of items) {
+      if (typeof it.image === 'string' && it.image.startsWith('data:image/')) {
+        const url = await convert(it.image, 'itens', 1280);
+        if (url !== it.image) { it.image = url; result.items = true; }
+      }
+    }
+    for (const k of ['splashImg', 'heroImg']) {
+      const cur = visualConfig[k];
+      if (typeof cur === 'string' && cur.startsWith('data:image/')) {
+        const url = await convert(cur, 'logos', 900);
+        if (url !== cur) { visualConfig[k] = url; result.visual = true; }
+      }
+    }
+    if (result.items) writeStore(KEY_ITEMS, items);
+    if (result.visual) { writeStore(KEY_VISUAL, visualConfig); applyVisualIdentity(); }
+    return result;
+  }
+
+  async function pushTable(table, kind, token) {
+    const revKey = kind + 'Rev';
+    const body = kind === 'items' ? items : visualConfig;
+    const size = JSON.stringify(body).length;
+    if (size > MAX_PAYLOAD_CHARS) {
+      setSbPill(false, 'Conteúdo Grande');
+      showToast('O conteúdo está grande demais para a nuvem. Verifique se há imagens sem enviar.');
+      return false;
+    }
+
+    if (forceRev[kind]) {
+      forceRev[kind] = false;
+      const cur = await sbRequest('/rest/v1/' + table + '?id=eq.main&select=rev', {}, token);
+      if (cur.ok && Array.isArray(cur.data)) cloud[revKey] = cur.data[0] ? Number(cur.data[0].rev) : null;
+    }
+
+    let res;
+    if (cloud[revKey] === null) {
+      res = await sbRequest('/rest/v1/' + table, {
+        method: 'POST',
+        json: { id: 'main', data: body },
+        headers: { Prefer: 'return=representation' }
+      }, token);
+    } else {
+      res = await sbRequest('/rest/v1/' + table + '?id=eq.main&rev=eq.' + cloud[revKey], {
+        method: 'PATCH',
+        json: { data: body },
+        headers: { Prefer: 'return=representation' }
+      }, token);
+    }
+
+    if (res.ok && Array.isArray(res.data) && res.data[0]) {
+      cloud[revKey] = Number(res.data[0].rev);
+      return true;
+    }
+    if (res.ok) {
+      dirty[kind] = true;
+      setSbPill(false, 'Conflito');
+      showToast('Outra pessoa alterou a nuvem. Toque em Puxar do Supabase, ou em Enviar para sobrescrever.');
+      return false;
+    }
+    setSbPill(false, res.status === 401 || res.status === 403 ? 'Sem Permissão' : 'Verificar Tabela/RLS');
+    showToast('Não salvou na nuvem: ' + errMsg(res));
+    return false;
+  }
+
+  async function doFlush() {
+    if (!hasDirty()) return true;
+    if (!isSessionValid()) {
+      setSbPill(false, 'Sem Login');
+      showToast('Entre no Painel ADM para salvar na nuvem');
+      return false;
+    }
+    const token = await ensureToken();
+    if (!token) { forceLogout('Sessão expirada. Entre novamente.'); return false; }
+
+    pushRunning = true;
+    let ok = true;
+    try {
+      const migrated = await migrateLegacyImages(token);
+      if (migrated.items) dirty.items = true;
+      if (migrated.visual) dirty.visual = true;
+      if (dirty.items) {
+        dirty.items = false;
+        ok = (await pushTable('crp200_items', 'items', token)) && ok;
+      }
+      if (dirty.visual) {
+        dirty.visual = false;
+        ok = (await pushTable('crp200_visual', 'visual', token)) && ok;
+      }
+    } catch (e) {
+      ok = false;
+      setSbPill(false, 'Erro de Rede');
+      showToast('Salvo só neste navegador. Erro de rede.');
+    } finally {
+      pushRunning = false;
+    }
+    if (ok) setSbPill(true, 'Sincronizado');
+    return ok;
+  }
+
+  function markDirty(kind, force) {
+    if (kind !== 'visual') { dirty.items = true; if (force) forceRev.items = true; }
+    if (kind !== 'items') { dirty.visual = true; if (force) forceRev.visual = true; }
+    pushPromise = pushPromise.then(doFlush, doFlush);
+    return pushPromise;
+  }
+
+  function statusClass(s) {
+    if (s === 'Disponível') return 'status-disponivel';
+    if (s === 'Esgotado') return 'status-esgotado';
+    return 'status-breve';
+  }
+
+  function showToast(msg) {
+    const stack = document.getElementById('toast-stack');
+    if (!stack) return;
+    while (stack.children.length >= 4) stack.removeChild(stack.firstChild);
+    const el = document.createElement('div');
+    el.className = 'toast-card';
+    el.innerHTML = `
+      <div class="flex items-center gap-2.5 text-xs font-medium text-white">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${esc(msg)}</span>
+      </div>
+      <div class="toast-progress"></div>
+    `;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(20px)';
+      el.style.transition = 'all 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 3200);
+  }
+
+  async function copyText(txt) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function syncSbInputs() {
+    const u = document.getElementById('sb-url-input');
+    const k = document.getElementById('sb-key-input');
+    if (u) { u.value = SB_URL; u.readOnly = true; }
+    if (k) { k.value = SB_KEY; k.readOnly = true; }
+  }
+
+  function buildWatermark() {
+    const layer = document.getElementById('nexos-watermark');
+    if (!layer) return;
+    const svg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>`;
+    let html = '';
+    for (let i = 0; i < 36; i++) {
+      html += `<div class="nexos-watermark-item">${svg}<span>EMPRESA NEXOS</span></div>`;
+    }
+    layer.innerHTML = html;
+  }
+
+  function setLogoSrc(imgEl, src) {
+    if (!imgEl) return;
+    imgEl.classList.remove('is-broken');
+    imgEl.src = sanitizeUrl(src) || DEFAULT_BRAND_IMG;
+  }
+
+  function applyVisualIdentity() {
+    const sImg = visualConfig.splashImg || DEFAULT_BRAND_IMG;
+    const hImg = visualConfig.heroImg || DEFAULT_BRAND_IMG;
+
+    setLogoSrc(document.getElementById('splash-logo-img'), sImg);
+    setLogoSrc(document.getElementById('header-logo-img'), hImg);
+    setLogoSrc(document.getElementById('hero-logo-img'), hImg);
+    setLogoSrc(document.getElementById('preview-splash-img'), sImg);
+    setLogoSrc(document.getElementById('preview-hero-img'), hImg);
+
+    const urlSplashInput = document.getElementById('v-splash-url');
+    const urlHeroInput = document.getElementById('v-hero-url');
+    if (urlSplashInput && document.activeElement !== urlSplashInput) urlSplashInput.value = sImg;
+    if (urlHeroInput && document.activeElement !== urlHeroInput) urlHeroInput.value = hImg;
+  }
+
+  function triggerSplashTest() {
+    const splash = document.getElementById('intro-splash');
+    const bar = document.getElementById('splash-progress');
+    const dash = document.getElementById('adm-dash-modal');
+    if (dash) dash.classList.remove('is-open');
+    if (!splash || !bar) return;
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    splash.classList.remove('is-done');
+    requestAnimationFrame(() => {
+      bar.style.transition = 'width 0.3s ease';
+      setTimeout(() => { bar.style.width = '55%'; }, 160);
+      setTimeout(() => { bar.style.width = '100%'; }, 520);
+      setTimeout(() => { splash.classList.add('is-done'); }, 1350);
+    });
+  }
+
+  function initSplash() {
+    try {
+      const splash = document.getElementById('intro-splash');
+      const bar = document.getElementById('splash-progress');
+      const skipBtn = document.getElementById('btn-skip-splash');
+      if (!splash) return;
+      const close = () => splash.classList.add('is-done');
+      if (skipBtn) skipBtn.addEventListener('click', close);
+      if (bar) {
+        setTimeout(() => { bar.style.width = '55%'; }, 160);
+        setTimeout(() => { bar.style.width = '100%'; }, 520);
+      }
+      setTimeout(close, 1150);
+    } catch (e) {
+      const splash = document.getElementById('intro-splash');
+      if (splash) splash.classList.add('is-done');
+    }
+  }
+
+  function initCanvas() {
+    try {
+      const canvas = document.getElementById('atmos-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, t = 0;
+
+      const nodes = Array.from({ length: 48 }, () => ({
+        x: 0, y: 0,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.4 + 0.6,
+        seeded: false
+      }));
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        nodes.forEach(n => {
+          if (!n.seeded) { n.x = Math.random() * w; n.y = Math.random() * h; n.seeded = true; }
+          n.x = Math.min(Math.max(n.x, 0), w);
+          n.y = Math.min(Math.max(n.y, 0), h);
         });
+        if (reduce) frame();
       }
 
-      function initSplash() {
-        try {
-          const splash = document.getElementById('intro-splash');
-          const bar = document.getElementById('splash-progress');
-          const skipBtn = document.getElementById('btn-skip-splash');
-          if (!splash) return;
-          const close = () => splash.classList.add('is-done');
-          if (skipBtn) skipBtn.addEventListener('click', close);
-          if (bar) {
-            setTimeout(() => { bar.style.width = '55%'; }, 160);
-            setTimeout(() => { bar.style.width = '100%'; }, 520);
-          }
-          setTimeout(close, 1150);
-        } catch (e) {
-          const splash = document.getElementById('intro-splash');
-          if (splash) splash.classList.add('is-done');
+      function frame() {
+        t += 0.008;
+        ctx.clearRect(0, 0, w, h);
+        const horizon = h * 0.68;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.065)';
+        ctx.lineWidth = 1;
+        for (let i = -9; i <= 9; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + i * (w * 0.032), horizon);
+          ctx.lineTo(w * 0.5 + i * (w * 0.19), h);
+          ctx.stroke();
         }
-      }
+        for (let j = 0; j < 10; j++) {
+          const p = ((j / 10) + t * 0.18) % 1;
+          const y = horizon + Math.pow(p, 2.2) * (h - horizon);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
 
-      function initCanvas() {
-        try {
-          const canvas = document.getElementById('atmos-canvas');
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-          let w = 0, h = 0, t = 0;
-
-          function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reduce) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
           }
-          resize();
-          window.addEventListener('resize', resize);
+          ctx.fillStyle = 'rgba(244, 246, 251, 0.35)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
 
-          const nodes = Array.from({ length: 48 }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: (Math.random() - 0.5) * 0.25,
-            r: Math.random() * 1.4 + 0.6
-          }));
-
-          function frame() {
-            t += 0.008;
-            ctx.clearRect(0, 0, w, h);
-            const horizon = h * 0.68;
-            ctx.save();
-            ctx.strokeStyle = 'rgba(0, 229, 255, 0.065)';
-            ctx.lineWidth = 1;
-            for (let i = -9; i <= 9; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - d / 130) * 0.1})`;
               ctx.beginPath();
-              ctx.moveTo(w * 0.5 + i * (w * 0.032), horizon);
-              ctx.lineTo(w * 0.5 + i * (w * 0.19), h);
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
               ctx.stroke();
             }
-            for (let j = 0; j < 10; j++) {
-              const p = ((j / 10) + t * 0.18) % 1;
-              const y = horizon + Math.pow(p, 2.2) * (h - horizon);
-              ctx.beginPath();
-              ctx.moveTo(0, y);
-              ctx.lineTo(w, y);
-              ctx.stroke();
-            }
-            ctx.restore();
-
-            for (let i = 0; i < nodes.length; i++) {
-              const n = nodes[i];
-              n.x += n.vx;
-              n.y += n.vy;
-              if (n.x < 0 || n.x > w) n.vx *= -1;
-              if (n.y < 0 || n.y > h) n.vy *= -1;
-              ctx.fillStyle = 'rgba(244, 246, 251, 0.35)';
-              ctx.beginPath();
-              ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-              ctx.fill();
-
-              for (let j = i + 1; j < nodes.length; j++) {
-                const m = nodes[j];
-                const d = Math.hypot(n.x - m.x, n.y - m.y);
-                if (d < 130) {
-                  ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - d / 130) * 0.1})`;
-                  ctx.beginPath();
-                  ctx.moveTo(n.x, n.y);
-                  ctx.lineTo(m.x, m.y);
-                  ctx.stroke();
-                }
-              }
-            }
-            requestAnimationFrame(frame);
           }
-          requestAnimationFrame(frame);
-        } catch (e) {}
+        }
+        if (!reduce) requestAnimationFrame(frame);
       }
 
-      function initCursorAndParallax() {
-        try {
-          if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-          const dot = document.getElementById('cursor-dot');
-          const ring = document.getElementById('cursor-ring');
-          const o1 = document.getElementById('orb-1');
-          const o2 = document.getElementById('orb-2');
-          if (!dot || !ring) return;
+      window.addEventListener('resize', resize);
+      resize();
+      if (!reduce) requestAnimationFrame(frame);
+    } catch (e) {}
+  }
 
-          let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-          let rx = mx, ry = my;
+  function initCursorAndParallax() {
+    try {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      const o1 = document.getElementById('orb-1');
+      const o2 = document.getElementById('orb-2');
+      if (!dot || !ring) return;
 
-          window.addEventListener('mousemove', e => {
-            mx = e.clientX;
-            my = e.clientY;
-            dot.style.left = mx + 'px';
-            dot.style.top = my + 'px';
-            const nx = (mx / window.innerWidth - 0.5) * 32;
-            const ny = (my / window.innerHeight - 0.5) * 32;
-            if (o1) o1.style.transform = `translate(${nx}px, ${ny}px)`;
-            if (o2) o2.style.transform = `translate(${-nx}px, ${-ny}px)`;
-          }, { passive: true });
+      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      let rx = mx, ry = my;
 
-          function follow() {
-            rx += (mx - rx) * 0.14;
-            ry += (my - ry) * 0.14;
-            ring.style.left = rx + 'px';
-            ring.style.top = ry + 'px';
-            requestAnimationFrame(follow);
-          }
-          requestAnimationFrame(follow);
+      window.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + 'px';
+        dot.style.top = my + 'px';
+        const nx = (mx / window.innerWidth - 0.5) * 32;
+        const ny = (my / window.innerHeight - 0.5) * 32;
+        if (o1) o1.style.transform = `translate(${nx}px, ${ny}px)`;
+        if (o2) o2.style.transform = `translate(${-nx}px, ${-ny}px)`;
+      }, { passive: true });
 
-          document.addEventListener('mouseover', e => {
-            const interactive = e.target.closest('a, button, label, input, select, textarea');
-            ring.classList.toggle('is-hovering', Boolean(interactive));
-          });
-        } catch (e) {}
+      function follow() {
+        rx += (mx - rx) * 0.14;
+        ry += (my - ry) * 0.14;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        requestAnimationFrame(follow);
       }
+      requestAnimationFrame(follow);
 
-      document.addEventListener('click', e => {
-        const btn = e.target.closest('.btn-primary-aaa, .btn-ghost-aaa');
-        if (!btn) return;
-        const rect = btn.getBoundingClientRect();
-        const r = document.createElement('span');
-        const size = Math.max(rect.width, rect.height);
-        r.className = 'ripple-effect';
-        r.style.width = r.style.height = size + 'px';
-        r.style.left = (e.clientX - rect.left - size / 2) + 'px';
-        r.style.top = (e.clientY - rect.top - size / 2) + 'px';
-        btn.appendChild(r);
-        setTimeout(() => r.remove(), 560);
+      document.addEventListener('mouseover', e => {
+        const interactive = e.target.closest && e.target.closest('a, button, label, input, select, textarea');
+        ring.classList.toggle('is-hovering', Boolean(interactive));
       });
+    } catch (e) {}
+  }
 
-      function initReveal() {
-        try {
-          const els = document.querySelectorAll('.reveal-item');
-          if (!('IntersectionObserver' in window)) {
-            els.forEach(el => el.classList.add('is-visible'));
-            return;
-          }
-          const io = new IntersectionObserver(entries => {
-            entries.forEach((ent, i) => {
-              if (ent.isIntersecting) {
-                setTimeout(() => ent.target.classList.add('is-visible'), i * 70);
-                io.unobserve(ent.target);
-              }
-            });
-          }, { threshold: 0.08 });
-          els.forEach(el => io.observe(el));
-        } catch (e) {
-          document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
-        }
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('.btn-primary-aaa, .btn-ghost-aaa');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const r = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    r.className = 'ripple-effect';
+    r.style.width = r.style.height = size + 'px';
+    r.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    r.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 560);
+  });
+
+  document.addEventListener('error', e => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fb === '1' && t.dataset.failed !== '1') {
+      t.dataset.failed = '1';
+      t.src = FALLBACK_IMG;
+    }
+  }, true);
+
+  function initReveal() {
+    try {
+      const els = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
       }
-
-      function renderCategories() {
-        const bar = document.getElementById('category-bar');
-        if (!bar) return;
-        bar.querySelectorAll('button').forEach(b => b.remove());
-        CATEGORIES.forEach(cat => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.dataset.cat = cat;
-          b.className = `relative z-10 px-4 py-2 rounded-xl text-xs font-grotesk font-semibold transition-colors whitespace-nowrap ${
-            cat === activeCategory ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-          }`;
-          b.textContent = cat;
-          b.addEventListener('click', () => {
-            activeCategory = cat;
-            updateCategoryIndicator();
-            renderCatalog();
-          });
-          bar.appendChild(b);
-        });
-        requestAnimationFrame(updateCategoryIndicator);
-      }
-
-      function updateCategoryIndicator() {
-        const bar = document.getElementById('category-bar');
-        const ind = document.getElementById('category-indicator');
-        if (!bar || !ind) return;
-        bar.querySelectorAll('button').forEach(b => {
-          const active = b.dataset.cat === activeCategory;
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('text-slate-400', !active);
-          if (active) {
-            ind.style.width = b.offsetWidth + 'px';
-            ind.style.transform = `translateX(${b.offsetLeft}px)`;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach((ent, i) => {
+          if (ent.isIntersecting) {
+            setTimeout(() => ent.target.classList.add('is-visible'), i * 70);
+            io.unobserve(ent.target);
           }
         });
-      }
-      window.addEventListener('resize', updateCategoryIndicator);
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    } catch (e) {
+      document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+    }
+  }
 
-      function bindTilt(card) {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--mx', (px * 100) + '%');
-          card.style.setProperty('--my', (py * 100) + '%');
-          const rx = (0.5 - py) * 10;
-          const ry = (px - 0.5) * 10;
-          card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-3px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
-        });
-      }
+  function renderCategories() {
+    const bar = document.getElementById('category-bar');
+    if (!bar) return;
+    bar.querySelectorAll('button').forEach(b => b.remove());
+    CATEGORIES.forEach(cat => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.cat = cat;
+      b.className = `relative z-10 px-4 py-2 rounded-xl text-xs font-grotesk font-semibold transition-colors whitespace-nowrap ${
+        cat === activeCategory ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+      }`;
+      b.textContent = cat;
+      b.addEventListener('click', () => {
+        activeCategory = cat;
+        updateCategoryIndicator();
+        renderCatalog();
+      });
+      bar.appendChild(b);
+    });
+    requestAnimationFrame(updateCategoryIndicator);
+  }
 
-      function cardHTML(it, isPreview) {
-        const disabled = it.status !== 'Disponível';
-        const safeImg = sanitizeUrl(it.image);
-        const img = safeImg || FALLBACK_IMG;
-        return `
-          <div class="card-3d-stage h-full">
-            <article class="card-3d glass-panel rounded-2xl h-full flex flex-col border-white/[0.08]">
-              <div class="card-3d-glare"></div>
-              <div class="relative h-48 bg-[#0b0e14] overflow-hidden">
-                <img src="${esc(img)}" onerror="this.src='${FALLBACK_IMG}'" alt="${esc(it.name)}" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-black/20"></div>
-                <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-black/70 border border-white/15 text-slate-200">${esc(it.category)}</span>
-                  ${it.featured ? `<span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-[#f5b041]/20 border border-[#f5b041]/45 text-[#fcd34d]">Destaque</span>` : ''}
-                </div>
-                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</span>
-              </div>
-              <div class="p-5 flex-1 flex flex-col">
-                <h3 class="font-syne font-bold text-lg text-white mb-1.5 line-clamp-1">${esc(it.name || 'Nome do Item')}</h3>
-                <p class="text-slate-400 text-xs leading-relaxed line-clamp-2 mb-5 flex-1">${esc(it.description || 'Descrição do item...')}</p>
-                <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.07]">
-                  <div>
-                    <div class="font-mono-tech text-[9px] uppercase tracking-widest text-slate-500">Valor</div>
-                    <div class="font-syne font-bold text-lg text-[#00e5ff]">${money(it.price)}</div>
-                  </div>
-                  ${isPreview ? '' : `
-                    <button type="button" data-add="${esc(it.id)}" ${disabled ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-grotesk font-bold transition ${
-                      disabled ? 'bg-white/5 text-slate-500 cursor-not-allowed border border-white/5' : 'btn-primary-aaa'
-                    }">
-                      ${disabled ? esc(it.status) : 'Adicionar'}
-                    </button>
-                  `}
-                </div>
-              </div>
-            </article>
+  function updateCategoryIndicator() {
+    const bar = document.getElementById('category-bar');
+    const ind = document.getElementById('category-indicator');
+    if (!bar || !ind) return;
+    bar.querySelectorAll('button').forEach(b => {
+      const active = b.dataset.cat === activeCategory;
+      b.classList.toggle('text-white', active);
+      b.classList.toggle('text-slate-400', !active);
+      if (active) {
+        ind.style.width = b.offsetWidth + 'px';
+        ind.style.transform = `translateX(${b.offsetLeft}px)`;
+      }
+    });
+  }
+  window.addEventListener('resize', updateCategoryIndicator);
+
+  function bindTilt(card) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (px * 100) + '%');
+      card.style.setProperty('--my', (py * 100) + '%');
+      const rx = (0.5 - py) * 10;
+      const ry = (px - 0.5) * 10;
+      card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+    });
+  }
+
+  function cardHTML(it, isPreview) {
+    const disabled = it.status !== 'Disponível';
+    const img = sanitizeUrl(it.image) || FALLBACK_IMG;
+    return `
+      <div class="card-3d-stage h-full">
+        <article class="card-3d glass-panel rounded-2xl h-full flex flex-col border-white/[0.08]">
+          <div class="card-3d-glare"></div>
+          <div class="relative h-48 bg-[#0b0e14] overflow-hidden">
+            <img src="${esc(img)}" data-fb="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(it.name)}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-black/20"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-black/70 border border-white/15 text-slate-200">${esc(it.category)}</span>
+              ${it.featured ? `<span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-[#f5b041]/20 border border-[#f5b041]/45 text-[#fcd34d]">Destaque</span>` : ''}
+            </div>
+            <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</span>
           </div>
-        `;
-      }
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-syne font-bold text-lg text-white mb-1.5 line-clamp-1">${esc(it.name || 'Nome do Item')}</h3>
+            <p class="text-slate-400 text-xs leading-relaxed line-clamp-2 mb-5 flex-1">${esc(it.description || 'Descrição do item...')}</p>
+            <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.07]">
+              <div>
+                <div class="font-mono-tech text-[9px] uppercase tracking-widest text-slate-500">Valor</div>
+                <div class="font-syne font-bold text-lg text-[#00e5ff]">${money(it.price)}</div>
+              </div>
+              ${isPreview ? '' : `
+                <button type="button" data-add="${esc(it.id)}" ${disabled ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-grotesk font-bold transition ${
+                  disabled ? 'bg-white/5 text-slate-500 cursor-not-allowed border border-white/5' : 'btn-primary-aaa'
+                }">
+                  ${disabled ? esc(it.status) : 'Adicionar'}
+                </button>
+              `}
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+  }
 
-      function renderCatalog() {
-        const empty = document.getElementById('empty-state');
-        const grid = document.getElementById('items-grid');
-        const statEl = document.getElementById('stat-total-items');
-        if (statEl) statEl.textContent = items.filter(i => i.status === 'Disponível').length;
-        if (!empty || !grid) return;
+  function renderCatalog() {
+    const empty = document.getElementById('empty-state');
+    const grid = document.getElementById('items-grid');
+    const statEl = document.getElementById('stat-total-items');
+    if (statEl) statEl.textContent = items.filter(i => i.status === 'Disponível').length;
+    if (!empty || !grid) return;
 
-        if (items.length === 0) {
-          empty.classList.remove('hidden');
-          grid.classList.add('hidden');
-          return;
-        }
+    if (items.length === 0) {
+      empty.classList.remove('hidden');
+      grid.classList.add('hidden');
+      return;
+    }
 
-        const q = searchQuery.toLowerCase();
-        const filtered = items.filter(it => {
-          const okCat = activeCategory === 'Todos' || it.category === activeCategory;
-          const okQ = !q || it.name.toLowerCase().includes(q) || (it.description || '').toLowerCase().includes(q);
-          return okCat && okQ;
-        });
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = items.filter(it => {
+      const okCat = activeCategory === 'Todos' || it.category === activeCategory;
+      const okQ = !q || it.name.toLowerCase().includes(q) || it.description.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
 
-        empty.classList.add('hidden');
-        grid.classList.remove('hidden');
+    empty.classList.add('hidden');
+    grid.classList.remove('hidden');
 
-        if (filtered.length === 0) {
-          grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-10 text-center text-sm text-slate-400">Nenhum item encontrado para este filtro.</div>`;
-          return;
-        }
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-10 text-center text-sm text-slate-400">Nenhum item encontrado para este filtro.</div>`;
+      return;
+    }
 
-        grid.innerHTML = filtered.map(it => cardHTML(it, false)).join('');
-        grid.querySelectorAll('.card-3d').forEach(bindTilt);
-        grid.querySelectorAll('[data-add]').forEach(btn => {
-          btn.addEventListener('click', () => addToCart(btn.dataset.add));
-        });
-      }
+    grid.innerHTML = filtered.map(it => cardHTML(it, false)).join('');
+    grid.querySelectorAll('.card-3d').forEach(bindTilt);
+    grid.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => addToCart(btn.dataset.add));
+    });
+  }
 
-      function addToCart(id) {
-        const it = items.find(x => x.id === id);
-        if (!it || it.status !== 'Disponível') return;
-        const found = cart.find(c => c.id === id);
-        if (found) found.qty += 1;
-        else cart.push({ id: it.id, name: it.name, category: it.category, price: Number(it.price), qty: 1 });
+  function syncCartWithItems() {
+    if (!pulledOnce && items.length === 0) return;
+    const before = JSON.stringify(cart);
+    cart = cart.map(c => {
+      const it = items.find(x => x.id === (c && c.id));
+      if (!it || it.status !== 'Disponível') return null;
+      const qty = Math.min(99, Math.max(1, Math.floor(Number(c.qty)) || 1));
+      return { id: it.id, name: it.name, category: it.category, price: it.price, qty };
+    }).filter(Boolean);
+    if (JSON.stringify(cart) !== before) writeStore(KEY_CART, cart);
+  }
+
+  function addToCart(id) {
+    const it = items.find(x => x.id === id);
+    if (!it || it.status !== 'Disponível') return;
+    const found = cart.find(c => c.id === id);
+    if (found) found.qty = Math.min(99, found.qty + 1);
+    else cart.push({ id: it.id, name: it.name, category: it.category, price: it.price, qty: 1 });
+    writeStore(KEY_CART, cart);
+    renderCart();
+    showToast(`${it.name} adicionado ao carrinho`);
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cart-list');
+    const badge = document.getElementById('cart-count-badge');
+    const totalEl = document.getElementById('cart-total');
+    if (!list || !badge || !totalEl) return;
+    syncCartWithItems();
+    badge.textContent = cart.reduce((s, c) => s + c.qty, 0);
+    totalEl.textContent = money(cart.reduce((s, c) => s + c.price * c.qty, 0));
+
+    if (cart.length === 0) {
+      list.innerHTML = `<div class="text-center text-xs font-mono-tech uppercase tracking-wider text-slate-500 py-14">Carrinho vazio</div>`;
+      return;
+    }
+    list.innerHTML = cart.map(c => `
+      <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-grotesk font-bold text-sm text-white truncate">${esc(c.name)}</div>
+          <div class="font-mono-tech text-[11px] text-[#00e5ff]">${money(c.price)}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-q="${esc(c.id)}" data-d="-1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">-</button>
+          <span class="font-mono-tech text-xs w-5 text-center">${c.qty}</span>
+          <button type="button" data-q="${esc(c.id)}" data-d="1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
+        </div>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = cart.find(x => x.id === btn.dataset.q);
+        if (!c) return;
+        c.qty = Math.min(99, c.qty + Number(btn.dataset.d));
+        if (c.qty <= 0) cart = cart.filter(x => x.id !== btn.dataset.q);
         writeStore(KEY_CART, cart);
         renderCart();
-        showToast(`${it.name} adicionado ao carrinho`);
-      }
-
-      function renderCart() {
-        const list = document.getElementById('cart-list');
-        const badge = document.getElementById('cart-count-badge');
-        const totalEl = document.getElementById('cart-total');
-        if (!list || !badge || !totalEl) return;
-        badge.textContent = cart.reduce((s, c) => s + c.qty, 0);
-        totalEl.textContent = money(cart.reduce((s, c) => s + c.price * c.qty, 0));
-
-        if (cart.length === 0) {
-          list.innerHTML = `<div class="text-center text-xs font-mono-tech uppercase tracking-wider text-slate-500 py-14">Carrinho vazio</div>`;
-          return;
-        }
-        list.innerHTML = cart.map(c => `
-          <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="font-grotesk font-bold text-sm text-white truncate">${esc(c.name)}</div>
-              <div class="font-mono-tech text-[11px] text-[#00e5ff]">${money(c.price)}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" data-q="${esc(c.id)}" data-d="-1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">-</button>
-              <span class="font-mono-tech text-xs w-4 text-center">${c.qty}</span>
-              <button type="button" data-q="${esc(c.id)}" data-d="1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
-            </div>
-          </div>
-        `).join('');
-        list.querySelectorAll('[data-q]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const c = cart.find(x => x.id === btn.dataset.q);
-            if (!c) return;
-            c.qty += Number(btn.dataset.d);
-            if (c.qty <= 0) cart = cart.filter(x => x.id !== btn.dataset.q);
-            writeStore(KEY_CART, cart);
-            renderCart();
-          });
-        });
-      }
-
-      document.getElementById('btn-open-cart').addEventListener('click', () => document.getElementById('cart-drawer').classList.add('is-open'));
-      document.getElementById('btn-close-cart').addEventListener('click', () => document.getElementById('cart-drawer').classList.remove('is-open'));
-      document.getElementById('btn-copy-order').addEventListener('click', () => {
-        if (cart.length === 0) return showToast('Adicione um item ao carrinho primeiro');
-        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-        const body = cart.map(c => `• ${c.qty}x ${c.name} [${c.category}] — ${money(c.price * c.qty)}`).join('\n');
-        const txt = `PEDIDO — CARIOCA ROLEPLAY #200\n\n${body}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
-        copyText(txt);
-        showToast('Pedido copiado para o Discord');
       });
+    });
+  }
 
-      function resolveAdminAccount(rawUser) {
-        const clean = String(rawUser || '').trim().toLowerCase().replace(/^#donos\s*\(?|\)?#?$/gi, '').trim();
-        if (!clean) return null;
-        for (const [key, cfg] of Object.entries(OWNER_ACCOUNTS)) {
-          if (cfg.aliases.includes(clean)) return { key, label: cfg.label };
-        }
-        return null;
-      }
+  document.getElementById('btn-open-cart').addEventListener('click', () => {
+    renderCart();
+    document.getElementById('cart-drawer').classList.add('is-open');
+  });
+  document.getElementById('btn-close-cart').addEventListener('click', () => document.getElementById('cart-drawer').classList.remove('is-open'));
+  document.getElementById('btn-copy-order').addEventListener('click', async () => {
+    syncCartWithItems();
+    if (cart.length === 0) return showToast('Adicione um item ao carrinho primeiro');
+    const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const body = cart.map(c => `- ${c.qty}x ${c.name} [${c.category}] - ${money(c.price * c.qty)}`).join('\n');
+    const txt = `PEDIDO - CARIOCA ROLEPLAY #200\n\n${body}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
+    const ok = await copyText(txt);
+    showToast(ok ? 'Pedido copiado para o Discord' : 'Não foi possível copiar. Copie manualmente.');
+  });
 
-      function openAdm() {
-        if (isSessionValid()) {
-          touchSession();
-          document.getElementById('adm-dash-modal').classList.add('is-open');
-          renderAdmList();
-          updatePreview();
-          applyVisualIdentity();
-          syncSbInputs();
-        } else {
-          isAuthed = false;
-          document.getElementById('adm-auth-modal').classList.add('is-open');
-          const uInput = document.getElementById('adm-user-input');
-          const pInput = document.getElementById('adm-pin-input');
-          if (pInput) pInput.value = '';
-          setTimeout(() => { if (uInput) uInput.focus(); }, 80);
-        }
-      }
+  function resolveAdminAccount(rawUser) {
+    const clean = String(rawUser || '').trim().toLowerCase().replace(/^#donos\s*\(?|\)?#?$/gi, '').trim();
+    if (!clean) return null;
+    for (const [key, cfg] of Object.entries(ACCOUNTS)) {
+      if (cfg.aliases.includes(clean)) return { key, label: cfg.label, email: cfg.email };
+    }
+    return null;
+  }
 
-      async function attemptAdmLogin() {
-        const now = Date.now();
-        if (secState.lockUntil && now < secState.lockUntil) {
-          const mins = Math.ceil((secState.lockUntil - now) / 60000);
-          showToast(`Bloqueado por segurança. Tente em ${mins} min.`);
-          return;
-        }
-
-        const uInput = document.getElementById('adm-user-input');
-        const pInput = document.getElementById('adm-pin-input');
-        const acct = resolveAdminAccount(uInput ? uInput.value : '');
-        const pass = pInput ? pInput.value.trim() : '';
-
-        if (!acct) {
-          secState.failed = (secState.failed || 0) + 1;
-          if (secState.failed >= MAX_ATTEMPTS) secState.lockUntil = now + LOCKOUT_MS;
-          writeStore(KEY_SEC, secState);
-          showToast('Acesso restrito aos Donos cadastrados');
-          if (uInput) uInput.focus();
-          return;
-        }
-
-        const passHash = await sha256(pass);
-        const stored = creds[acct.key];
-        const isValid = stored && (passHash === stored || (stored.length < 64 && pass === stored));
-
-        if (!isValid) {
-          secState.failed = (secState.failed || 0) + 1;
-          if (secState.failed >= MAX_ATTEMPTS) {
-            secState.lockUntil = now + LOCKOUT_MS;
-            showToast('Muitas tentativas. Bloqueado por 10 min.');
-          } else {
-            showToast(`Credencial inválida (${MAX_ATTEMPTS - secState.failed} tentativas restantes)`);
-          }
-          writeStore(KEY_SEC, secState);
-          if (pInput) { pInput.value = ''; pInput.focus(); }
-          return;
-        }
-
-        secState.failed = 0;
-        secState.lockUntil = 0;
-        writeStore(KEY_SEC, secState);
-
-        isAuthed = true;
-        activeAdminName = acct.label;
-        touchSession();
-        recordAudit(acct.label, 'Login no Painel ADM');
-        document.getElementById('adm-auth-modal').classList.remove('is-open');
-        document.getElementById('adm-dash-modal').classList.add('is-open');
-        renderAdmList();
-        updatePreview();
-        applyVisualIdentity();
-        syncSbInputs();
-        showToast(`Sessão Donos iniciada (${acct.label} • 30min)`);
-      }
-
-      document.getElementById('btn-header-adm').addEventListener('click', openAdm);
-      document.getElementById('btn-hero-adm').addEventListener('click', openAdm);
-      document.getElementById('btn-empty-adm').addEventListener('click', openAdm);
-      document.getElementById('btn-close-auth').addEventListener('click', () => document.getElementById('adm-auth-modal').classList.remove('is-open'));
-      document.getElementById('btn-adm-login').addEventListener('click', attemptAdmLogin);
-      document.getElementById('adm-pin-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
-      });
-      document.getElementById('adm-user-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
-      });
-      document.getElementById('btn-close-dash').addEventListener('click', () => document.getElementById('adm-dash-modal').classList.remove('is-open'));
-
-      document.querySelectorAll('[data-adm-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const isCat = btn.dataset.admTab === 'catalog';
-          document.getElementById('adm-tab-catalog').classList.toggle('hidden', !isCat);
-          document.getElementById('adm-tab-visual').classList.toggle('hidden', isCat);
-          document.getElementById('tab-btn-catalog').className = isCat
-            ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition'
-            : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
-          document.getElementById('tab-btn-visual').className = !isCat
-            ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#ff2a85]/20 to-[#f5b041]/20 border border-[#ff2a85]/45 text-white transition'
-            : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
-        });
-      });
-
-      // Visual controls
-      document.getElementById('v-splash-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-splash-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
-      document.getElementById('v-splash-file').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = ev => {
-          document.getElementById('v-splash-url').value = ev.target.result;
-          setLogoSrc(document.getElementById('preview-splash-img'), ev.target.result);
-          showToast('Imagem da abertura carregada');
-        };
-        r.readAsDataURL(file);
-      });
-      document.getElementById('btn-apply-splash').addEventListener('click', () => {
-        visualConfig.splashImg = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
-        visualConfig.updatedBy = activeAdminName || 'ADM';
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        pushToSupabase(true);
-        showToast('Foto da abertura salva');
-      });
-      document.getElementById('btn-test-splash').addEventListener('click', () => {
-        visualConfig.splashImg = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        triggerSplashTest();
-      });
-      document.getElementById('btn-reset-splash').addEventListener('click', () => {
-        visualConfig.splashImg = DEFAULT_BRAND_IMG;
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        pushToSupabase(true);
-        showToast('Abertura restaurada para o padrão');
-      });
-
-      document.getElementById('v-hero-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-hero-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
-      document.getElementById('v-hero-file').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = ev => {
-          document.getElementById('v-hero-url').value = ev.target.result;
-          setLogoSrc(document.getElementById('preview-hero-img'), ev.target.result);
-          showToast('Logo 3D carregada');
-        };
-        r.readAsDataURL(file);
-      });
-      document.getElementById('btn-apply-hero').addEventListener('click', () => {
-        visualConfig.heroImg = document.getElementById('v-hero-url').value.trim() || DEFAULT_BRAND_IMG;
-        visualConfig.updatedBy = activeAdminName || 'ADM';
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        pushToSupabase(true);
-        showToast('Logo do Destaque 3D salva');
-      });
-      document.getElementById('btn-sync-hero').addEventListener('click', () => {
-        visualConfig.heroImg = document.getElementById('v-splash-url').value.trim() || visualConfig.splashImg || DEFAULT_BRAND_IMG;
-        visualConfig.updatedBy = activeAdminName || 'ADM';
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        pushToSupabase(true);
-        showToast('Destaque 3D sincronizado com a abertura');
-      });
-      document.getElementById('btn-reset-hero').addEventListener('click', () => {
-        visualConfig.heroImg = DEFAULT_BRAND_IMG;
-        writeStore(KEY_VISUAL, visualConfig);
-        applyVisualIdentity();
-        pushToSupabase(true);
-        showToast('Logo 3D restaurada para o padrão');
-      });
-
-      // Supabase buttons
-      document.getElementById('btn-save-supabase').addEventListener('click', async () => {
-        sbConfig = {
-          url: (document.getElementById('sb-url-input').value || '').trim() || DEFAULT_SB_URL,
-          key: (document.getElementById('sb-key-input').value || '').trim() || DEFAULT_SB_KEY
-        };
-        writeStore(KEY_SB, sbConfig);
-        await pullFromSupabase(false);
-      });
-      document.getElementById('btn-pull-supabase').addEventListener('click', () => pullFromSupabase(false));
-      document.getElementById('btn-push-supabase').addEventListener('click', () => pushToSupabase(false));
-
-      function formObj() {
-        return {
-          name: document.getElementById('f-name').value.trim(),
-          category: document.getElementById('f-category').value,
-          price: Number(document.getElementById('f-price').value) || 0,
-          status: document.getElementById('f-status').value,
-          featured: document.getElementById('f-featured').checked,
-          image: document.getElementById('f-image').value.trim(),
-          description: document.getElementById('f-desc').value.trim()
-        };
-      }
-
-      function updatePreview() {
-        const slot = document.getElementById('live-preview-slot');
-        if (!slot) return;
-        slot.innerHTML = cardHTML(formObj(), true);
-        const c = slot.querySelector('.card-3d');
-        if (c) bindTilt(c);
-      }
-
-      ['f-name', 'f-category', 'f-price', 'f-status', 'f-featured', 'f-image', 'f-desc'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('input', updatePreview);
-        el.addEventListener('change', updatePreview);
-      });
-
-      document.getElementById('f-image-file').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = ev => {
-          document.getElementById('f-image').value = ev.target.result;
-          updatePreview();
-          showToast('Imagem carregada');
-        };
-        r.readAsDataURL(file);
-      });
-
-      function resetAdmForm() {
-        document.getElementById('edit-id').value = '';
-        document.getElementById('adm-form').reset();
-        document.getElementById('form-title').textContent = 'Novo Item';
-        document.getElementById('btn-save-item').textContent = 'Salvar Item';
-        document.getElementById('btn-cancel-edit').classList.add('hidden');
-        updatePreview();
-      }
-      document.getElementById('btn-cancel-edit').addEventListener('click', resetAdmForm);
-
-      document.getElementById('adm-form').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!isSessionValid()) return openAdm();
-        touchSession();
-        const editId = document.getElementById('edit-id').value;
-        const data = formObj();
-        if (!data.name) return;
-        data.updatedBy = activeAdminName || 'ADM';
-        if (editId) {
-          const idx = items.findIndex(i => i.id === editId);
-          if (idx !== -1) items[idx] = { ...items[idx], ...data };
-          showToast('Item atualizado');
-        } else {
-          items.unshift({ id: 'crp_' + Date.now(), ...data });
-          showToast('Item publicado na loja');
-        }
-        writeStore(KEY_ITEMS, items);
-        pushToSupabase(true);
-        resetAdmForm();
-        renderAdmList();
-        renderCatalog();
-      });
-
-      function renderAdmList() {
-        const list = document.getElementById('adm-list');
-        const countEl = document.getElementById('adm-count');
-        if (!list || !countEl) return;
-        countEl.textContent = items.length;
-        if (items.length === 0) {
-          list.innerHTML = `<div class="text-center font-mono-tech text-xs text-slate-500 py-8">Nenhum item cadastrado</div>`;
-          return;
-        }
-        list.innerHTML = items.map(it => `
-          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="font-grotesk font-bold text-sm text-white truncate">${esc(it.name)}</div>
-              <div class="font-mono-tech text-[10px] text-slate-400">${esc(it.category)} • ${money(it.price)}${it.updatedBy ? ` • ${esc(it.updatedBy)}` : ''}</div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-st="${esc(it.id)}" class="px-2 py-1 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</button>
-              <button type="button" data-ed="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold">Editar</button>
-              <button type="button" data-dl="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Excluir</button>
-            </div>
-          </div>
-        `).join('');
-
-        list.querySelectorAll('[data-st]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const it = items.find(i => i.id === btn.dataset.st);
-            if (!it) return;
-            const seq = ['Disponível', 'Esgotado', 'Em Breve'];
-            it.status = seq[(seq.indexOf(it.status) + 1) % seq.length];
-            it.updatedBy = activeAdminName || 'ADM';
-            writeStore(KEY_ITEMS, items);
-            pushToSupabase(true);
-            renderAdmList();
-            renderCatalog();
-          });
-        });
-        list.querySelectorAll('[data-ed]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const it = items.find(i => i.id === btn.dataset.ed);
-            if (!it) return;
-            document.getElementById('edit-id').value = it.id;
-            document.getElementById('f-name').value = it.name;
-            document.getElementById('f-category').value = it.category;
-            document.getElementById('f-price').value = it.price;
-            document.getElementById('f-status').value = it.status;
-            document.getElementById('f-featured').checked = Boolean(it.featured);
-            document.getElementById('f-image').value = it.image || '';
-            document.getElementById('f-desc').value = it.description || '';
-            document.getElementById('form-title').textContent = 'Editando Item';
-            document.getElementById('btn-save-item').textContent = 'Atualizar Item';
-            document.getElementById('btn-cancel-edit').classList.remove('hidden');
-            updatePreview();
-          });
-        });
-        list.querySelectorAll('[data-dl]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            items = items.filter(i => i.id !== btn.dataset.dl);
-            writeStore(KEY_ITEMS, items);
-            pushToSupabase(true);
-            renderAdmList();
-            renderCatalog();
-            showToast('Item removido');
-          });
-        });
-      }
-
-      document.getElementById('btn-update-pin').addEventListener('click', async () => {
-        if (!isSessionValid()) return openAdm();
-        const np = document.getElementById('new-pin-input').value.trim();
-        if (np.length < 8) return showToast('Use no mínimo 8 caracteres na nova senha');
-        const key = (activeAdminName || '').toLowerCase().includes('dark') || (activeAdminName || '').toLowerCase().includes('dkz') ? 'darkizin' : 'polar';
-        creds[key] = await sha256(np);
-        writeStore(KEY_CREDS, creds);
-        recordAudit(activeAdminName || key, 'Alterou hash de senha ADM');
-        document.getElementById('new-pin-input').value = '';
-        showToast(`Senha ADM (SHA-256) atualizada para ${activeAdminName || key}`);
-      });
-
-      document.getElementById('btn-clear-all').addEventListener('click', () => {
-        items = [];
-        writeStore(KEY_ITEMS, items);
-        pushToSupabase(true);
-        renderAdmList();
-        renderCatalog();
-        showToast('Catálogo limpo');
-      });
-
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const payload = { items, visualConfig };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'carioca-rp-200-empresa-nexos.json';
-        a.click();
-        showToast('Backup JSON exportado (itens + visual)');
-      });
-
-      document.getElementById('input-import-json').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = ev => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (Array.isArray(parsed)) {
-              items = parsed;
-              writeStore(KEY_ITEMS, items);
-            } else if (parsed && typeof parsed === 'object') {
-              if (Array.isArray(parsed.items)) {
-                items = parsed.items;
-                writeStore(KEY_ITEMS, items);
-              }
-              if (parsed.visualConfig) {
-                visualConfig = {
-                  splashImg: parsed.visualConfig.splashImg || DEFAULT_BRAND_IMG,
-                  heroImg: parsed.visualConfig.heroImg || DEFAULT_BRAND_IMG,
-                  updatedBy: parsed.visualConfig.updatedBy || ''
-                };
-                writeStore(KEY_VISUAL, visualConfig);
-                applyVisualIdentity();
-              }
-            }
-            pushToSupabase(true);
-            renderAdmList();
-            renderCatalog();
-            showToast('Backup JSON importado');
-          } catch (err) {
-            showToast('Arquivo JSON inválido');
-          }
-        };
-        r.readAsText(file);
-      });
-
-      document.getElementById('search-input').addEventListener('input', e => {
-        searchQuery = e.target.value;
-        renderCatalog();
-      });
-
-      // Boot
-      buildWatermark();
+  function openAdm() {
+    if (isSessionValid()) {
+      touchSession();
+      document.getElementById('adm-dash-modal').classList.add('is-open');
+      renderAdmList();
+      updatePreview();
       applyVisualIdentity();
       syncSbInputs();
-      initSplash();
-      initCanvas();
-      initCursorAndParallax();
-      initReveal();
-      renderCategories();
-      renderCatalog();
-      renderCart();
-      pullFromSupabase(true);
-    })();
-  </script>
+    } else {
+      document.getElementById('adm-auth-modal').classList.add('is-open');
+      const uInput = document.getElementById('adm-user-input');
+      const pInput = document.getElementById('adm-pin-input');
+      if (pInput) pInput.value = '';
+      setTimeout(() => { if (uInput) uInput.focus(); }, 80);
+    }
+  }
+
+  function registerFailure(now) {
+    secState.failed = (secState.failed || 0) + 1;
+    if (secState.failed >= MAX_ATTEMPTS) {
+      secState.lockUntil = now + LOCKOUT_MS;
+      secState.failed = 0;
+      showToast('Muitas tentativas. Bloqueado por 10 min.');
+    } else {
+      showToast(`Credenciais inválidas (${MAX_ATTEMPTS - secState.failed} tentativas restantes)`);
+    }
+    writeStore(KEY_SEC, secState);
+  }
+
+  async function attemptAdmLogin() {
+    if (loginBusy) return;
+    const now = Date.now();
+    if (secState.lockUntil && now < secState.lockUntil) {
+      const mins = Math.ceil((secState.lockUntil - now) / 60000);
+      showToast(`Bloqueado por segurança. Tente em ${mins} min.`);
+      return;
+    }
+
+    const uInput = document.getElementById('adm-user-input');
+    const pInput = document.getElementById('adm-pin-input');
+    const loginBtn = document.getElementById('btn-adm-login');
+    const acct = resolveAdminAccount(uInput ? uInput.value : '');
+    const pass = pInput ? pInput.value : '';
+
+    if (!acct || !pass) {
+      registerFailure(now);
+      if (pInput) pInput.value = '';
+      return;
+    }
+
+    loginBusy = true;
+    if (loginBtn) loginBtn.disabled = true;
+    try {
+      const r = await sbRequest('/auth/v1/token?grant_type=password', { method: 'POST', json: { email: acct.email, password: pass } });
+      if (r.status === 429) {
+        showToast('Muitas tentativas no servidor. Aguarde alguns minutos.');
+        return;
+      }
+      if (!r.ok || !r.data || !r.data.access_token) {
+        registerFailure(now);
+        if (pInput) { pInput.value = ''; pInput.focus(); }
+        return;
+      }
+
+      const token = r.data.access_token;
+      const userId = r.data.user && r.data.user.id ? String(r.data.user.id) : '';
+      const adm = await sbRequest('/rest/v1/crp200_admins?select=label&user_id=eq.' + encodeURIComponent(userId), {}, token);
+      if (!adm.ok || !Array.isArray(adm.data) || !adm.data[0]) {
+        sbRequest('/auth/v1/logout', { method: 'POST' }, token).catch(() => {});
+        showToast('Esta conta não tem permissão de administrador.');
+        return;
+      }
+
+      secState.failed = 0;
+      secState.lockUntil = 0;
+      writeStore(KEY_SEC, secState);
+
+      session.access = token;
+      session.refresh = String(r.data.refresh_token || '');
+      session.exp = Date.now() + (Number(r.data.expires_in) || 3600) * 1000;
+      session.label = clampText(adm.data[0].label, 32) || acct.label;
+      session.uid = userId;
+      touchSession();
+
+      if (pInput) pInput.value = '';
+      document.getElementById('adm-auth-modal').classList.remove('is-open');
+      document.getElementById('adm-dash-modal').classList.add('is-open');
+      renderAdmList();
+      updatePreview();
+      applyVisualIdentity();
+      syncSbInputs();
+      showToast(`Sessão Donos iniciada (${session.label} - 30min)`);
+      pullFromCloud(true);
+    } catch (e) {
+      showToast('Sem conexão com o servidor. Tente de novo.');
+    } finally {
+      loginBusy = false;
+      if (loginBtn) loginBtn.disabled = false;
+    }
+  }
+
+  async function doLogout() {
+    const token = session.access;
+    clearSession();
+    closeAllAdminModals();
+    if (token) { try { await sbRequest('/auth/v1/logout', { method: 'POST' }, token); } catch (e) {} }
+    showToast('Sessão encerrada');
+  }
+
+  document.getElementById('btn-header-adm').addEventListener('click', openAdm);
+  document.getElementById('btn-hero-adm').addEventListener('click', openAdm);
+  document.getElementById('btn-empty-adm').addEventListener('click', openAdm);
+  document.getElementById('btn-close-auth').addEventListener('click', () => document.getElementById('adm-auth-modal').classList.remove('is-open'));
+  document.getElementById('btn-adm-login').addEventListener('click', attemptAdmLogin);
+  document.getElementById('adm-pin-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
+  });
+  document.getElementById('adm-user-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
+  });
+  document.getElementById('btn-close-dash').addEventListener('click', () => document.getElementById('adm-dash-modal').classList.remove('is-open'));
+  document.getElementById('btn-logout-adm').addEventListener('click', doLogout);
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    ['cart-drawer', 'adm-auth-modal', 'adm-dash-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('is-open');
+    });
+  });
+
+  document.getElementById('adm-dash-modal').addEventListener('pointerdown', () => {
+    if (isSessionValid()) touchSession();
+  });
+
+  setInterval(() => {
+    if (session.access && !isSessionValid()) forceLogout('Sessão expirada. Entre novamente.');
+  }, 15000);
+
+  document.querySelectorAll('[data-adm-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isCat = btn.dataset.admTab === 'catalog';
+      document.getElementById('adm-tab-catalog').classList.toggle('hidden', !isCat);
+      document.getElementById('adm-tab-visual').classList.toggle('hidden', isCat);
+      document.getElementById('tab-btn-catalog').className = isCat
+        ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+      document.getElementById('tab-btn-visual').className = !isCat
+        ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#ff2a85]/20 to-[#f5b041]/20 border border-[#ff2a85]/45 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+    });
+  });
+
+  function readVisualInput(id) {
+    const raw = document.getElementById(id).value.trim();
+    if (!raw) return DEFAULT_BRAND_IMG;
+    const ok = sanitizeUrl(raw);
+    if (!ok) {
+      showToast('Imagem inválida. Use um link https:// ou envie um arquivo.');
+      return '';
+    }
+    return ok;
+  }
+
+  document.getElementById('v-splash-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-splash-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
+  document.getElementById('v-splash-file').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    handleImageFile(file, 'logos', 900, url => {
+      document.getElementById('v-splash-url').value = url;
+      setLogoSrc(document.getElementById('preview-splash-img'), url);
+    });
+  });
+  document.getElementById('btn-apply-splash').addEventListener('click', () => {
+    if (!requireSession()) return;
+    const val = readVisualInput('v-splash-url');
+    if (!val) return;
+    visualConfig.splashImg = val;
+    visualConfig.updatedBy = adminName();
+    writeStore(KEY_VISUAL, visualConfig);
+    applyVisualIdentity();
+    markDirty('visual');
+    showToast('Foto da abertura salva');
+  });
+  document.getElementById('btn-test-splash').addEventListener('click', () => {
+    if (!requireSession()) return;
+    const val = readVisualInput('v-splash-url');
+    if (!val) return;
+    setLogoSrc(document.getElementById('splash-logo-img'), val);
+    triggerSplashTest();
+  });
+  document.getElementById('btn-reset-splash').addEventListener('click', () => {
+    if (!requireSession()) return;
+    visualConfig.splashImg = DEFAULT_BRAND_IMG;
+    visualConfig.updatedBy = adminName();
+    writeStore(KEY_VISUAL, visualConfig);
+    applyVisualIdentity();
+    markDirty('visual');
+    showToast('Abertura restaurada para o padrão');
+  });
+
+  document.getElementById('v-hero-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-hero-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
+  document.getElementById('v-hero-file').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    handleImageFile(file, 'logos', 900, url => {
+      document.getElementById('v-hero-url').value = url;
+      setLogoSrc(document.getElementById('preview-hero-img'), url);
+    });
+  });
+  document.getElementById('btn-apply-hero').addEventListener('click', () => {
+    if (!requireSession()) return;
+    const val = readVisualInput('v-hero-url');
+    if (!val) return;
+    visualConfig.heroImg = val;
+    visualConfig.updatedBy = adminName();
+    writeStore(KEY_VISUAL, visualConfig);
+    applyVisualIdentity();
+    markDirty('visual');
+    showToast('Logo do Destaque 3D salva');
+  });
+  document.getElementById('btn-sync-hero').addEventListener('click', () => {
+    if (!requireSession()) return;
+    const val = readVisualInput('v-splash-url');
+    if (!val) return;
+    visualConfig.heroImg = val;
+    visualConfig.updatedBy = adminName();
+    writeStore(KEY_VISUAL, visualConfig);
+    applyVisualIdentity();
+    markDirty('visual');
+    showToast('Destaque 3D sincronizado com a abertura');
+  });
+  document.getElementById('btn-reset-hero').addEventListener('click', () => {
+    if (!requireSession()) return;
+    visualConfig.heroImg = DEFAULT_BRAND_IMG;
+    visualConfig.updatedBy = adminName();
+    writeStore(KEY_VISUAL, visualConfig);
+    applyVisualIdentity();
+    markDirty('visual');
+    showToast('Logo 3D restaurada para o padrão');
+  });
+
+  document.getElementById('btn-save-supabase').addEventListener('click', async () => {
+    syncSbInputs();
+    await pullFromCloud(false, false);
+  });
+  document.getElementById('btn-pull-supabase').addEventListener('click', async () => {
+    if (!requireSession()) return;
+    if (hasDirty() || pushRunning) {
+      await pushPromise;
+    }
+    await pullFromCloud(false, true);
+  });
+  document.getElementById('btn-push-supabase').addEventListener('click', async () => {
+    if (!requireSession()) return;
+    const ok = await markDirty('both', true);
+    if (ok) showToast('Catálogo e visual enviados ao Supabase');
+  });
+
+  function formObj() {
+    return {
+      name: document.getElementById('f-name').value,
+      category: document.getElementById('f-category').value,
+      price: Number(document.getElementById('f-price').value),
+      status: document.getElementById('f-status').value,
+      featured: document.getElementById('f-featured').checked,
+      image: document.getElementById('f-image').value,
+      description: document.getElementById('f-desc').value
+    };
+  }
+
+  function updatePreview() {
+    const slot = document.getElementById('live-preview-slot');
+    if (!slot) return;
+    const f = formObj();
+    slot.innerHTML = cardHTML({
+      name: clampText(f.name, 80),
+      category: ITEM_CATS.includes(f.category) ? f.category : 'Especiais',
+      price: Number.isFinite(f.price) && f.price >= 0 ? f.price : 0,
+      status: STATUSES.includes(f.status) ? f.status : 'Em Breve',
+      featured: f.featured,
+      image: f.image,
+      description: clampText(f.description, 600)
+    }, true);
+    const c = slot.querySelector('.card-3d');
+    if (c) bindTilt(c);
+  }
+
+  ['f-name', 'f-category', 'f-price', 'f-status', 'f-featured', 'f-image', 'f-desc'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', updatePreview);
+    el.addEventListener('change', updatePreview);
+  });
+
+  document.getElementById('f-image-file').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    handleImageFile(file, 'itens', 1280, url => {
+      document.getElementById('f-image').value = url;
+      updatePreview();
+    });
+  });
+
+  function resetAdmForm() {
+    document.getElementById('edit-id').value = '';
+    document.getElementById('adm-form').reset();
+    document.getElementById('form-title').textContent = 'Novo Item';
+    document.getElementById('btn-save-item').textContent = 'Salvar Item';
+    document.getElementById('btn-cancel-edit').classList.add('hidden');
+    updatePreview();
+  }
+  document.getElementById('btn-cancel-edit').addEventListener('click', resetAdmForm);
+
+  document.getElementById('adm-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!requireSession()) return;
+    const editId = document.getElementById('edit-id').value;
+    const f = formObj();
+
+    if (!clampText(f.name, 80)) return showToast('Digite o nome do item');
+    if (!Number.isFinite(f.price) || f.price < 0) return showToast('Preço inválido');
+    if (f.image.trim() && !sanitizeUrl(f.image)) return showToast('Imagem inválida. Use um link https:// ou envie um arquivo.');
+    if (!editId && items.length >= MAX_ITEMS) return showToast(`Limite de ${MAX_ITEMS} itens atingido`);
+
+    const candidate = normalizeItem(Object.assign({}, f, { id: editId || uid(), updatedBy: adminName() }));
+    if (!candidate) return showToast('Dados do item inválidos');
+
+    if (editId) {
+      const idx = items.findIndex(i => i.id === editId);
+      if (idx !== -1) items[idx] = candidate;
+      else items.unshift(candidate);
+      showToast('Item atualizado');
+    } else {
+      items.unshift(candidate);
+      showToast('Item publicado na loja');
+    }
+    writeStore(KEY_ITEMS, items);
+    markDirty('items');
+    resetAdmForm();
+    renderAdmList();
+    renderCatalog();
+  });
+
+  function renderAdmList() {
+    const list = document.getElementById('adm-list');
+    const countEl = document.getElementById('adm-count');
+    if (!list || !countEl) return;
+    countEl.textContent = items.length;
+    if (items.length === 0) {
+      list.innerHTML = `<div class="text-center font-mono-tech text-xs text-slate-500 py-8">Nenhum item cadastrado</div>`;
+      return;
+    }
+    list.innerHTML = items.map(it => `
+      <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-grotesk font-bold text-sm text-white truncate">${esc(it.name)}</div>
+          <div class="font-mono-tech text-[10px] text-slate-400">${esc(it.category)} - ${money(it.price)}${it.updatedBy ? ` - ${esc(it.updatedBy)}` : ''}</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-st="${esc(it.id)}" class="px-2 py-1 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</button>
+          <button type="button" data-ed="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold">Editar</button>
+          <button type="button" data-dl="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Excluir</button>
+        </div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('[data-st]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!requireSession()) return;
+        const it = items.find(i => i.id === btn.dataset.st);
+        if (!it) return;
+        it.status = STATUSES[(STATUSES.indexOf(it.status) + 1) % STATUSES.length];
+        it.updatedBy = adminName();
+        writeStore(KEY_ITEMS, items);
+        markDirty('items');
+        renderAdmList();
+        renderCatalog();
+      });
+    });
+    list.querySelectorAll('[data-ed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!requireSession()) return;
+        const it = items.find(i => i.id === btn.dataset.ed);
+        if (!it) return;
+        document.getElementById('edit-id').value = it.id;
+        document.getElementById('f-name').value = it.name;
+        document.getElementById('f-category').value = it.category;
+        document.getElementById('f-price').value = it.price;
+        document.getElementById('f-status').value = it.status;
+        document.getElementById('f-featured').checked = Boolean(it.featured);
+        document.getElementById('f-image').value = it.image || '';
+        document.getElementById('f-desc').value = it.description || '';
+        document.getElementById('form-title').textContent = 'Editando Item';
+        document.getElementById('btn-save-item').textContent = 'Atualizar Item';
+        document.getElementById('btn-cancel-edit').classList.remove('hidden');
+        updatePreview();
+      });
+    });
+    list.querySelectorAll('[data-dl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!requireSession()) return;
+        const it = items.find(i => i.id === btn.dataset.dl);
+        if (!it) return;
+        if (!window.confirm(`Excluir "${it.name}" da loja?`)) return;
+        items = items.filter(i => i.id !== btn.dataset.dl);
+        writeStore(KEY_ITEMS, items);
+        markDirty('items');
+        renderAdmList();
+        renderCatalog();
+        showToast('Item removido');
+      });
+    });
+  }
+
+  document.getElementById('btn-update-pin').addEventListener('click', async () => {
+    if (!requireSession()) return;
+    const input = document.getElementById('new-pin-input');
+    const np = input.value;
+    if (np.length < 10) return showToast('Use no mínimo 10 caracteres na nova senha');
+    if (!/[A-Za-z]/.test(np) || !/[0-9]/.test(np)) return showToast('A senha precisa ter letras e números');
+    const low = np.toLowerCase();
+    const weak = Object.values(ACCOUNTS).some(a => a.aliases.some(al => al.length >= 4 && low.includes(al)));
+    if (weak) return showToast('A senha não pode conter o nome de usuário');
+    const token = await ensureToken();
+    if (!token) { forceLogout('Sessão expirada. Entre novamente.'); return; }
+    try {
+      const r = await sbRequest('/auth/v1/user', { method: 'PUT', json: { password: np } }, token);
+      if (!r.ok) return showToast('Não foi possível trocar a senha: ' + errMsg(r));
+      input.value = '';
+      showToast(`Senha de ${adminName()} atualizada em todos os navegadores`);
+    } catch (e) {
+      showToast('Erro de rede ao trocar a senha');
+    }
+  });
+
+  document.getElementById('btn-clear-all').addEventListener('click', () => {
+    if (!requireSession()) return;
+    if (items.length === 0) return showToast('O catálogo já está vazio');
+    if (!window.confirm(`Apagar TODOS os ${items.length} itens? Isso também esvazia a loja online.`)) return;
+    items = [];
+    writeStore(KEY_ITEMS, items);
+    markDirty('items');
+    renderAdmList();
+    renderCatalog();
+    showToast('Catálogo limpo');
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    if (!requireSession()) return;
+    const payload = { exportedAt: new Date().toISOString(), items, visualConfig };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'carioca-rp-200-empresa-nexos.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast('Backup JSON exportado (itens + visual)');
+  });
+
+  document.getElementById('input-import-json').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!requireSession()) return;
+    if (file.size > 6 * 1024 * 1024) return showToast('Arquivo grande demais (máximo 6 MB)');
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+        const list = rawItems ? normalizeList(rawItems) : null;
+        const vis = parsed && !Array.isArray(parsed) && parsed.visualConfig ? normalizeVisual(parsed.visualConfig) : null;
+        if (!list && !vis) return showToast('Arquivo JSON sem itens válidos');
+        const resumo = `${list ? list.length + ' itens' : ''}${list && vis ? ' e ' : ''}${vis ? 'identidade visual' : ''}`;
+        if (!window.confirm(`Importar ${resumo} e substituir o que existe hoje?`)) return;
+        if (list) { items = list; writeStore(KEY_ITEMS, items); }
+        if (vis) { visualConfig = vis; writeStore(KEY_VISUAL, visualConfig); applyVisualIdentity(); }
+        markDirty(list && vis ? 'both' : list ? 'items' : 'visual');
+        renderAdmList();
+        renderCatalog();
+        showToast('Backup JSON importado');
+      } catch (err) {
+        showToast('Arquivo JSON inválido');
+      }
+    };
+    r.readAsText(file);
+  });
+
+  let searchTimer = 0;
+  document.getElementById('search-input').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderCatalog, 120);
+  });
+
+  LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  restoreSession();
+  buildWatermark();
+  applyVisualIdentity();
+  syncSbInputs();
+  initSplash();
+  initCanvas();
+  initCursorAndParallax();
+  initReveal();
+  renderCategories();
+  renderCatalog();
+  renderCart();
+  setSbPill(false, 'Verificando');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateCategoryIndicator);
+  pullFromCloud(true);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pullFromCloud(true);
+  });
+  setInterval(() => {
+    if (!document.hidden) pullFromCloud(true);
+  }, 90000);
+})();
+</script>
 
 </body>
 </html>
