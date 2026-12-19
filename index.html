@@ -1544,7 +1544,7 @@
         if (row) {
           cloud.itemsRev = Number(row.rev);
           const list = normalizeList(row.data);
-          if (list.length === 0 && items.length > 0) {
+          if (list.length === 0 && items.length > 0 && isSessionValid()) {
             if (manual && window.confirm('A nuvem está vazia e este navegador tem itens. Puxar vai apagar os itens deste navegador. Continuar?')) {
               items = [];
               writeStore(KEY_ITEMS, items);
@@ -1557,7 +1557,14 @@
           }
         } else {
           cloud.itemsRev = null;
-          if (items.length > 0) emptyCloud = true;
+          if (items.length > 0) {
+            if (isSessionValid()) {
+              emptyCloud = true;
+            } else {
+              items = [];
+              writeStore(KEY_ITEMS, items);
+            }
+          }
         }
       }
 
@@ -2230,6 +2237,7 @@
     if (items.length === 0) {
       empty.classList.remove('hidden');
       grid.classList.add('hidden');
+      grid.innerHTML = '';
       return;
     }
 
