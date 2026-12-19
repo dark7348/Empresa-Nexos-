@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://placehold.co https://hbnskrsnuwfflxqbcjew.supabase.co data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://hbnskrsnuwfflxqbcjew.supabase.co https://*.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>Carioca Roleplay #200 — Loja Oficial | Empresa Nexos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -866,8 +869,8 @@
         class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white mb-2"
       />
       <div class="mb-5">
-        <label class="block text-[10px] font-mono-tech uppercase tracking-wider text-slate-400 mb-1">Conta ADM (Polar ou Darkizin)</label>
-        <input type="text" id="adm-user-input" placeholder="polar ou darkizin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white" />
+        <label class="block text-[10px] font-mono-tech uppercase tracking-wider text-slate-400 mb-1">#Donos (############)#</label>
+        <input type="text" id="adm-user-input" placeholder="#Donos (############)#" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white" />
       </div>
       <button type="button" id="btn-adm-login" class="w-full btn-primary-aaa py-3 rounded-xl font-grotesk text-sm font-bold">
         Acessar Painel
@@ -1189,14 +1192,83 @@
       const CATEGORIES = ['Todos', 'VIP', 'Veículos', 'Armas', 'Mansões', 'Combos', 'Especiais'];
       const FALLBACK_IMG = 'https://placehold.co/640x380/0b0e14/00e5ff?text=CARIOCA+RP+%23200';
 
-      const ALLOWED_ADMINS = {
-        polar: { label: 'Polar', aliases: ['polar', 'benjamim', 'fx_ryan082', '8431751698'] },
+      const KEY_SEC = 'crp200_nexos_sec_v1';
+      const MAX_ATTEMPTS = 5;
+      const LOCKOUT_MS = 10 * 60 * 1000; // 10 minutos
+      const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutos
+
+      // Contas Donos (identificadores normalizados + hash SHA-256 de senha, sem senha em texto puro)
+      const OWNER_ACCOUNTS = {
+        polar: { label: 'Polar', aliases: ['polar', 'benjamim', 'fx_ryan082', '8431751698', '#donos', 'donos'] },
         darkizin: { label: 'Darkizin', aliases: ['darkizin', 'dkzin', 'ceo dkzin', 'fxrp'] }
       };
 
       let items = readStore(KEY_ITEMS, []);
       let cart = readStore(KEY_CART, []);
-      let creds = readStore(KEY_CREDS, { polar: 'admin2026', darkizin: 'admin2026' });
+      let creds = readStore(KEY_CREDS, {
+        polar: '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
+        darkizin: '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6'
+      });
+      let secState = readStore(KEY_SEC, { failed: 0, lockUntil: 0, auditLog: [] });
+      let sessionExpiresAt = 0;
+
+      async function sha256(text) {
+        const data = new TextEncoder().encode(String(text || ''));
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback determinístico caso ambiente não tenha subtle
+        let h = 2166136261;
+        for (let i = 0; i < data.length; i++) {
+          h ^= data[i];
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function sanitizeUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (val.startsWith('data:image/')) {
+          const okMime = /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(val);
+          return okMime && val.length < 2500000 ? val : '';
+        }
+        try {
+          const u = new URL(val, window.location.origin);
+          if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+          return '';
+        } catch (e) {
+          return /^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif)$/i.test(val) ? val : '';
+        }
+      }
+
+      function isSafeSupabaseUrl(raw) {
+        try {
+          const u = new URL(String(raw || '').trim());
+          return u.protocol === 'https:' && u.hostname.endsWith('.supabase.co');
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function recordAudit(actor, action) {
+        const entry = {
+          actor: String(actor || 'Sistema').slice(0, 32),
+          action: String(action || '').slice(0, 80),
+          at: new Date().toISOString()
+        };
+        secState.auditLog = [entry, ...(secState.auditLog || [])].slice(0, 25);
+        writeStore(KEY_SEC, secState);
+      }
+
+      function isSessionValid() {
+        return isAuthed && Date.now() < sessionExpiresAt;
+      }
+
+      function touchSession() {
+        sessionExpiresAt = Date.now() + SESSION_TTL_MS;
+      }
       let visualConfig = readStore(KEY_VISUAL, {
         splashImg: DEFAULT_BRAND_IMG,
         heroImg: DEFAULT_BRAND_IMG,
@@ -1297,7 +1369,8 @@
       }
 
       async function pullFromSupabase(silent) {
-        const url = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const rawUrl = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const url = isSafeSupabaseUrl(rawUrl) ? rawUrl : '';
         const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
         if (!url || !key) {
           setSbPill(false, 'Local Only');
@@ -1340,7 +1413,8 @@
       }
 
       async function pushToSupabase(silent) {
-        const url = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const rawUrl = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const url = isSafeSupabaseUrl(rawUrl) ? rawUrl : '';
         const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
         if (!url || !key) {
           setSbPill(false, 'Local Only');
@@ -1656,7 +1730,8 @@
 
       function cardHTML(it, isPreview) {
         const disabled = it.status !== 'Disponível';
-        const img = it.image || FALLBACK_IMG;
+        const safeImg = sanitizeUrl(it.image);
+        const img = safeImg || FALLBACK_IMG;
         return `
           <div class="card-3d-stage h-full">
             <article class="card-3d glass-panel rounded-2xl h-full flex flex-col border-white/[0.08]">
@@ -1787,21 +1862,24 @@
       });
 
       function resolveAdminAccount(rawUser) {
-        const clean = String(rawUser || '').trim().toLowerCase();
-        for (const [key, cfg] of Object.entries(ALLOWED_ADMINS)) {
+        const clean = String(rawUser || '').trim().toLowerCase().replace(/^#donos\s*\(?|\)?#?$/gi, '').trim();
+        if (!clean) return null;
+        for (const [key, cfg] of Object.entries(OWNER_ACCOUNTS)) {
           if (cfg.aliases.includes(clean)) return { key, label: cfg.label };
         }
         return null;
       }
 
       function openAdm() {
-        if (isAuthed) {
+        if (isSessionValid()) {
+          touchSession();
           document.getElementById('adm-dash-modal').classList.add('is-open');
           renderAdmList();
           updatePreview();
           applyVisualIdentity();
           syncSbInputs();
         } else {
+          isAuthed = false;
           document.getElementById('adm-auth-modal').classList.add('is-open');
           const uInput = document.getElementById('adm-user-input');
           const pInput = document.getElementById('adm-pin-input');
@@ -1810,32 +1888,60 @@
         }
       }
 
-      function attemptAdmLogin() {
+      async function attemptAdmLogin() {
+        const now = Date.now();
+        if (secState.lockUntil && now < secState.lockUntil) {
+          const mins = Math.ceil((secState.lockUntil - now) / 60000);
+          showToast(`Bloqueado por segurança. Tente em ${mins} min.`);
+          return;
+        }
+
         const uInput = document.getElementById('adm-user-input');
         const pInput = document.getElementById('adm-pin-input');
         const acct = resolveAdminAccount(uInput ? uInput.value : '');
         const pass = pInput ? pInput.value.trim() : '';
 
         if (!acct) {
-          showToast('Acesso restrito a Polar e Darkizin');
+          secState.failed = (secState.failed || 0) + 1;
+          if (secState.failed >= MAX_ATTEMPTS) secState.lockUntil = now + LOCKOUT_MS;
+          writeStore(KEY_SEC, secState);
+          showToast('Acesso restrito aos Donos cadastrados');
           if (uInput) uInput.focus();
           return;
         }
-        if (pass !== creds[acct.key]) {
-          showToast('Senha ADM incorreta');
+
+        const passHash = await sha256(pass);
+        const stored = creds[acct.key];
+        const isValid = stored && (passHash === stored || (stored.length < 64 && pass === stored));
+
+        if (!isValid) {
+          secState.failed = (secState.failed || 0) + 1;
+          if (secState.failed >= MAX_ATTEMPTS) {
+            secState.lockUntil = now + LOCKOUT_MS;
+            showToast('Muitas tentativas. Bloqueado por 10 min.');
+          } else {
+            showToast(`Credencial inválida (${MAX_ATTEMPTS - secState.failed} tentativas restantes)`);
+          }
+          writeStore(KEY_SEC, secState);
           if (pInput) { pInput.value = ''; pInput.focus(); }
           return;
         }
 
+        secState.failed = 0;
+        secState.lockUntil = 0;
+        writeStore(KEY_SEC, secState);
+
         isAuthed = true;
         activeAdminName = acct.label;
+        touchSession();
+        recordAudit(acct.label, 'Login no Painel ADM');
         document.getElementById('adm-auth-modal').classList.remove('is-open');
         document.getElementById('adm-dash-modal').classList.add('is-open');
         renderAdmList();
         updatePreview();
         applyVisualIdentity();
         syncSbInputs();
-        showToast(`Acesso ADM autorizado (${acct.label})`);
+        showToast(`Sessão Donos iniciada (${acct.label} • 30min)`);
       }
 
       document.getElementById('btn-header-adm').addEventListener('click', openAdm);
@@ -1999,6 +2105,8 @@
 
       document.getElementById('adm-form').addEventListener('submit', e => {
         e.preventDefault();
+        if (!isSessionValid()) return openAdm();
+        touchSession();
         const editId = document.getElementById('edit-id').value;
         const data = formObj();
         if (!data.name) return;
@@ -2084,14 +2192,16 @@
         });
       }
 
-      document.getElementById('btn-update-pin').addEventListener('click', () => {
+      document.getElementById('btn-update-pin').addEventListener('click', async () => {
+        if (!isSessionValid()) return openAdm();
         const np = document.getElementById('new-pin-input').value.trim();
-        if (np.length < 4) return showToast('Senha deve ter no mínimo 4 caracteres');
+        if (np.length < 8) return showToast('Use no mínimo 8 caracteres na nova senha');
         const key = (activeAdminName || '').toLowerCase().includes('dark') || (activeAdminName || '').toLowerCase().includes('dkz') ? 'darkizin' : 'polar';
-        creds[key] = np;
+        creds[key] = await sha256(np);
         writeStore(KEY_CREDS, creds);
+        recordAudit(activeAdminName || key, 'Alterou hash de senha ADM');
         document.getElementById('new-pin-input').value = '';
-        showToast(`Senha ADM atualizada para ${activeAdminName || key}`);
+        showToast(`Senha ADM (SHA-256) atualizada para ${activeAdminName || key}`);
       });
 
       document.getElementById('btn-clear-all').addEventListener('click', () => {
