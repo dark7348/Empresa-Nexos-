@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carioca Roleplay #200 — Loja Oficial | Empresa Nexos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06070a;
+      --bg-graphite: #0d1017;
+      --glass-surface: rgba(13, 16, 23, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #00e5ff;
+      --accent-magenta: #ff2a85;
+      --accent-gold: #f5b041;
+      --text-primary: #f4f6fb;
+      --text-muted: #8b95a8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-obsidian);
+    }
+
+    .font-syne { font-family: 'Syne', 'Space Grotesk', sans-serif; }
+    .font-grotesk { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    /* Custom Desktop Cursor */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor input,
+      body.has-custom-cursor select,
+      body.has-custom-cursor textarea {
+        cursor: none !important;
+      }
+      #cursor-dot, #cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 99999;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      #cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 12px var(--accent-cyan);
+        transition: width 0.2s, height 0.2s, background 0.2s;
+      }
+      #cursor-ring {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(0, 229, 255, 0.45);
+        transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.25s,
+                    background 0.25s;
+      }
+      #cursor-ring.is-hovering {
+        width: 54px;
+        height: 54px;
+        border-color: var(--accent-magenta);
+        background: rgba(255, 42, 133, 0.08);
+      }
+    }
+
+    /* Atmospheric Background Canvas */
+    #atmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Volumetric Aurora Orbs */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      will-change: transform;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtle Film Grain & Vignette */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(6, 7, 10, 0.78) 100%);
+    }
+
+    /* Sophisticated Fixed Background Watermark: EMPRESA NEXOS */
+    .nexos-watermark-layer {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 1;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 90px;
+      align-items: center;
+      justify-items: center;
+      transform: rotate(-24deg);
+      opacity: 0.032;
+      user-select: none;
+    }
+
+    .nexos-watermark-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.34em;
+      color: #ffffff;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* Floating Metallic Corner Badge */
+    .nexos-corner-badge {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .nexos-shimmer-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(245, 176, 65, 0.35) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nexos-shimmer-btn:hover::after {
+      transform: translateX(140%);
+    }
+
+    /* Glassmorphism Surface */
+    .glass-panel {
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* Cinematic Intro Splash */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 30% 80%, rgba(255, 42, 133, 0.14), transparent 50%),
+        #050609;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.85s;
+    }
+
+    #intro-splash.is-done {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-ring-outer {
+      animation: spinCW 8s linear infinite;
+    }
+    .splash-ring-inner {
+      animation: spinCCW 5s linear infinite;
+    }
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+    /* Official Circular Logo Glow & 3D Hover */
+    .logo-neon-pulse {
+      animation: logoGlowPulse 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes logoGlowPulse {
+      0% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.45), 0 0 46px rgba(255, 42, 133, 0.25); }
+      100% { box-shadow: 0 0 36px rgba(0, 229, 255, 0.7), 0 0 70px rgba(245, 176, 65, 0.35); }
+    }
+    .hero-logo-3d {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .hero-logo-3d:hover {
+      transform: scale(1.06) translateY(-6px) rotateX(6deg) rotateY(-6deg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 48px rgba(0, 229, 255, 0.55);
+    }
+
+    /* Bulletproof Logo Image Fallback */
+    .logo-slot {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #151b26 0%, #07090e 100%);
+    }
+    .logo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.14), rgba(255, 42, 133, 0.08) 60%, #06070a 100%);
+    }
+    .logo-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      transition: opacity 0.25s ease;
+    }
+    .logo-slot img.is-broken {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Hero Gradient Text */
+    .aaa-gradient-text {
+      background: linear-gradient(120deg, #ffffff 10%, var(--accent-cyan) 42%, var(--accent-magenta) 72%, var(--accent-gold) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 7s linear infinite;
+    }
+    @keyframes textShimmer { to { background-position: 220% center; } }
+
+    /* Staggered Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons: Shimmer + Ripple */
+    .btn-primary-aaa {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #00c6ff 0%, #00e5ff 40%, #ff2a85 100%);
+      color: #05060a;
+      box-shadow: 0 12px 32px rgba(0, 229, 255, 0.28);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .btn-primary-aaa::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary-aaa:hover::after { transform: translateX(140%); }
+    .btn-primary-aaa:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(255, 42, 133, 0.4);
+    }
+
+    .btn-ghost-aaa {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+    .btn-ghost-aaa:hover {
+      border-color: rgba(0, 229, 255, 0.5);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: rippleAnim 0.55s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* 3D Interactive Spotlight Card */
+    .card-3d-stage { perspective: 1200px; }
+    .card-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, border-color 0.25s ease;
+      overflow: hidden;
+    }
+    .card-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.55), transparent 45%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .card-3d:hover::before { opacity: 1; }
+    .card-3d-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 55%);
+      transition: opacity 0.25s ease;
+    }
+    .card-3d:hover .card-3d-glare { opacity: 1; }
+
+    /* Sliding Category Pill Indicator */
+    #category-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(255, 42, 133, 0.2));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Radar Empty State Sweep */
+    .radar-sweep-cone {
+      transform-origin: center center;
+      animation: spinCW 3.4s linear infinite;
+    }
+
+    /* Micro icon animations */
+    .icon-spin-slow:hover svg {
+      transform: rotate(90deg);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .icon-lift:hover svg {
+      transform: translateY(-2px);
+      transition: transform 0.25s ease;
+    }
+
+    /* Modals & Drawer */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-spring {
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.is-open .modal-spring {
+      transform: scale(1) translateY(0);
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Toast with Progress Bar */
+    #toast-stack {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(92vw, 360px);
+      pointer-events: none;
+    }
+    .toast-card {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(13, 16, 23, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+      transform-origin: left;
+      animation: toastShrink 3s linear forwards;
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toastShrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #06070a; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-magenta));
+      border-radius: 99px;
+    }
+
+    /* Status Pill Colors */
+    .status-disponivel { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .status-esgotado { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+    .status-breve { background: rgba(245, 176, 65, 0.14); color: #fcd34d; border-color: rgba(245, 176, 65, 0.35); }
+  </style>
+</head>
+<body class="has-custom-cursor antialiased selection:bg-cyan-400 selection:text-black">
+
+  <!-- Custom Desktop Cursor -->
+  <div id="cursor-dot" class="hidden md:block"></div>
+  <div id="cursor-ring" class="hidden md:block"></div>
+
+  <!-- Background Atmosphere Layers -->
+  <canvas id="atmos-canvas"></canvas>
+  <div id="orb-1" class="aurora-orb w-[520px] h-[520px] -top-40 -left-32 bg-[#00e5ff]"></div>
+  <div id="orb-2" class="aurora-orb w-[560px] h-[560px] top-1/4 -right-40 bg-[#ff2a85]"></div>
+  <div id="orb-3" class="aurora-orb w-[460px] h-[460px] -bottom-32 left-1/3 bg-[#f5b041] opacity-20"></div>
+  <div class="film-grain"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Fixed Diagonal Watermark: EMPRESA NEXOS -->
+  <div id="nexos-watermark" class="nexos-watermark-layer" aria-hidden="true"></div>
+
+  <!-- Cinematic Intro Splash -->
+  <div id="intro-splash" role="dialog" aria-label="Abertura Carioca Roleplay 200">
+    <div class="relative w-36 h-36 flex items-center justify-center mb-7">
+      <svg class="splash-ring-outer absolute inset-0 w-full h-full" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="56" stroke="url(#splashGrad1)" stroke-width="1.5" stroke-dasharray="140 80" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="splashGrad1" x1="0" y1="0" x2="120" y2="120">
+            <stop offset="0%" stop-color="#00e5ff"/>
+            <stop offset="100%" stop-color="#ff2a85"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="splash-ring-inner absolute inset-3 w-[calc(100%-24px)] h-[calc(100%-24px)]" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="46" stroke="#f5b041" stroke-width="1" stroke-dasharray="40 60" stroke-opacity="0.7"/>
+      </svg>
+      <div class="relative z-10 w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] logo-neon-pulse">
+        <div class="logo-slot w-full h-full border-2 border-[#050609]">
+          <div class="logo-fallback" aria-hidden="true">
+            <span class="font-syne font-extrabold text-base tracking-tight aaa-gradient-text leading-none">CRP</span>
+            <span class="font-mono-tech text-[9px] font-bold text-[#f5b041] tracking-widest mt-0.5">#200</span>
+          </div>
+          <img
+            id="splash-logo-img"
+            src="1000150285.jpg"
+            alt="Carioca Roleplay #200"
+            onerror="this.classList.add('is-broken')"
+            onload="this.classList.remove('is-broken')"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="font-syne text-2xl sm:text-4xl font-extrabold tracking-tight text-center aaa-gradient-text px-6">
+      CARIOCA ROLEPLAY #200
+    </div>
+    <div class="font-mono-tech text-[11px] uppercase tracking-[0.34em] text-slate-400 mt-2 mb-6">
+      Official Store Interface
+    </div>
+
+    <div class="w-56 h-[2px] bg-white/10 rounded-full overflow-hidden mb-5">
+      <div id="splash-progress" class="h-full w-0 bg-gradient-to-r from-[#00e5ff] via-[#ff2a85] to-[#f5b041] transition-all duration-300"></div>
+    </div>
+
+    <div class="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#f5b041]/90 mb-7">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 8V16M8 10L16 14" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <span>Powered by Empresa Nexos</span>
+    </div>
+
+    <button type="button" id="btn-skip-splash" class="btn-ghost-aaa px-6 py-2.5 rounded-full font-mono-tech text-[11px] uppercase tracking-[0.2em]">
+      Pular Abertura
+    </button>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" aria-live="polite"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full p-[1.5px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] shadow-[0_0_16px_rgba(0,229,255,0.35)] group-hover:scale-105 transition">
+          <div class="logo-slot w-full h-full border border-[#06070a]">
+            <div class="logo-fallback" aria-hidden="true">
+              <span class="font-syne font-extrabold text-[9px] leading-none aaa-gradient-text">CRP</span>
+              <span class="font-mono-tech text-[6px] font-bold text-[#f5b041]">#200</span>
+            </div>
+            <img
+              id="header-logo-img"
+              src="1000150285.jpg"
+              alt="Carioca Roleplay #200"
+              onerror="this.classList.add('is-broken')"
+              onload="this.classList.remove('is-broken')"
+            />
+          </div>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-syne font-extrabold text-sm sm:text-base tracking-tight text-white">CARIOCA RP</span>
+            <span class="font-mono-tech text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#00e5ff]">#200</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400">Online • Loja Oficial</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-open-cart" class="icon-lift relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#00e5ff]/45 text-xs font-semibold text-white transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="hidden sm:inline font-grotesk">Carrinho</span>
+          <span id="cart-count-badge" class="min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-r from-[#00e5ff] to-[#ff2a85] text-[10px] font-bold text-black flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" id="btn-header-adm" class="icon-spin-slow flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-[#f5b041]/12 border border-white/10 hover:border-[#f5b041]/50 text-xs font-semibold text-slate-200 hover:text-[#f5b041] transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <rect x="9" y="10" width="6" height="5" rx="1"/>
+            <path d="M10 10V8.5a2 2 0 1 1 4 0V10"/>
+          </svg>
+          <span class="font-grotesk">Painel ADM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-28">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-12 sm:pt-20 pb-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left reveal-item">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-[#00e5ff] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff2a85]"></span>
+          FiveM • Vice City Luxury Edition
+        </div>
+
+        <h1 class="font-syne text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-[1.03] tracking-tight mb-5">
+          <span class="aaa-gradient-text">CARIOCA ROLEPLAY #200</span>
+        </h1>
+
+        <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8 font-normal">
+          Plataforma oficial de aquisição de pacotes VIP, veículos exclusivos, propriedades e benefícios internos.
+          Catálogo dinâmico sincronizado diretamente pela administração.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-10">
+          <a href="#catalogo" class="btn-primary-aaa px-7 py-3.5 rounded-xl font-grotesk text-sm font-bold tracking-wide inline-flex items-center gap-2">
+            <span>Explorar Catálogo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </a>
+          <button type="button" id="btn-hero-adm" class="btn-ghost-aaa px-6 py-3.5 rounded-xl font-grotesk text-sm font-semibold inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Gerenciar Loja</span>
+          </button>
+        </div>
+
+        <!-- Telemetry Counters -->
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
+          <div class="glass-panel rounded-2xl p-3.5 text-center border-white/[0.07]">
+            <div id="stat-total-items" class="font-syne text-2xl font-bold text-[#00e5ff]">0</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 mt-1">Ativos</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5 text-center border-white/[0.07]">
+            <div class="font-syne text-2xl font-bold text-[#ff2a85]">07</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 mt-1">Categorias</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3.5 text-center border-white/[0.07]">
+            <div class="font-syne text-xl sm:text-2xl font-bold text-[#f5b041]">24/7</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-wider text-slate-400 mt-1">Sistema</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Circular Logo 3D Showcase -->
+      <div class="lg:col-span-5 hidden lg:flex items-center justify-center reveal-item">
+        <div class="relative w-80 h-80 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border border-[#00e5ff]/25 splash-ring-outer"></div>
+          <div class="absolute inset-5 rounded-full border border-dashed border-[#ff2a85]/35 splash-ring-inner"></div>
+          <div class="hero-logo-3d relative w-56 h-56 rounded-full p-[3px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] logo-neon-pulse flex items-center justify-center">
+            <div class="logo-slot w-full h-full border-4 border-[#06070a]">
+              <div class="logo-fallback" aria-hidden="true">
+                <span class="font-syne font-extrabold text-3xl tracking-tight aaa-gradient-text leading-none">CRP</span>
+                <span class="font-mono-tech text-xs font-bold text-[#f5b041] tracking-[0.26em] mt-1.5">#200</span>
+                <span class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-slate-400 mt-2">Loja Oficial</span>
+              </div>
+              <img
+                id="hero-logo-img"
+                src="1000150285.jpg"
+                alt="Logo Oficial Carioca Roleplay #200"
+                onerror="this.classList.add('is-broken')"
+                onload="this.classList.remove('is-broken')"
+              />
+            </div>
+          </div>
+          <div class="absolute -bottom-3 px-4 py-1.5 rounded-full glass-panel border-[#f5b041]/30 flex items-center gap-2">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-slate-200">CRP #200</span>
+            <span class="w-1 h-1 rounded-full bg-[#f5b041]"></span>
+            <span class="font-mono-tech text-[9px] uppercase tracking-[0.2em] text-[#f5b041]">Empresa Nexos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalogo" class="pt-4 reveal-item">
+      <div class="glass-panel rounded-3xl p-4 sm:p-6 mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="font-syne text-xl sm:text-2xl font-bold text-white tracking-tight">Catálogo Oficial</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Filtre por categoria ou pesquise em tempo real.</p>
+          </div>
+          <!-- Real-time Search -->
+          <div class="relative w-full md:w-80">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Buscar item..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/50 border border-white/10 focus:border-[#00e5ff]/60 focus:outline-none text-sm text-white placeholder-slate-500 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs with Sliding Pill -->
+        <div class="relative overflow-x-auto pb-1">
+          <div id="category-bar" class="relative inline-flex items-center p-1 rounded-2xl bg-black/40 border border-white/[0.06] min-w-max">
+            <div id="category-indicator"></div>
+            <!-- Buttons injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Cinematic Radar Empty State -->
+      <div id="empty-state" class="glass-panel rounded-3xl p-8 sm:p-16 text-center relative overflow-hidden">
+        <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
+          <div class="relative w-44 h-44 mb-8 flex items-center justify-center">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <defs>
+                <radialGradient id="radarConeGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="90" r="82" stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="rgba(0,229,255,0.02)"/>
+              <circle cx="90" cy="90" r="56" stroke="rgba(0,229,255,0.22)" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
+              <circle cx="90" cy="90" r="30" stroke="rgba(255,42,133,0.28)" stroke-width="1" fill="none"/>
+              <line x1="8" y1="90" x2="172" y2="90" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="90" y1="8" x2="90" y2="172" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <g class="radar-sweep-cone">
+                <path d="M90 90 L90 8 A82 82 0 0 1 161 49 Z" fill="url(#radarConeGrad)"/>
+                <line x1="90" y1="90" x2="90" y2="8" stroke="#00e5ff" stroke-width="1.5" stroke-opacity="0.8"/>
+              </g>
+              <circle cx="90" cy="90" r="4.5" fill="#00e5ff"/>
+            </svg>
+          </div>
+
+          <span class="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#f5b041] px-3 py-1 rounded-full bg-[#f5b041]/10 border border-[#f5b041]/30 mb-4">
+            Estoque Aguardando Sincronização
+          </span>
+          <h3 class="font-syne text-2xl sm:text-3xl font-bold text-white mb-3">
+            Nenhum item cadastrado
+          </h3>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+            O catálogo oficial da <strong class="text-white">Carioca Roleplay #200</strong> inicia vazio por padrão.
+            Acesse o Painel ADM para cadastrar os primeiros itens e liberá-los instantaneamente na vitrine 3D.
+          </p>
+          <button type="button" id="btn-empty-adm" class="btn-primary-aaa px-7 py-3.5 rounded-xl font-grotesk text-sm font-bold inline-flex items-center gap-2.5">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Acessar Painel ADM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 3D Items Grid -->
+      <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
+    </section>
+
+    <!-- Footer with EMPRESA NEXOS Emblem -->
+    <footer class="mt-24 pt-10 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="font-syne font-bold text-sm text-white tracking-wide">CARIOCA ROLEPLAY #200</div>
+        <p class="text-xs text-slate-500 mt-1">Interface oficial de loja FiveM / Vice City Edition.</p>
+      </div>
+
+      <div class="nexos-shimmer-btn relative overflow-hidden inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-[#f5b041]/30">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#f5b041" stroke-width="1.6"/>
+          <path d="M9 15V9L15 15V9" stroke="#f5b041" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="leading-none">
+          <div class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-slate-400">Architecture by</div>
+          <div class="font-syne text-xs font-extrabold tracking-[0.16em] text-[#f5b041] mt-0.5">EMPRESA NEXOS</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed Subtle Bottom-Right Watermark Seal -->
+  <div class="nexos-corner-badge hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-[#f5b041]/25 nexos-shimmer-btn">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#f5b041" stroke-width="2"/>
+    </svg>
+    <span class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-slate-300">EMPRESA NEXOS</span>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="drawer-panel w-full max-w-md h-full glass-panel border-l border-white/10 flex flex-col">
+      <div class="p-5 border-b border-white/[0.08] flex items-center justify-between">
+        <div>
+          <h3 class="font-syne text-lg font-bold text-white">Seu Carrinho</h3>
+          <p class="text-xs text-slate-400">Resumo formatado para o canal #loja ou #suporte.</p>
+        </div>
+        <button type="button" id="btn-close-cart" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cart-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-white/[0.08] bg-black/30 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-slate-400">Total</span>
+          <span id="cart-total" class="font-syne text-2xl font-bold text-[#00e5ff]">R$ 0,00</span>
+        </div>
+        <button type="button" id="btn-copy-order" class="w-full btn-primary-aaa py-3.5 rounded-xl font-grotesk text-sm font-bold flex items-center justify-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Copiar Pedido para Discord</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Auth Modal -->
+  <div id="adm-auth-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-spring glass-panel rounded-3xl w-full max-w-sm p-7 border-white/15">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5b041" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <h3 class="font-syne text-lg font-bold text-white">Autenticação ADM</h3>
+        </div>
+        <button type="button" id="btn-close-auth" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4 leading-relaxed">Insira a credencial administrativa para gerenciar os itens da Carioca Roleplay #200.</p>
+      <input
+        type="password"
+        id="adm-pin-input"
+        placeholder="Senha ADM"
+        class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white mb-2"
+      />
+      <p class="font-mono-tech text-[10px] text-slate-400 mb-5">
+        Senha padrão: <span class="text-[#00e5ff]">admin2026</span>
+      </p>
+      <button type="button" id="btn-adm-login" class="w-full btn-primary-aaa py-3 rounded-xl font-grotesk text-sm font-bold">
+        Acessar Painel
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adm-dash-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="modal-spring glass-panel rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col border-white/15 overflow-hidden my-auto">
+      <!-- Top Bar -->
+      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-black/30">
+        <div>
+          <h2 class="font-syne text-lg sm:text-xl font-bold text-white">Painel Administrativo</h2>
+          <p class="font-mono-tech text-[10px] uppercase tracking-widest text-[#f5b041]">Carioca Roleplay #200 • Empresa Nexos</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-export-json" class="btn-ghost-aaa px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Exportar</span>
+          </button>
+          <label class="btn-ghost-aaa px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Importar</span>
+            <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="btn-close-dash" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-rose-500/25 border border-white/15 hover:border-rose-500/40 text-xs font-semibold text-white transition">
+            Fechar
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="px-4 sm:px-6 pt-3 pb-2 border-b border-white/[0.06] bg-black/20 flex items-center gap-2">
+        <button type="button" id="tab-btn-catalog" data-adm-tab="catalog" class="px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition">
+          Catálogo de Itens
+        </button>
+        <button type="button" id="tab-btn-visual" data-adm-tab="visual" class="px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition">
+          Identidade Visual
+        </button>
+      </div>
+
+      <!-- Content: Catalog Tab -->
+      <div id="adm-tab-catalog" class="flex-1 overflow-y-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
+        <!-- Form Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <form id="adm-form" class="p-4 sm:p-5 rounded-2xl bg-black/40 border border-white/[0.08] space-y-4">
+            <input type="hidden" id="edit-id" value="" />
+            <div class="flex items-center justify-between">
+              <h3 id="form-title" class="font-syne text-base font-bold text-white">Novo Item</h3>
+              <span class="font-mono-tech text-[10px] uppercase tracking-wider text-[#00e5ff]">Sincronização Instantânea</span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Nome do Item</label>
+              <input type="text" id="f-name" required placeholder="Ex: VIP Diamond, Porsche GT3 RS..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Categoria</label>
+                <select id="f-category" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white">
+                  <option value="VIP">VIP</option>
+                  <option value="Veículos">Veículos</option>
+                  <option value="Armas">Armas</option>
+                  <option value="Mansões">Mansões</option>
+                  <option value="Combos">Combos</option>
+                  <option value="Especiais">Especiais</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Preço (R$)</label>
+                <input type="number" id="f-price" min="0" step="0.01" required placeholder="49.90" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Status</label>
+                <select id="f-status" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white">
+                  <option value="Disponível">Disponível</option>
+                  <option value="Esgotado">Esgotado</option>
+                  <option value="Em Breve">Em Breve</option>
+                </select>
+              </div>
+              <div class="flex items-end pb-2">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="f-featured" class="accent-[#f5b041] w-4 h-4 rounded" />
+                  <span>Marcar como Destaque</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Imagem (URL ou Upload Local)</label>
+              <div class="flex gap-2">
+                <input type="text" id="f-image" placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white" />
+                <label class="btn-ghost-aaa px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center cursor-pointer shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <input type="file" id="f-image-file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1">Descrição</label>
+              <textarea id="f-desc" rows="3" placeholder="Detalhes e benefícios do item..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-sm text-white"></textarea>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+              <button type="submit" id="btn-save-item" class="flex-1 btn-primary-aaa py-3 rounded-xl font-grotesk text-sm font-bold">
+                Salvar Item
+              </button>
+              <button type="button" id="btn-cancel-edit" class="hidden btn-ghost-aaa px-4 py-3 rounded-xl text-xs font-semibold">
+                Cancelar
+              </button>
+            </div>
+          </form>
+
+          <!-- Change Password -->
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/[0.08]">
+            <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#f5b041] mb-2.5">Alterar Senha ADM</div>
+            <div class="flex gap-2">
+              <input type="password" id="new-pin-input" placeholder="Nova senha (min. 4 chars)" class="flex-1 px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#f5b041] focus:outline-none" />
+              <button type="button" id="btn-update-pin" class="btn-ghost-aaa px-4 py-2 rounded-xl text-xs font-semibold">Salvar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview & List Column -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/[0.08]">
+            <div class="font-mono-tech text-[10px] uppercase tracking-widest text-slate-400 mb-3">Pré-visualização 3D em Tempo Real</div>
+            <div id="live-preview-slot" class="max-w-sm mx-auto"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/[0.08]">
+            <div class="flex items-center justify-between mb-3">
+              <div class="font-grotesk text-sm font-bold text-white">Itens Cadastrados (<span id="adm-count">0</span>)</div>
+              <button type="button" id="btn-clear-all" class="text-[11px] font-mono-tech text-rose-400 hover:text-rose-300 transition">Limpar Catálogo</button>
+            </div>
+            <div id="adm-list" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content: Visual Identity Tab -->
+      <div id="adm-tab-visual" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- 1. Splash Screen Photo -->
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/[0.08] flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#00e5ff]">01 • Abertura</div>
+                <h3 class="font-syne text-lg font-bold text-white mt-0.5">Foto da Abertura (Splash Screen)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full font-mono-tech text-[9px] uppercase bg-[#00e5ff]/10 border border-[#00e5ff]/30 text-[#00e5ff]">Neon</span>
+            </div>
+
+            <!-- Real-time Circular Preview -->
+            <div class="flex items-center justify-center py-4">
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <svg class="splash-ring-outer absolute inset-0 w-full h-full" viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="56" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="140 80" stroke-linecap="round"/>
+                </svg>
+                <div class="relative z-10 w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] logo-neon-pulse">
+                  <div class="logo-slot w-full h-full border-2 border-[#050609]">
+                    <div class="logo-fallback" aria-hidden="true">
+                      <span class="font-syne font-extrabold text-base leading-none aaa-gradient-text">CRP</span>
+                      <span class="font-mono-tech text-[8px] font-bold text-[#f5b041] tracking-widest mt-0.5">#200</span>
+                    </div>
+                    <img
+                      id="preview-splash-img"
+                      src="1000150285.jpg"
+                      alt="Prévia da Abertura"
+                      onerror="this.classList.add('is-broken')"
+                      onload="this.classList.remove('is-broken')"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1.5">URL da Imagem ou Upload Local</label>
+                <div class="flex gap-2">
+                  <input type="text" id="v-splash-url" placeholder="https://... ou 1000150285.jpg" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#00e5ff] focus:outline-none text-xs text-white" />
+                  <label class="btn-ghost-aaa px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0" title="Upload de imagem local">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <input type="file" id="v-splash-file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="btn-apply-splash" class="btn-primary-aaa py-2.5 rounded-xl font-grotesk text-xs font-bold">
+                  Aplicar na Abertura
+                </button>
+                <button type="button" id="btn-test-splash" class="btn-ghost-aaa py-2.5 rounded-xl font-grotesk text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Testar Abertura</span>
+                </button>
+              </div>
+              <button type="button" id="btn-reset-splash" class="w-full py-2 rounded-xl bg-white/[0.03] hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/35 text-[11px] font-mono-tech text-slate-400 hover:text-rose-300 transition">
+                Restaurar Padrão (1000150285.jpg)
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Hero & Header 3D Logo -->
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/[0.08] flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#ff2a85]">02 • Hero &amp; Cabeçalho</div>
+                <h3 class="font-syne text-lg font-bold text-white mt-0.5">Logo do Destaque 3D</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full font-mono-tech text-[9px] uppercase bg-[#ff2a85]/10 border border-[#ff2a85]/30 text-[#ff2a85]">3D Orbit</span>
+            </div>
+
+            <!-- Real-time 3D Circular Preview -->
+            <div class="flex items-center justify-center py-4">
+              <div class="relative w-32 h-32 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border border-[#00e5ff]/30 splash-ring-outer"></div>
+                <div class="absolute inset-2 rounded-full border border-dashed border-[#ff2a85]/40 splash-ring-inner"></div>
+                <div class="hero-logo-3d relative z-10 w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-[#00e5ff] via-[#ff2a85] to-[#f5b041] logo-neon-pulse">
+                  <div class="logo-slot w-full h-full border-2 border-[#06070a]">
+                    <div class="logo-fallback" aria-hidden="true">
+                      <span class="font-syne font-extrabold text-base leading-none aaa-gradient-text">CRP</span>
+                      <span class="font-mono-tech text-[8px] font-bold text-[#f5b041] tracking-widest mt-0.5">#200</span>
+                    </div>
+                    <img
+                      id="preview-hero-img"
+                      src="1000150285.jpg"
+                      alt="Prévia do Destaque 3D"
+                      onerror="this.classList.add('is-broken')"
+                      onload="this.classList.remove('is-broken')"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] uppercase font-mono-tech text-slate-400 mb-1.5">URL da Imagem ou Upload Local</label>
+                <div class="flex gap-2">
+                  <input type="text" id="v-hero-url" placeholder="https://... ou 1000150285.jpg" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-[#ff2a85] focus:outline-none text-xs text-white" />
+                  <label class="btn-ghost-aaa px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0" title="Upload de imagem local">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <input type="file" id="v-hero-file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="btn-apply-hero" class="btn-primary-aaa py-2.5 rounded-xl font-grotesk text-xs font-bold">
+                  Aplicar no Destaque
+                </button>
+                <button type="button" id="btn-sync-hero" class="btn-ghost-aaa py-2.5 rounded-xl font-grotesk text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  <span>Sincronizar Abertura</span>
+                </button>
+              </div>
+              <button type="button" id="btn-reset-hero" class="w-full py-2 rounded-xl bg-white/[0.03] hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/35 text-[11px] font-mono-tech text-slate-400 hover:text-rose-300 transition">
+                Restaurar Padrão (1000150285.jpg)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const KEY_ITEMS = 'crp200_nexos_items_v2';
+      const KEY_CART = 'crp200_nexos_cart_v2';
+      const KEY_PIN = 'crp200_nexos_pin_v2';
+      const KEY_VISUAL = 'crp200_nexos_visual_v1';
+      const DEFAULT_BRAND_IMG = '1000150285.jpg';
+      const CATEGORIES = ['Todos', 'VIP', 'Veículos', 'Armas', 'Mansões', 'Combos', 'Especiais'];
+      const FALLBACK_IMG = 'https://placehold.co/640x380/0b0e14/00e5ff?text=CARIOCA+RP+%23200';
+
+      let items = readStore(KEY_ITEMS, []);
+      let cart = readStore(KEY_CART, []);
+      let adminPin = readStore(KEY_PIN, 'admin2026');
+      let visualConfig = readStore(KEY_VISUAL, {
+        splashImg: DEFAULT_BRAND_IMG,
+        heroImg: DEFAULT_BRAND_IMG
+      });
+      let activeCategory = 'Todos';
+      let searchQuery = '';
+      let isAuthed = false;
+
+      function readStore(k, fb) {
+        try {
+          const v = localStorage.getItem(k);
+          return v ? JSON.parse(v) : fb;
+        } catch (e) { return fb; }
+      }
+      function writeStore(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, c => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function money(v) {
+        return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function statusClass(s) {
+        if (s === 'Disponível') return 'status-disponivel';
+        if (s === 'Esgotado') return 'status-esgotado';
+        return 'status-breve';
+      }
+
+      function showToast(msg) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-card';
+        el.innerHTML = `
+          <div class="flex items-center gap-2.5 text-xs font-medium text-white">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>${esc(msg)}</span>
+          </div>
+          <div class="toast-progress"></div>
+        `;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(20px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      function copyText(txt) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      // Generate Fixed Diagonal Watermark Grid
+      function buildWatermark() {
+        const layer = document.getElementById('nexos-watermark');
+        if (!layer) return;
+        const svg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>`;
+        let html = '';
+        for (let i = 0; i < 36; i++) {
+          html += `<div class="nexos-watermark-item">${svg}<span>EMPRESA NEXOS</span></div>`;
+        }
+        layer.innerHTML = html;
+      }
+
+      // Helper to safely set image src and toggle fallback class
+      function setLogoSrc(imgEl, src) {
+        if (!imgEl) return;
+        imgEl.classList.remove('is-broken');
+        imgEl.src = src || DEFAULT_BRAND_IMG;
+      }
+
+      // Visual Identity Sync
+      function applyVisualIdentity() {
+        const sImg = (visualConfig && visualConfig.splashImg) ? visualConfig.splashImg : DEFAULT_BRAND_IMG;
+        const hImg = (visualConfig && visualConfig.heroImg) ? visualConfig.heroImg : DEFAULT_BRAND_IMG;
+
+        setLogoSrc(document.getElementById('splash-logo-img'), sImg);
+        setLogoSrc(document.getElementById('header-logo-img'), hImg);
+        setLogoSrc(document.getElementById('hero-logo-img'), hImg);
+        setLogoSrc(document.getElementById('preview-splash-img'), sImg);
+        setLogoSrc(document.getElementById('preview-hero-img'), hImg);
+
+        const urlSplashInput = document.getElementById('v-splash-url');
+        const urlHeroInput = document.getElementById('v-hero-url');
+        if (urlSplashInput && document.activeElement !== urlSplashInput) urlSplashInput.value = sImg;
+        if (urlHeroInput && document.activeElement !== urlHeroInput) urlHeroInput.value = hImg;
+      }
+
+      function triggerSplashTest() {
+        const splash = document.getElementById('intro-splash');
+        const bar = document.getElementById('splash-progress');
+        const dash = document.getElementById('adm-dash-modal');
+        if (dash) dash.classList.remove('is-open');
+        if (!splash || !bar) return;
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        splash.classList.remove('is-done');
+        requestAnimationFrame(() => {
+          bar.style.transition = 'width 0.3s ease';
+          setTimeout(() => { bar.style.width = '55%'; }, 160);
+          setTimeout(() => { bar.style.width = '100%'; }, 520);
+          setTimeout(() => { splash.classList.add('is-done'); }, 1350);
+        });
+      }
+
+      function initSplash() {
+        try {
+          const splash = document.getElementById('intro-splash');
+          const bar = document.getElementById('splash-progress');
+          const skipBtn = document.getElementById('btn-skip-splash');
+          if (!splash) return;
+
+          const close = () => {
+            splash.classList.add('is-done');
+          };
+
+          if (skipBtn) {
+            skipBtn.addEventListener('click', close);
+          }
+          if (bar) {
+            setTimeout(() => { bar.style.width = '55%'; }, 160);
+            setTimeout(() => { bar.style.width = '100%'; }, 520);
+          }
+          setTimeout(close, 1150);
+        } catch (e) {
+          const splash = document.getElementById('intro-splash');
+          if (splash) splash.classList.add('is-done');
+        }
+      }
+
+      // Atmospheric Canvas: Constellation + 3D Perspective Grid
+      function initCanvas() {
+        try {
+          const canvas = document.getElementById('atmos-canvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          let w = 0, h = 0, t = 0;
+
+          function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+          }
+          resize();
+          window.addEventListener('resize', resize);
+
+          const nodes = Array.from({ length: 48 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: Math.random() * 1.4 + 0.6
+          }));
+
+          function frame() {
+            t += 0.008;
+            ctx.clearRect(0, 0, w, h);
+
+            // Perspective Grid
+            const horizon = h * 0.68;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(0, 229, 255, 0.065)';
+            ctx.lineWidth = 1;
+            for (let i = -9; i <= 9; i++) {
+              ctx.beginPath();
+              ctx.moveTo(w * 0.5 + i * (w * 0.032), horizon);
+              ctx.lineTo(w * 0.5 + i * (w * 0.19), h);
+              ctx.stroke();
+            }
+            for (let j = 0; j < 10; j++) {
+              const p = ((j / 10) + t * 0.18) % 1;
+              const y = horizon + Math.pow(p, 2.2) * (h - horizon);
+              ctx.beginPath();
+              ctx.moveTo(0, y);
+              ctx.lineTo(w, y);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // Constellation particles
+            for (let i = 0; i < nodes.length; i++) {
+              const n = nodes[i];
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < 0 || n.x > w) n.vx *= -1;
+              if (n.y < 0 || n.y > h) n.vy *= -1;
+              ctx.fillStyle = 'rgba(244, 246, 251, 0.35)';
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+              ctx.fill();
+
+              for (let j = i + 1; j < nodes.length; j++) {
+                const m = nodes[j];
+                const dx = n.x - m.x;
+                const dy = n.y - m.y;
+                const d = Math.hypot(dx, dy);
+                if (d < 130) {
+                  ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - d / 130) * 0.1})`;
+                  ctx.beginPath();
+                  ctx.moveTo(n.x, n.y);
+                  ctx.lineTo(m.x, m.y);
+                  ctx.stroke();
+                }
+              }
+            }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        } catch (e) {}
+      }
+
+      // Custom Cursor & Aurora Parallax
+      function initCursorAndParallax() {
+        try {
+          if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+          const dot = document.getElementById('cursor-dot');
+          const ring = document.getElementById('cursor-ring');
+          const o1 = document.getElementById('orb-1');
+          const o2 = document.getElementById('orb-2');
+          if (!dot || !ring) return;
+
+          let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+          let rx = mx, ry = my;
+
+          window.addEventListener('mousemove', e => {
+            mx = e.clientX;
+            my = e.clientY;
+            dot.style.left = mx + 'px';
+            dot.style.top = my + 'px';
+
+            const nx = (mx / window.innerWidth - 0.5) * 32;
+            const ny = (my / window.innerHeight - 0.5) * 32;
+            if (o1) o1.style.transform = `translate(${nx}px, ${ny}px)`;
+            if (o2) o2.style.transform = `translate(${-nx}px, ${-ny}px)`;
+          }, { passive: true });
+
+          function follow() {
+            rx += (mx - rx) * 0.14;
+            ry += (my - ry) * 0.14;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(follow);
+          }
+          requestAnimationFrame(follow);
+
+          document.addEventListener('mouseover', e => {
+            const interactive = e.target.closest('a, button, label, input, select, textarea');
+            ring.classList.toggle('is-hovering', Boolean(interactive));
+          });
+        } catch (e) {}
+      }
+
+      // Button Ripple Effect
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.btn-primary-aaa, .btn-ghost-aaa');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const r = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        r.className = 'ripple-effect';
+        r.style.width = r.style.height = size + 'px';
+        r.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        r.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(r);
+        setTimeout(() => r.remove(), 560);
+      });
+
+      // Staggered Reveal Observer
+      function initReveal() {
+        try {
+          const els = document.querySelectorAll('.reveal-item');
+          if (!('IntersectionObserver' in window)) {
+            els.forEach(el => el.classList.add('is-visible'));
+            return;
+          }
+          const io = new IntersectionObserver(entries => {
+            entries.forEach((ent, i) => {
+              if (ent.isIntersecting) {
+                setTimeout(() => ent.target.classList.add('is-visible'), i * 70);
+                io.unobserve(ent.target);
+              }
+            });
+          }, { threshold: 0.08 });
+          els.forEach(el => io.observe(el));
+        } catch (e) {
+          document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+        }
+      }
+
+      // Category Filter Bar with Sliding Pill Indicator
+      function renderCategories() {
+        const bar = document.getElementById('category-bar');
+        if (!bar) return;
+        const existingBtns = bar.querySelectorAll('button');
+        existingBtns.forEach(b => b.remove());
+
+        CATEGORIES.forEach(cat => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.cat = cat;
+          b.className = `relative z-10 px-4 py-2 rounded-xl text-xs font-grotesk font-semibold transition-colors whitespace-nowrap ${
+            cat === activeCategory ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+          }`;
+          b.textContent = cat;
+          b.addEventListener('click', () => {
+            activeCategory = cat;
+            updateCategoryIndicator();
+            renderCatalog();
+          });
+          bar.appendChild(b);
+        });
+        requestAnimationFrame(updateCategoryIndicator);
+      }
+
+      function updateCategoryIndicator() {
+        const bar = document.getElementById('category-bar');
+        const ind = document.getElementById('category-indicator');
+        if (!bar || !ind) return;
+        bar.querySelectorAll('button').forEach(b => {
+          const active = b.dataset.cat === activeCategory;
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-slate-400', !active);
+          if (active) {
+            ind.style.width = b.offsetWidth + 'px';
+            ind.style.transform = `translateX(${b.offsetLeft}px)`;
+          }
+        });
+      }
+      window.addEventListener('resize', updateCategoryIndicator);
+
+      // 3D Tilt Attachment
+      function bindTilt(card) {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', (px * 100) + '%');
+          card.style.setProperty('--my', (py * 100) + '%');
+          const rx = (0.5 - py) * 10;
+          const ry = (px - 0.5) * 10;
+          card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      }
+
+      // Build Card HTML
+      function cardHTML(it, isPreview) {
+        const disabled = it.status !== 'Disponível';
+        const img = it.image || FALLBACK_IMG;
+        return `
+          <div class="card-3d-stage h-full">
+            <article class="card-3d glass-panel rounded-2xl h-full flex flex-col border-white/[0.08]">
+              <div class="card-3d-glare"></div>
+              <div class="relative h-48 bg-[#0b0e14] overflow-hidden">
+                <img src="${esc(img)}" onerror="this.src='${FALLBACK_IMG}'" alt="${esc(it.name)}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-black/20"></div>
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-black/70 border border-white/15 text-slate-200">${esc(it.category)}</span>
+                  ${it.featured ? `<span class="px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase bg-[#f5b041]/20 border border-[#f5b041]/45 text-[#fcd34d]">Destaque</span>` : ''}
+                </div>
+                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-syne font-bold text-lg text-white mb-1.5 line-clamp-1">${esc(it.name || 'Nome do Item')}</h3>
+                <p class="text-slate-400 text-xs leading-relaxed line-clamp-2 mb-5 flex-1">${esc(it.description || 'Descrição do item...')}</p>
+                <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.07]">
+                  <div>
+                    <div class="font-mono-tech text-[9px] uppercase tracking-widest text-slate-500">Valor</div>
+                    <div class="font-syne font-bold text-lg text-[#00e5ff]">${money(it.price)}</div>
+                  </div>
+                  ${isPreview ? '' : `
+                    <button type="button" data-add="${esc(it.id)}" ${disabled ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-grotesk font-bold transition ${
+                      disabled ? 'bg-white/5 text-slate-500 cursor-not-allowed border border-white/5' : 'btn-primary-aaa'
+                    }">
+                      ${disabled ? esc(it.status) : 'Adicionar'}
+                    </button>
+                  `}
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderCatalog() {
+        const empty = document.getElementById('empty-state');
+        const grid = document.getElementById('items-grid');
+        const statEl = document.getElementById('stat-total-items');
+        if (statEl) statEl.textContent = items.filter(i => i.status === 'Disponível').length;
+
+        if (!empty || !grid) return;
+
+        if (items.length === 0) {
+          empty.classList.remove('hidden');
+          grid.classList.add('hidden');
+          return;
+        }
+
+        const q = searchQuery.toLowerCase();
+        const filtered = items.filter(it => {
+          const okCat = activeCategory === 'Todos' || it.category === activeCategory;
+          const okQ = !q || it.name.toLowerCase().includes(q) || (it.description || '').toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        empty.classList.add('hidden');
+        grid.classList.remove('hidden');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-10 text-center text-sm text-slate-400">Nenhum item encontrado para este filtro.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(it => cardHTML(it, false)).join('');
+        grid.querySelectorAll('.card-3d').forEach(bindTilt);
+        grid.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => addToCart(btn.dataset.add));
+        });
+      }
+
+      // Cart Functions
+      function addToCart(id) {
+        const it = items.find(x => x.id === id);
+        if (!it || it.status !== 'Disponível') return;
+        const found = cart.find(c => c.id === id);
+        if (found) found.qty += 1;
+        else cart.push({ id: it.id, name: it.name, category: it.category, price: Number(it.price), qty: 1 });
+        writeStore(KEY_CART, cart);
+        renderCart();
+        showToast(`${it.name} adicionado ao carrinho`);
+      }
+
+      function renderCart() {
+        const list = document.getElementById('cart-list');
+        const badge = document.getElementById('cart-count-badge');
+        const totalEl = document.getElementById('cart-total');
+        if (!list || !badge || !totalEl) return;
+        badge.textContent = cart.reduce((s, c) => s + c.qty, 0);
+        totalEl.textContent = money(cart.reduce((s, c) => s + c.price * c.qty, 0));
+
+        if (cart.length === 0) {
+          list.innerHTML = `<div class="text-center text-xs font-mono-tech uppercase tracking-wider text-slate-500 py-14">Carrinho vazio</div>`;
+          return;
+        }
+        list.innerHTML = cart.map(c => `
+          <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-grotesk font-bold text-sm text-white truncate">${esc(c.name)}</div>
+              <div class="font-mono-tech text-[11px] text-[#00e5ff]">${money(c.price)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-q="${esc(c.id)}" data-d="-1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">-</button>
+              <span class="font-mono-tech text-xs w-4 text-center">${c.qty}</span>
+              <button type="button" data-q="${esc(c.id)}" data-d="1" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-q]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = cart.find(x => x.id === btn.dataset.q);
+            if (!c) return;
+            c.qty += Number(btn.dataset.d);
+            if (c.qty <= 0) cart = cart.filter(x => x.id !== btn.dataset.q);
+            writeStore(KEY_CART, cart);
+            renderCart();
+          });
+        });
+      }
+
+      document.getElementById('btn-open-cart').addEventListener('click', () => document.getElementById('cart-drawer').classList.add('is-open'));
+      document.getElementById('btn-close-cart').addEventListener('click', () => document.getElementById('cart-drawer').classList.remove('is-open'));
+      document.getElementById('btn-copy-order').addEventListener('click', () => {
+        if (cart.length === 0) return showToast('Adicione um item ao carrinho primeiro');
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const body = cart.map(c => `- ${c.qty}x ${c.name} [${c.category}] — ${money(c.price * c.qty)}`).join('\n');
+        const txt = `PEDIDO — CARIOCA ROLEPLAY #200\n\n${body}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
+        copyText(txt);
+        showToast('Pedido copiado para o Discord');
+      });
+
+      // Admin Auth & Modal Controls
+      function openAdm() {
+        if (isAuthed) {
+          document.getElementById('adm-dash-modal').classList.add('is-open');
+          renderAdmList();
+          updatePreview();
+          applyVisualIdentity();
+        } else {
+          document.getElementById('adm-auth-modal').classList.add('is-open');
+          const pinInput = document.getElementById('adm-pin-input');
+          pinInput.value = '';
+          setTimeout(() => pinInput.focus(), 80);
+        }
+      }
+
+      function attemptAdmLogin() {
+        const pinInput = document.getElementById('adm-pin-input');
+        const val = pinInput.value.trim();
+        if (val === adminPin) {
+          isAuthed = true;
+          document.getElementById('adm-auth-modal').classList.remove('is-open');
+          document.getElementById('adm-dash-modal').classList.add('is-open');
+          renderAdmList();
+          updatePreview();
+          applyVisualIdentity();
+          showToast('Acesso ADM autorizado');
+        } else {
+          showToast('Senha ADM incorreta');
+          pinInput.value = '';
+          pinInput.focus();
+        }
+      }
+
+      document.getElementById('btn-header-adm').addEventListener('click', openAdm);
+      document.getElementById('btn-hero-adm').addEventListener('click', openAdm);
+      document.getElementById('btn-empty-adm').addEventListener('click', openAdm);
+      document.getElementById('btn-close-auth').addEventListener('click', () => {
+        document.getElementById('adm-auth-modal').classList.remove('is-open');
+      });
+      document.getElementById('btn-adm-login').addEventListener('click', attemptAdmLogin);
+      document.getElementById('adm-pin-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          attemptAdmLogin();
+        }
+      });
+      document.getElementById('btn-close-dash').addEventListener('click', () => {
+        document.getElementById('adm-dash-modal').classList.remove('is-open');
+      });
+
+      // Admin Tab Switcher
+      document.querySelectorAll('[data-adm-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.admTab;
+          const isCat = target === 'catalog';
+          document.getElementById('adm-tab-catalog').classList.toggle('hidden', !isCat);
+          document.getElementById('adm-tab-visual').classList.toggle('hidden', isCat);
+
+          document.getElementById('tab-btn-catalog').className = isCat
+            ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition'
+            : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+          document.getElementById('tab-btn-visual').className = !isCat
+            ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#ff2a85]/20 to-[#f5b041]/20 border border-[#ff2a85]/45 text-white transition'
+            : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
+        });
+      });
+
+      // Visual Identity Controls
+      document.getElementById('v-splash-url').addEventListener('input', e => {
+        const val = e.target.value.trim();
+        setLogoSrc(document.getElementById('preview-splash-img'), val || DEFAULT_BRAND_IMG);
+      });
+      document.getElementById('v-splash-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          document.getElementById('v-splash-url').value = ev.target.result;
+          setLogoSrc(document.getElementById('preview-splash-img'), ev.target.result);
+          showToast('Imagem da abertura carregada');
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById('btn-apply-splash').addEventListener('click', () => {
+        const val = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
+        visualConfig.splashImg = val;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        showToast('Foto da abertura salva');
+      });
+      document.getElementById('btn-test-splash').addEventListener('click', () => {
+        const val = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
+        visualConfig.splashImg = val;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        triggerSplashTest();
+      });
+      document.getElementById('btn-reset-splash').addEventListener('click', () => {
+        visualConfig.splashImg = DEFAULT_BRAND_IMG;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        showToast('Abertura restaurada para o padrão');
+      });
+
+      document.getElementById('v-hero-url').addEventListener('input', e => {
+        const val = e.target.value.trim();
+        setLogoSrc(document.getElementById('preview-hero-img'), val || DEFAULT_BRAND_IMG);
+      });
+      document.getElementById('v-hero-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          document.getElementById('v-hero-url').value = ev.target.result;
+          setLogoSrc(document.getElementById('preview-hero-img'), ev.target.result);
+          showToast('Logo 3D carregada');
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById('btn-apply-hero').addEventListener('click', () => {
+        const val = document.getElementById('v-hero-url').value.trim() || DEFAULT_BRAND_IMG;
+        visualConfig.heroImg = val;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        showToast('Logo do Destaque 3D salva');
+      });
+      document.getElementById('btn-sync-hero').addEventListener('click', () => {
+        const sVal = document.getElementById('v-splash-url').value.trim() || visualConfig.splashImg || DEFAULT_BRAND_IMG;
+        visualConfig.heroImg = sVal;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        showToast('Destaque 3D sincronizado com a abertura');
+      });
+      document.getElementById('btn-reset-hero').addEventListener('click', () => {
+        visualConfig.heroImg = DEFAULT_BRAND_IMG;
+        writeStore(KEY_VISUAL, visualConfig);
+        applyVisualIdentity();
+        showToast('Logo 3D restaurada para o padrão');
+      });
+
+      function formObj() {
+        return {
+          name: document.getElementById('f-name').value.trim(),
+          category: document.getElementById('f-category').value,
+          price: Number(document.getElementById('f-price').value) || 0,
+          status: document.getElementById('f-status').value,
+          featured: document.getElementById('f-featured').checked,
+          image: document.getElementById('f-image').value.trim(),
+          description: document.getElementById('f-desc').value.trim()
+        };
+      }
+
+      function updatePreview() {
+        const slot = document.getElementById('live-preview-slot');
+        if (!slot) return;
+        slot.innerHTML = cardHTML(formObj(), true);
+        const c = slot.querySelector('.card-3d');
+        if (c) bindTilt(c);
+      }
+
+      ['f-name', 'f-category', 'f-price', 'f-status', 'f-featured', 'f-image', 'f-desc'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      document.getElementById('f-image-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          document.getElementById('f-image').value = ev.target.result;
+          updatePreview();
+          showToast('Imagem carregada');
+        };
+        r.readAsDataURL(file);
+      });
+
+      function resetAdmForm() {
+        document.getElementById('edit-id').value = '';
+        document.getElementById('adm-form').reset();
+        document.getElementById('form-title').textContent = 'Novo Item';
+        document.getElementById('btn-save-item').textContent = 'Salvar Item';
+        document.getElementById('btn-cancel-edit').classList.add('hidden');
+        updatePreview();
+      }
+      document.getElementById('btn-cancel-edit').addEventListener('click', resetAdmForm);
+
+      document.getElementById('adm-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('edit-id').value;
+        const data = formObj();
+        if (!data.name) return;
+        if (editId) {
+          const idx = items.findIndex(i => i.id === editId);
+          if (idx !== -1) items[idx] = { ...items[idx], ...data };
+          showToast('Item atualizado');
+        } else {
+          items.unshift({ id: 'crp_' + Date.now(), ...data });
+          showToast('Item publicado na loja');
+        }
+        writeStore(KEY_ITEMS, items);
+        resetAdmForm();
+        renderAdmList();
+        renderCatalog();
+      });
+
+      function renderAdmList() {
+        const list = document.getElementById('adm-list');
+        const countEl = document.getElementById('adm-count');
+        if (!list || !countEl) return;
+        countEl.textContent = items.length;
+        if (items.length === 0) {
+          list.innerHTML = `<div class="text-center font-mono-tech text-xs text-slate-500 py-8">Nenhum item cadastrado</div>`;
+          return;
+        }
+        list.innerHTML = items.map(it => `
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-grotesk font-bold text-sm text-white truncate">${esc(it.name)}</div>
+              <div class="font-mono-tech text-[10px] text-slate-400">${esc(it.category)} • ${money(it.price)}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-st="${esc(it.id)}" class="px-2 py-1 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</button>
+              <button type="button" data-ed="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold">Editar</button>
+              <button type="button" data-dl="${esc(it.id)}" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-[10px] font-semibold text-rose-300">Excluir</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-st]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = items.find(i => i.id === btn.dataset.st);
+            if (!it) return;
+            const seq = ['Disponível', 'Esgotado', 'Em Breve'];
+            it.status = seq[(seq.indexOf(it.status) + 1) % seq.length];
+            writeStore(KEY_ITEMS, items);
+            renderAdmList();
+            renderCatalog();
+          });
+        });
+        list.querySelectorAll('[data-ed]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = items.find(i => i.id === btn.dataset.ed);
+            if (!it) return;
+            document.getElementById('edit-id').value = it.id;
+            document.getElementById('f-name').value = it.name;
+            document.getElementById('f-category').value = it.category;
+            document.getElementById('f-price').value = it.price;
+            document.getElementById('f-status').value = it.status;
+            document.getElementById('f-featured').checked = Boolean(it.featured);
+            document.getElementById('f-image').value = it.image || '';
+            document.getElementById('f-desc').value = it.description || '';
+            document.getElementById('form-title').textContent = 'Editando Item';
+            document.getElementById('btn-save-item').textContent = 'Atualizar Item';
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            updatePreview();
+          });
+        });
+        list.querySelectorAll('[data-dl]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            items = items.filter(i => i.id !== btn.dataset.dl);
+            writeStore(KEY_ITEMS, items);
+            renderAdmList();
+            renderCatalog();
+            showToast('Item removido');
+          });
+        });
+      }
+
+      document.getElementById('btn-update-pin').addEventListener('click', () => {
+        const np = document.getElementById('new-pin-input').value.trim();
+        if (np.length < 4) return showToast('Senha deve ter no mínimo 4 caracteres');
+        adminPin = np;
+        writeStore(KEY_PIN, adminPin);
+        document.getElementById('new-pin-input').value = '';
+        showToast('Senha ADM atualizada');
+      });
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        items = [];
+        writeStore(KEY_ITEMS, items);
+        renderAdmList();
+        renderCatalog();
+        showToast('Catálogo limpo');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const payload = { items, visualConfig };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'carioca-rp-200-empresa-nexos.json';
+        a.click();
+        showToast('Backup JSON exportado (itens + visual)');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed)) {
+              items = parsed;
+              writeStore(KEY_ITEMS, items);
+            } else if (parsed && typeof parsed === 'object') {
+              if (Array.isArray(parsed.items)) {
+                items = parsed.items;
+                writeStore(KEY_ITEMS, items);
+              }
+              if (parsed.visualConfig) {
+                visualConfig = {
+                  splashImg: parsed.visualConfig.splashImg || DEFAULT_BRAND_IMG,
+                  heroImg: parsed.visualConfig.heroImg || DEFAULT_BRAND_IMG
+                };
+                writeStore(KEY_VISUAL, visualConfig);
+                applyVisualIdentity();
+              }
+            }
+            renderAdmList();
+            renderCatalog();
+            showToast('Backup JSON importado');
+          } catch (err) {
+            showToast('Arquivo JSON inválido');
+          }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById('search-input').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      // Boot
+      buildWatermark();
+      applyVisualIdentity();
+      initSplash();
+      initCanvas();
+      initCursorAndParallax();
+      initReveal();
+      renderCategories();
+      renderCatalog();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
