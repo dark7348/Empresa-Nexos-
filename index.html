@@ -865,9 +865,10 @@
         placeholder="Senha ADM"
         class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white mb-2"
       />
-      <p class="font-mono-tech text-[10px] text-slate-400 mb-5">
-        Senha padrão: <span class="text-[#00e5ff]">admin2026</span>
-      </p>
+      <div class="mb-5">
+        <label class="block text-[10px] font-mono-tech uppercase tracking-wider text-slate-400 mb-1">Conta ADM (Polar ou Darkizin)</label>
+        <input type="text" id="adm-user-input" placeholder="polar ou darkizin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-[#f5b041] focus:outline-none text-sm text-white" />
+      </div>
       <button type="button" id="btn-adm-login" class="w-full btn-primary-aaa py-3 rounded-xl font-grotesk text-sm font-bold">
         Acessar Painel
       </button>
@@ -1136,6 +1137,36 @@
               </button>
             </div>
           </div>
+        
+          <!-- 3. Supabase Cloud Sync -->
+          <div class="md:col-span-2 p-5 rounded-2xl bg-black/40 border border-[#00e5ff]/25 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#00e5ff]">03 • Banco de Dados Global</div>
+                <h3 class="font-syne text-lg font-bold text-white mt-0.5">Supabase Sync (Catálogo ao Vivo para o Discord)</h3>
+              </div>
+              <span id="supabase-status-pill" class="px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Conectado</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Supabase URL</label>
+                <input type="text" id="sb-url-input" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#00e5ff] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1">Chave Pública (Publishable / Anon)</label>
+                <input type="text" id="sb-key-input" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#00e5ff] focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-save-supabase" class="btn-primary-aaa px-4 py-2.5 rounded-xl font-grotesk text-xs font-bold">Salvar &amp; Testar Conexão</button>
+              <button type="button" id="btn-pull-supabase" class="btn-ghost-aaa px-4 py-2.5 rounded-xl font-grotesk text-xs font-semibold">Puxar do Supabase</button>
+              <button type="button" id="btn-push-supabase" class="btn-ghost-aaa px-4 py-2.5 rounded-xl font-grotesk text-xs font-semibold">Enviar Catálogo + Visual</button>
+            </div>
+            <p class="font-mono-tech text-[10px] text-slate-400 leading-relaxed">
+              Tabelas esperadas no Supabase: <span class="text-[#00e5ff]">crp200_items</span> (id, data jsonb, updated_at) e <span class="text-[#00e5ff]">crp200_visual</span> (id, data jsonb, updated_at). Em site estático, o filtro de contas (Polar / Darkizin) roda no cliente; para segurança total, use Supabase Auth + RLS.
+            </p>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1147,22 +1178,39 @@
 
       const KEY_ITEMS = 'crp200_nexos_items_v2';
       const KEY_CART = 'crp200_nexos_cart_v2';
-      const KEY_PIN = 'crp200_nexos_pin_v2';
+      const KEY_CREDS = 'crp200_nexos_creds_v1';
       const KEY_VISUAL = 'crp200_nexos_visual_v1';
+      const KEY_SB = 'crp200_nexos_sb_v1';
+
       const DEFAULT_BRAND_IMG = '1000150285.jpg';
+      const DEFAULT_SB_URL = 'https://hbnskrsnuwfflxqbcjew.supabase.co';
+      const DEFAULT_SB_KEY = 'sb_publishable_VBS_a-TGlDqnORf_POdPag_6MYu-8Ib';
+
       const CATEGORIES = ['Todos', 'VIP', 'Veículos', 'Armas', 'Mansões', 'Combos', 'Especiais'];
       const FALLBACK_IMG = 'https://placehold.co/640x380/0b0e14/00e5ff?text=CARIOCA+RP+%23200';
 
+      const ALLOWED_ADMINS = {
+        polar: { label: 'Polar', aliases: ['polar', 'benjamim', 'fx_ryan082', '8431751698'] },
+        darkizin: { label: 'Darkizin', aliases: ['darkizin', 'dkzin', 'ceo dkzin', 'fxrp'] }
+      };
+
       let items = readStore(KEY_ITEMS, []);
       let cart = readStore(KEY_CART, []);
-      let adminPin = readStore(KEY_PIN, 'admin2026');
+      let creds = readStore(KEY_CREDS, { polar: 'admin2026', darkizin: 'admin2026' });
       let visualConfig = readStore(KEY_VISUAL, {
         splashImg: DEFAULT_BRAND_IMG,
-        heroImg: DEFAULT_BRAND_IMG
+        heroImg: DEFAULT_BRAND_IMG,
+        updatedBy: ''
       });
+      let sbConfig = readStore(KEY_SB, {
+        url: DEFAULT_SB_URL,
+        key: DEFAULT_SB_KEY
+      });
+
       let activeCategory = 'Todos';
       let searchQuery = '';
       let isAuthed = false;
+      let activeAdminName = '';
 
       function readStore(k, fb) {
         try {
@@ -1212,6 +1260,9 @@
       }
 
       function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
         try {
           const ta = document.createElement('textarea');
           ta.value = txt;
@@ -1225,7 +1276,112 @@
         } catch (e) {}
       }
 
-      // Generate Fixed Diagonal Watermark Grid
+      // Supabase REST helpers (with graceful fallback to localStorage)
+      function getSbHeaders() {
+        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
+        return {
+          'Content-Type': 'application/json',
+          'apikey': key,
+          'Authorization': `Bearer ${key}`,
+          'Prefer': 'resolution=merge-duplicates,return=representation'
+        };
+      }
+
+      function setSbPill(ok, label) {
+        const pill = document.getElementById('supabase-status-pill');
+        if (!pill) return;
+        pill.textContent = label;
+        pill.className = ok
+          ? 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-emerald-500/15 border border-emerald-500/35 text-emerald-300'
+          : 'px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase bg-amber-500/15 border border-amber-500/35 text-amber-300';
+      }
+
+      async function pullFromSupabase(silent) {
+        const url = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
+        if (!url || !key) {
+          setSbPill(false, 'Local Only');
+          return false;
+        }
+        try {
+          const [resItems, resVis] = await Promise.all([
+            fetch(`${url}/rest/v1/crp200_items?id=eq.main&select=data`, { headers: getSbHeaders() }),
+            fetch(`${url}/rest/v1/crp200_visual?id=eq.main&select=data`, { headers: getSbHeaders() })
+          ]);
+          if (!resItems.ok && !resVis.ok) {
+            setSbPill(false, 'Offline / RLS');
+            return false;
+          }
+          if (resItems.ok) {
+            const rows = await resItems.json();
+            if (Array.isArray(rows) && rows[0] && Array.isArray(rows[0].data)) {
+              items = rows[0].data;
+              writeStore(KEY_ITEMS, items);
+            }
+          }
+          if (resVis.ok) {
+            const rows = await resVis.json();
+            if (Array.isArray(rows) && rows[0] && rows[0].data && typeof rows[0].data === 'object') {
+              visualConfig = { ...visualConfig, ...rows[0].data };
+              writeStore(KEY_VISUAL, visualConfig);
+              applyVisualIdentity();
+            }
+          }
+          setSbPill(true, 'Conectado');
+          renderCatalog();
+          renderAdmList();
+          if (!silent) showToast('Sincronizado com Supabase');
+          return true;
+        } catch (e) {
+          setSbPill(false, 'Modo Local');
+          if (!silent) showToast('Falha no Supabase — usando cache local');
+          return false;
+        }
+      }
+
+      async function pushToSupabase(silent) {
+        const url = (sbConfig && sbConfig.url) ? sbConfig.url.trim().replace(/\/$/, '') : '';
+        const key = (sbConfig && sbConfig.key) ? sbConfig.key.trim() : '';
+        if (!url || !key) {
+          setSbPill(false, 'Local Only');
+          return false;
+        }
+        const now = new Date().toISOString();
+        try {
+          const [r1, r2] = await Promise.all([
+            fetch(`${url}/rest/v1/crp200_items`, {
+              method: 'POST',
+              headers: getSbHeaders(),
+              body: JSON.stringify({ id: 'main', data: items, updated_at: now })
+            }),
+            fetch(`${url}/rest/v1/crp200_visual`, {
+              method: 'POST',
+              headers: getSbHeaders(),
+              body: JSON.stringify({ id: 'main', data: visualConfig, updated_at: now })
+            })
+          ]);
+          if (r1.ok && r2.ok) {
+            setSbPill(true, 'Sincronizado');
+            if (!silent) showToast('Catálogo e visual enviados ao Supabase');
+            return true;
+          }
+          setSbPill(false, 'Verificar Tabela/RLS');
+          if (!silent) showToast('Salvo local; verifique tabelas/RLS no Supabase');
+          return false;
+        } catch (e) {
+          setSbPill(false, 'Erro de Rede');
+          if (!silent) showToast('Erro de rede ao enviar ao Supabase');
+          return false;
+        }
+      }
+
+      function syncSbInputs() {
+        const u = document.getElementById('sb-url-input');
+        const k = document.getElementById('sb-key-input');
+        if (u) u.value = sbConfig.url || DEFAULT_SB_URL;
+        if (k) k.value = sbConfig.key || DEFAULT_SB_KEY;
+      }
+
       function buildWatermark() {
         const layer = document.getElementById('nexos-watermark');
         if (!layer) return;
@@ -1237,14 +1393,12 @@
         layer.innerHTML = html;
       }
 
-      // Helper to safely set image src and toggle fallback class
       function setLogoSrc(imgEl, src) {
         if (!imgEl) return;
         imgEl.classList.remove('is-broken');
         imgEl.src = src || DEFAULT_BRAND_IMG;
       }
 
-      // Visual Identity Sync
       function applyVisualIdentity() {
         const sImg = (visualConfig && visualConfig.splashImg) ? visualConfig.splashImg : DEFAULT_BRAND_IMG;
         const hImg = (visualConfig && visualConfig.heroImg) ? visualConfig.heroImg : DEFAULT_BRAND_IMG;
@@ -1284,14 +1438,8 @@
           const bar = document.getElementById('splash-progress');
           const skipBtn = document.getElementById('btn-skip-splash');
           if (!splash) return;
-
-          const close = () => {
-            splash.classList.add('is-done');
-          };
-
-          if (skipBtn) {
-            skipBtn.addEventListener('click', close);
-          }
+          const close = () => splash.classList.add('is-done');
+          if (skipBtn) skipBtn.addEventListener('click', close);
           if (bar) {
             setTimeout(() => { bar.style.width = '55%'; }, 160);
             setTimeout(() => { bar.style.width = '100%'; }, 520);
@@ -1303,7 +1451,6 @@
         }
       }
 
-      // Atmospheric Canvas: Constellation + 3D Perspective Grid
       function initCanvas() {
         try {
           const canvas = document.getElementById('atmos-canvas');
@@ -1330,8 +1477,6 @@
           function frame() {
             t += 0.008;
             ctx.clearRect(0, 0, w, h);
-
-            // Perspective Grid
             const horizon = h * 0.68;
             ctx.save();
             ctx.strokeStyle = 'rgba(0, 229, 255, 0.065)';
@@ -1352,7 +1497,6 @@
             }
             ctx.restore();
 
-            // Constellation particles
             for (let i = 0; i < nodes.length; i++) {
               const n = nodes[i];
               n.x += n.vx;
@@ -1366,9 +1510,7 @@
 
               for (let j = i + 1; j < nodes.length; j++) {
                 const m = nodes[j];
-                const dx = n.x - m.x;
-                const dy = n.y - m.y;
-                const d = Math.hypot(dx, dy);
+                const d = Math.hypot(n.x - m.x, n.y - m.y);
                 if (d < 130) {
                   ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - d / 130) * 0.1})`;
                   ctx.beginPath();
@@ -1384,7 +1526,6 @@
         } catch (e) {}
       }
 
-      // Custom Cursor & Aurora Parallax
       function initCursorAndParallax() {
         try {
           if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1402,7 +1543,6 @@
             my = e.clientY;
             dot.style.left = mx + 'px';
             dot.style.top = my + 'px';
-
             const nx = (mx / window.innerWidth - 0.5) * 32;
             const ny = (my / window.innerHeight - 0.5) * 32;
             if (o1) o1.style.transform = `translate(${nx}px, ${ny}px)`;
@@ -1425,7 +1565,6 @@
         } catch (e) {}
       }
 
-      // Button Ripple Effect
       document.addEventListener('click', e => {
         const btn = e.target.closest('.btn-primary-aaa, .btn-ghost-aaa');
         if (!btn) return;
@@ -1440,7 +1579,6 @@
         setTimeout(() => r.remove(), 560);
       });
 
-      // Staggered Reveal Observer
       function initReveal() {
         try {
           const els = document.querySelectorAll('.reveal-item');
@@ -1462,13 +1600,10 @@
         }
       }
 
-      // Category Filter Bar with Sliding Pill Indicator
       function renderCategories() {
         const bar = document.getElementById('category-bar');
         if (!bar) return;
-        const existingBtns = bar.querySelectorAll('button');
-        existingBtns.forEach(b => b.remove());
-
+        bar.querySelectorAll('button').forEach(b => b.remove());
         CATEGORIES.forEach(cat => {
           const b = document.createElement('button');
           b.type = 'button';
@@ -1503,7 +1638,6 @@
       }
       window.addEventListener('resize', updateCategoryIndicator);
 
-      // 3D Tilt Attachment
       function bindTilt(card) {
         card.addEventListener('mousemove', e => {
           const r = card.getBoundingClientRect();
@@ -1520,7 +1654,6 @@
         });
       }
 
-      // Build Card HTML
       function cardHTML(it, isPreview) {
         const disabled = it.status !== 'Disponível';
         const img = it.image || FALLBACK_IMG;
@@ -1564,7 +1697,6 @@
         const grid = document.getElementById('items-grid');
         const statEl = document.getElementById('stat-total-items');
         if (statEl) statEl.textContent = items.filter(i => i.status === 'Disponível').length;
-
         if (!empty || !grid) return;
 
         if (items.length === 0) {
@@ -1595,7 +1727,6 @@
         });
       }
 
-      // Cart Functions
       function addToCart(id) {
         const it = items.find(x => x.id === id);
         if (!it || it.status !== 'Disponível') return;
@@ -1649,70 +1780,82 @@
       document.getElementById('btn-copy-order').addEventListener('click', () => {
         if (cart.length === 0) return showToast('Adicione um item ao carrinho primeiro');
         const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-        const body = cart.map(c => `- ${c.qty}x ${c.name} [${c.category}] — ${money(c.price * c.qty)}`).join('\n');
+        const body = cart.map(c => `• ${c.qty}x ${c.name} [${c.category}] — ${money(c.price * c.qty)}`).join('\n');
         const txt = `PEDIDO — CARIOCA ROLEPLAY #200\n\n${body}\n\nTOTAL: ${money(total)}\nCanal: #loja / #suporte\nPowered by Empresa Nexos`;
         copyText(txt);
         showToast('Pedido copiado para o Discord');
       });
 
-      // Admin Auth & Modal Controls
+      function resolveAdminAccount(rawUser) {
+        const clean = String(rawUser || '').trim().toLowerCase();
+        for (const [key, cfg] of Object.entries(ALLOWED_ADMINS)) {
+          if (cfg.aliases.includes(clean)) return { key, label: cfg.label };
+        }
+        return null;
+      }
+
       function openAdm() {
         if (isAuthed) {
           document.getElementById('adm-dash-modal').classList.add('is-open');
           renderAdmList();
           updatePreview();
           applyVisualIdentity();
+          syncSbInputs();
         } else {
           document.getElementById('adm-auth-modal').classList.add('is-open');
-          const pinInput = document.getElementById('adm-pin-input');
-          pinInput.value = '';
-          setTimeout(() => pinInput.focus(), 80);
+          const uInput = document.getElementById('adm-user-input');
+          const pInput = document.getElementById('adm-pin-input');
+          if (pInput) pInput.value = '';
+          setTimeout(() => { if (uInput) uInput.focus(); }, 80);
         }
       }
 
       function attemptAdmLogin() {
-        const pinInput = document.getElementById('adm-pin-input');
-        const val = pinInput.value.trim();
-        if (val === adminPin) {
-          isAuthed = true;
-          document.getElementById('adm-auth-modal').classList.remove('is-open');
-          document.getElementById('adm-dash-modal').classList.add('is-open');
-          renderAdmList();
-          updatePreview();
-          applyVisualIdentity();
-          showToast('Acesso ADM autorizado');
-        } else {
-          showToast('Senha ADM incorreta');
-          pinInput.value = '';
-          pinInput.focus();
+        const uInput = document.getElementById('adm-user-input');
+        const pInput = document.getElementById('adm-pin-input');
+        const acct = resolveAdminAccount(uInput ? uInput.value : '');
+        const pass = pInput ? pInput.value.trim() : '';
+
+        if (!acct) {
+          showToast('Acesso restrito a Polar e Darkizin');
+          if (uInput) uInput.focus();
+          return;
         }
+        if (pass !== creds[acct.key]) {
+          showToast('Senha ADM incorreta');
+          if (pInput) { pInput.value = ''; pInput.focus(); }
+          return;
+        }
+
+        isAuthed = true;
+        activeAdminName = acct.label;
+        document.getElementById('adm-auth-modal').classList.remove('is-open');
+        document.getElementById('adm-dash-modal').classList.add('is-open');
+        renderAdmList();
+        updatePreview();
+        applyVisualIdentity();
+        syncSbInputs();
+        showToast(`Acesso ADM autorizado (${acct.label})`);
       }
 
       document.getElementById('btn-header-adm').addEventListener('click', openAdm);
       document.getElementById('btn-hero-adm').addEventListener('click', openAdm);
       document.getElementById('btn-empty-adm').addEventListener('click', openAdm);
-      document.getElementById('btn-close-auth').addEventListener('click', () => {
-        document.getElementById('adm-auth-modal').classList.remove('is-open');
-      });
+      document.getElementById('btn-close-auth').addEventListener('click', () => document.getElementById('adm-auth-modal').classList.remove('is-open'));
       document.getElementById('btn-adm-login').addEventListener('click', attemptAdmLogin);
       document.getElementById('adm-pin-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          attemptAdmLogin();
-        }
+        if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
       });
-      document.getElementById('btn-close-dash').addEventListener('click', () => {
-        document.getElementById('adm-dash-modal').classList.remove('is-open');
+      document.getElementById('adm-user-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); attemptAdmLogin(); }
       });
+      document.getElementById('btn-close-dash').addEventListener('click', () => document.getElementById('adm-dash-modal').classList.remove('is-open'));
 
-      // Admin Tab Switcher
       document.querySelectorAll('[data-adm-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const target = btn.dataset.admTab;
-          const isCat = target === 'catalog';
+          const isCat = btn.dataset.admTab === 'catalog';
           document.getElementById('adm-tab-catalog').classList.toggle('hidden', !isCat);
           document.getElementById('adm-tab-visual').classList.toggle('hidden', isCat);
-
           document.getElementById('tab-btn-catalog').className = isCat
             ? 'px-4 py-2 rounded-xl text-xs font-grotesk font-bold bg-gradient-to-r from-[#00e5ff]/20 to-[#ff2a85]/20 border border-[#00e5ff]/45 text-white transition'
             : 'px-4 py-2 rounded-xl text-xs font-grotesk font-semibold bg-white/[0.03] border border-white/10 text-slate-400 hover:text-white transition';
@@ -1722,11 +1865,8 @@
         });
       });
 
-      // Visual Identity Controls
-      document.getElementById('v-splash-url').addEventListener('input', e => {
-        const val = e.target.value.trim();
-        setLogoSrc(document.getElementById('preview-splash-img'), val || DEFAULT_BRAND_IMG);
-      });
+      // Visual controls
+      document.getElementById('v-splash-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-splash-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
       document.getElementById('v-splash-file').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1739,15 +1879,15 @@
         r.readAsDataURL(file);
       });
       document.getElementById('btn-apply-splash').addEventListener('click', () => {
-        const val = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
-        visualConfig.splashImg = val;
+        visualConfig.splashImg = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
+        visualConfig.updatedBy = activeAdminName || 'ADM';
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
+        pushToSupabase(true);
         showToast('Foto da abertura salva');
       });
       document.getElementById('btn-test-splash').addEventListener('click', () => {
-        const val = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
-        visualConfig.splashImg = val;
+        visualConfig.splashImg = document.getElementById('v-splash-url').value.trim() || DEFAULT_BRAND_IMG;
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
         triggerSplashTest();
@@ -1756,13 +1896,11 @@
         visualConfig.splashImg = DEFAULT_BRAND_IMG;
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
+        pushToSupabase(true);
         showToast('Abertura restaurada para o padrão');
       });
 
-      document.getElementById('v-hero-url').addEventListener('input', e => {
-        const val = e.target.value.trim();
-        setLogoSrc(document.getElementById('preview-hero-img'), val || DEFAULT_BRAND_IMG);
-      });
+      document.getElementById('v-hero-url').addEventListener('input', e => setLogoSrc(document.getElementById('preview-hero-img'), e.target.value.trim() || DEFAULT_BRAND_IMG));
       document.getElementById('v-hero-file').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1775,25 +1913,40 @@
         r.readAsDataURL(file);
       });
       document.getElementById('btn-apply-hero').addEventListener('click', () => {
-        const val = document.getElementById('v-hero-url').value.trim() || DEFAULT_BRAND_IMG;
-        visualConfig.heroImg = val;
+        visualConfig.heroImg = document.getElementById('v-hero-url').value.trim() || DEFAULT_BRAND_IMG;
+        visualConfig.updatedBy = activeAdminName || 'ADM';
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
+        pushToSupabase(true);
         showToast('Logo do Destaque 3D salva');
       });
       document.getElementById('btn-sync-hero').addEventListener('click', () => {
-        const sVal = document.getElementById('v-splash-url').value.trim() || visualConfig.splashImg || DEFAULT_BRAND_IMG;
-        visualConfig.heroImg = sVal;
+        visualConfig.heroImg = document.getElementById('v-splash-url').value.trim() || visualConfig.splashImg || DEFAULT_BRAND_IMG;
+        visualConfig.updatedBy = activeAdminName || 'ADM';
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
+        pushToSupabase(true);
         showToast('Destaque 3D sincronizado com a abertura');
       });
       document.getElementById('btn-reset-hero').addEventListener('click', () => {
         visualConfig.heroImg = DEFAULT_BRAND_IMG;
         writeStore(KEY_VISUAL, visualConfig);
         applyVisualIdentity();
+        pushToSupabase(true);
         showToast('Logo 3D restaurada para o padrão');
       });
+
+      // Supabase buttons
+      document.getElementById('btn-save-supabase').addEventListener('click', async () => {
+        sbConfig = {
+          url: (document.getElementById('sb-url-input').value || '').trim() || DEFAULT_SB_URL,
+          key: (document.getElementById('sb-key-input').value || '').trim() || DEFAULT_SB_KEY
+        };
+        writeStore(KEY_SB, sbConfig);
+        await pullFromSupabase(false);
+      });
+      document.getElementById('btn-pull-supabase').addEventListener('click', () => pullFromSupabase(false));
+      document.getElementById('btn-push-supabase').addEventListener('click', () => pushToSupabase(false));
 
       function formObj() {
         return {
@@ -1849,6 +2002,7 @@
         const editId = document.getElementById('edit-id').value;
         const data = formObj();
         if (!data.name) return;
+        data.updatedBy = activeAdminName || 'ADM';
         if (editId) {
           const idx = items.findIndex(i => i.id === editId);
           if (idx !== -1) items[idx] = { ...items[idx], ...data };
@@ -1858,6 +2012,7 @@
           showToast('Item publicado na loja');
         }
         writeStore(KEY_ITEMS, items);
+        pushToSupabase(true);
         resetAdmForm();
         renderAdmList();
         renderCatalog();
@@ -1876,7 +2031,7 @@
           <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="font-grotesk font-bold text-sm text-white truncate">${esc(it.name)}</div>
-              <div class="font-mono-tech text-[10px] text-slate-400">${esc(it.category)} • ${money(it.price)}</div>
+              <div class="font-mono-tech text-[10px] text-slate-400">${esc(it.category)} • ${money(it.price)}${it.updatedBy ? ` • ${esc(it.updatedBy)}` : ''}</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-st="${esc(it.id)}" class="px-2 py-1 rounded-md font-mono-tech text-[10px] uppercase border ${statusClass(it.status)}">${esc(it.status)}</button>
@@ -1892,7 +2047,9 @@
             if (!it) return;
             const seq = ['Disponível', 'Esgotado', 'Em Breve'];
             it.status = seq[(seq.indexOf(it.status) + 1) % seq.length];
+            it.updatedBy = activeAdminName || 'ADM';
             writeStore(KEY_ITEMS, items);
+            pushToSupabase(true);
             renderAdmList();
             renderCatalog();
           });
@@ -1919,6 +2076,7 @@
           btn.addEventListener('click', () => {
             items = items.filter(i => i.id !== btn.dataset.dl);
             writeStore(KEY_ITEMS, items);
+            pushToSupabase(true);
             renderAdmList();
             renderCatalog();
             showToast('Item removido');
@@ -1929,15 +2087,17 @@
       document.getElementById('btn-update-pin').addEventListener('click', () => {
         const np = document.getElementById('new-pin-input').value.trim();
         if (np.length < 4) return showToast('Senha deve ter no mínimo 4 caracteres');
-        adminPin = np;
-        writeStore(KEY_PIN, adminPin);
+        const key = (activeAdminName || '').toLowerCase().includes('dark') || (activeAdminName || '').toLowerCase().includes('dkz') ? 'darkizin' : 'polar';
+        creds[key] = np;
+        writeStore(KEY_CREDS, creds);
         document.getElementById('new-pin-input').value = '';
-        showToast('Senha ADM atualizada');
+        showToast(`Senha ADM atualizada para ${activeAdminName || key}`);
       });
 
       document.getElementById('btn-clear-all').addEventListener('click', () => {
         items = [];
         writeStore(KEY_ITEMS, items);
+        pushToSupabase(true);
         renderAdmList();
         renderCatalog();
         showToast('Catálogo limpo');
@@ -1971,12 +2131,14 @@
               if (parsed.visualConfig) {
                 visualConfig = {
                   splashImg: parsed.visualConfig.splashImg || DEFAULT_BRAND_IMG,
-                  heroImg: parsed.visualConfig.heroImg || DEFAULT_BRAND_IMG
+                  heroImg: parsed.visualConfig.heroImg || DEFAULT_BRAND_IMG,
+                  updatedBy: parsed.visualConfig.updatedBy || ''
                 };
                 writeStore(KEY_VISUAL, visualConfig);
                 applyVisualIdentity();
               }
             }
+            pushToSupabase(true);
             renderAdmList();
             renderCatalog();
             showToast('Backup JSON importado');
@@ -1995,6 +2157,7 @@
       // Boot
       buildWatermark();
       applyVisualIdentity();
+      syncSbInputs();
       initSplash();
       initCanvas();
       initCursorAndParallax();
@@ -2002,7 +2165,9 @@
       renderCategories();
       renderCatalog();
       renderCart();
+      pullFromSupabase(true);
     })();
   </script>
+
 </body>
 </html>
